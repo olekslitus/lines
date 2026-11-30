@@ -30,7 +30,7 @@ stubApp({
 });
 mock.module("../../src/lib/release", () => ({ VERSION: "0.0.0", REPO: "https://github.com/olekslitus/lines" }));
 const { isLocal, LocalAddress, outsideFetch } = await import("../../src/lib/outside");
-const { fetchFeed } = await import("../../src/lib/feeds/fetch");
+const { fetchFeed } = await import("../../src/lib/web/feeds/fetch");
 
 beforeEach(() => {
   answers.clear();

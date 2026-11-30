@@ -1,9 +1,9 @@
 import { solid } from "../../lib/colors";
 import { drawSitePlayer, type SitePlayer, webLink } from "../../lib/editor/sitePlayer";
-import { fetchFeed } from "../../lib/feeds/fetch";
+import { fetchFeed } from "../../lib/web/feeds/fetch";
 import { FetchError, getJson, pageInApps } from "../../lib/web/requests";
-import { feedItem } from "../../lib/feeds/item";
-import { NotAFeed, readFeed } from "../../lib/feeds/parse";
+import { feedItem } from "../../lib/web/feeds/item";
+import { NotAFeed, readFeed } from "../../lib/web/feeds/parse";
 import { t } from "../../lib/i18n/index.svelte";
 import { decodeEntities } from "../../lib/web/page";
 import { clock, isoSeconds, known } from "../../lib/web/values";

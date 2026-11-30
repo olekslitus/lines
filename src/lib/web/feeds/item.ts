@@ -1,6 +1,6 @@
-import { known } from "../web/values";
-import { isPublic } from "../web/requests";
-import type { LibraryItem } from "../plugins/types";
+import { known } from "../values";
+import { isPublic } from "../requests";
+import type { LibraryItem } from "../../plugins/types";
 import { type Feed, isPodcast } from "./parse";
 
 /**

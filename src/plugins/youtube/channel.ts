@@ -1,4 +1,4 @@
-import type { Feed, Post } from "../../lib/feeds/parse";
+import type { Feed, Post } from "../../lib/web/feeds/parse";
 import { readPage } from "../../lib/web/page";
 import { initialData, type ListedVideo, object, onYouTube, text, videosIn } from "./data";
 

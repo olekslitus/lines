@@ -1,8 +1,7 @@
-import { readDate, readDuration } from "../web/dates";
-import { address } from "../web/html";
-import { plainText, saysMore } from "../web/markdown";
-import type { Feed, FeedFormat, Named, Post } from "../plugins/types";
-import { fingerprint } from "./posts";
+import { readDate, readDuration } from "../dates";
+import { address } from "../html";
+import { plainText, saysMore } from "../markdown";
+import type { Feed, FeedFormat, Named, Post } from "../../plugins/types";
 
 /*
  * Reading a feed: RSS 2.0, Atom 1.0 and RSS 1.0 (RDF), with the podcast tags that matter (iTunes',
@@ -10,6 +9,13 @@ import { fingerprint } from "./posts";
  * browser; one that isn't quite XML (a bare &, an HTML entity, a stray character, a prefix never
  * declared) is mended and read again, and one still broken is read as far as it goes.
  */
+
+/** A short fingerprint of some text (FNV-1a): enough to tell a post's content changed. */
+export function fingerprint(text: string): string {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+  return (hash >>> 0).toString(36) + text.length.toString(36);
+}
 
 /** A feed as it was read, its posts, and the files they name: what plugins are handed (plugins/types.ts). */
 export type { Feed, FeedFormat, Named, Post };

@@ -1,6 +1,6 @@
-import { fetchFeed } from "../../lib/feeds/fetch";
+import { fetchFeed } from "../../lib/web/feeds/fetch";
 import { FetchError } from "../../lib/web/requests";
-import type { Named } from "../../lib/feeds/parse";
+import type { Named } from "../../lib/web/feeds/parse";
 import { isWeb, postOf } from "../../lib/player/episodes";
 import type { Episode } from "../../lib/player/player.svelte";
 import { type Chapter, type Cue, readChapters, readTranscript, sentences } from "./transcripts";

@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from "bun:test";
 import { readDate, readDuration } from "../../src/lib/web/dates";
-import { isFeed, mend, type Post } from "../../src/lib/feeds/parse";
+import { isFeed, mend, type Post } from "../../src/lib/web/feeds/parse";
 import { backoff, DAY, KEEP, merge, type KeptPost } from "../../src/lib/feeds/posts";
 import { applyMarks, type FeedMarks, GONE_FOR, latestOf, marked, markKey, type Marks, mergeFeed, readShard, shardOf, stateOf, tidyFeed, withCleared, writeShard } from "../../src/lib/feeds/marks";
 import { writeOpml } from "../../src/lib/feeds/opml";

@@ -1,10 +1,10 @@
 import { FEED_SOURCE, feeds, namedFeed } from "../../lib/feeds/feeds.svelte";
 import { MUTED_KEY } from "../../lib/feeds/muted.svelte";
 import { FEEDS_DB } from "../../lib/feeds/storage";
-import { feedItem } from "../../lib/feeds/item";
-import { fetchFeed } from "../../lib/feeds/fetch";
+import { feedItem } from "../../lib/web/feeds/item";
+import { fetchFeed } from "../../lib/web/feeds/fetch";
 import { findFeed, looksLikeFeed, NoFeed } from "../../lib/feeds/find";
-import { isFeed, readFeed } from "../../lib/feeds/parse";
+import { isFeed, readFeed } from "../../lib/web/feeds/parse";
 import { t } from "../../lib/i18n/index.svelte";
 import { episodePlay } from "../../lib/player/notePlay";
 import { noteTimes, timeCommand } from "../../lib/player/noteTimes";

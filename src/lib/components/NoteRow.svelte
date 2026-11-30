@@ -27,8 +27,7 @@
   import { menuSections, ui } from "../ui.svelte";
   import type { Direction } from "../panes";
   import { panes } from "../panes.svelte";
-  import { noteEpisode } from "../player/episodes";
-  import { player } from "../player/player.svelte";
+  import { plugins } from "../plugins/registry.svelte";
   import { canFloat, floatingOpen, toggleFloating } from "../windows/floating";
   import { followPointer } from "./followPointer";
   import LibraryCover from "./LibraryCover.svelte";
@@ -558,7 +557,6 @@
     // A note that isn't picked has its own menu, and the others are let go.
     notes.clearPicks();
     menuOpen = true;
-    const episode = noteEpisode(entry);
     ui.openMenu({
       x,
       y,
@@ -572,14 +570,8 @@
             ? [{ label: floatingOpen.has(id) ? t("list.unfloat") : t("list.float"), icon: "picture-in-picture-2" as const, run: () => toggleFloating(id) }]
             : []),
         ],
-        // An episode's sound, played or paused.
-        episode && !entry.note.trashed
-          ? [
-              player.isPlaying(episode.key)
-                ? { label: t("player.pauseEpisode"), icon: "pause" as const, run: () => player.pause() }
-                : { label: t("player.playEpisode"), icon: "play" as const, run: () => player.play(episode) },
-            ]
-          : [],
+        // What plugins add for it, each a section: an episode's sound, played or paused.
+        ...(entry.note.trashed ? [] : plugins.noteMenu.map((part) => part.items(entry))),
         // On its shelf, where it's got to; or, only a link so far (a bookmark), what it is.
         shelf && !entry.note.trashed && !isClosed(entry.note)
           ? [

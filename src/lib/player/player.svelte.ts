@@ -1,11 +1,11 @@
 import { SvelteMap } from "svelte/reactivity";
-import type { Named } from "../feeds/parse";
 import { feedStorage, type Position } from "../feeds/storage";
 import { t } from "../i18n/index.svelte";
 import { attachmentURL } from "../notes/attachments";
 import { oneAtATime } from "../playing";
 import { PLAYBACK_RATES, type PlaybackRate, prefs } from "../prefs.svelte";
-import { announce, windowLabel } from "../windows/channel";
+import type { Episode } from "../plugins/types";
+import { askMain, windowLabel } from "../windows/channel";
 
 /*
  * The podcast player: one audio element for all of lines, in the main window, so an episode plays
@@ -17,25 +17,8 @@ import { announce, windowLabel } from "../windows/channel";
  * Playing) drive it through the Media Session API.
  */
 
-/** Something to play: a feed's episode, an `episode` note's audio, or a sound a note links to a time in. */
-export interface Episode {
-  /** What its place is kept under. */
-  key: string;
-  audio: string;
-  title: string;
-  /** The podcast it's an episode of. */
-  show?: string;
-  /** Its picture: a feed's, on the web; or a note's cover, an attachment's name. */
-  artwork?: string;
-  cover?: string;
-  /** Its length in seconds, as its feed or note says, until the audio says itself. */
-  duration?: number;
-  /** Its transcript and chapters, where its feed names them (Podcasting 2.0's). */
-  transcript?: Named;
-  chapters?: Named;
-  /** Where it opens from the player: its post in the Feeds, or its `episode` note; a sound alone opens nowhere. */
-  from: { feed: string; post: string } | { note: string } | { sound: string };
-}
+/** Something to play, as plugins see it (plugins/types.ts). */
+export type { Episode };
 
 /** How far back and forward the skip buttons go, in seconds. */
 export const BACK = 15;
@@ -50,8 +33,10 @@ const NEAR_END = 20;
 /** An episode's audio as it can be played here: over https, as the apps' web views ask. */
 export const playable = (url: string) => url.replace(/^http:\/\//i, "https://");
 
-/** Only the main window plays; the others ask it to. */
+/** Only the main window plays; the others ask it to (`playAsked`). */
 const here = windowLabel() === "main";
+/** What a floating note asks of the main window, to play an episode there (`MainWindow.asked`). */
+export const PLAY = "play-episode";
 
 class Player {
   episode = $state.raw<Episode | null>(null);
@@ -166,7 +151,7 @@ class Player {
    */
   play(episode: Episode, at?: number) {
     if (!here) {
-      void announce({ type: "play", episode, at });
+      askMain(PLAY, { episode, at });
       return;
     }
     const audio = this.#element;
@@ -375,3 +360,9 @@ class Player {
 }
 
 export const player = new Player();
+
+/** Plays the episode another window asked the main window to (`PLAY`), from where it said. */
+export function playAsked(data: unknown) {
+  const { episode, at } = data as { episode: Episode; at?: number };
+  player.play(episode, at);
+}

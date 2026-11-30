@@ -14,8 +14,8 @@ export type WindowMessage =
   | { type: "attachment"; id: string }
   /** Show this note in the main window. */
   | { type: "show"; id: string }
-  /** Play this episode in the main window's player (a floating note's Play), from `at` seconds if given. */
-  | { type: "play"; episode: import("../player/player.svelte").Episode; at?: number }
+  /** A plugin asks the main window to do something (`askMain`): a floating note's Play, to play the episode there. */
+  | { type: "ask-main"; ask: string; data: unknown }
   /** Preferences changed (theme, text, window look): only those, as saved, so the others stay as each window has them. */
   | { type: "prefs"; changed: Record<string, unknown> }
   /** The app's language was chosen (i18n/index.svelte.ts). */
@@ -104,4 +104,9 @@ export async function onAnnounce(handler: (message: WindowMessage) => void) {
   const listener = (event: MessageEvent<WindowMessage>) => handler(event.data);
   channel.addEventListener("message", listener);
   return () => channel?.removeEventListener("message", listener);
+}
+
+/** Asks the main window to do what a plugin's `MainWindow.asked` says it can, by its name (a floating note's Play). */
+export function askMain(ask: string, data: unknown) {
+  void announce({ type: "ask-main", ask, data });
 }

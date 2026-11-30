@@ -43,7 +43,6 @@
   import { dismissPosts, feeds, type Row, savePost, undoDismissal } from "./lib/feeds/feeds.svelte";
   import type { Dismissal } from "./lib/feeds/marks";
   import { postEpisode } from "./lib/player/episodes";
-  import { playerKey } from "./lib/player/keys";
   import { player } from "./lib/player/player.svelte";
   import { EDGE, type Frames, pull, slide, swipes, type Swipe } from "./lib/gestures";
   import { canPrint, copyText, isApple, isIOS, isMobile, isNewNoteShortcut, newNoteKey, openExternal } from "./lib/platform";
@@ -570,7 +569,7 @@
       return;
     }
     // ⌘P (Ctrl+P) previews the open note as a PDF, rather than printing the window. In the
-    // preview, it prints or saves (PdfPreview.svelte). Not ⌃⌘P, the player's (player/keys.ts).
+    // preview, it prints or saves (PdfPreview.svelte). Not ⌃⌘P, the podcast player's (a plugin's `keys`).
     if (event.metaKey !== event.ctrlKey && !event.shiftKey && !event.altKey && event.key.toLowerCase() === "p") {
       event.preventDefault();
       event.stopPropagation();
@@ -682,7 +681,7 @@
       return;
     }
     if (modalOpen()) return;
-    if (playerKey(event) || dismissKey(event)) {
+    if (plugins.keys.some((keys) => keys.press(event)) || dismissKey(event)) {
       event.preventDefault();
       return;
     }

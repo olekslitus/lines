@@ -1,3 +1,4 @@
+import { untrack } from "svelte";
 import { builtIn } from "../../plugins";
 import { customThemes } from "../themes/custom.svelte";
 import { themeDrafts } from "../themes/drafts.svelte";
@@ -6,7 +7,7 @@ import { announce, onAnnounce } from "../windows/channel";
 import { plainTextLanguage } from "./plainText";
 import { soundPacks } from "../sounds/packs.svelte";
 import type { NoteMeta } from "../notes/types";
-import type { AppStyle, Contributions, EmbedLink, IconSet, KeyboardSound, NoteLanguage, Palette, Plugin, Theme, ThemeDefinition } from "./types";
+import type { AppStyle, Contributions, EmbedLink, IconSet, KeyboardSound, MainWindow, NoteLanguage, Palette, Plugin, Theme, ThemeDefinition } from "./types";
 
 /*
  * The plugins lines has, which of them are on, and what the ones on add. Everything that asks for a
@@ -109,6 +110,10 @@ class Plugins {
   readonly noteViews = $derived(this.#from("noteViews"));
   readonly libraryFiles = $derived(this.#from("libraryFiles"));
   readonly linkOpeners = $derived(this.#from("linkOpeners"));
+  readonly docked = $derived(this.#from("docked"));
+  readonly keys = $derived(this.#from("keys"));
+  readonly noteMenu = $derived(this.#from("noteMenu"));
+  readonly mainWindow = $derived(this.#from("mainWindow"));
 
   constructor() {
     // Turned on or off in another window (Settings is one in the desktop apps).
@@ -138,6 +143,36 @@ class Plugins {
   /** Has every plugin write what it keeps again, encrypted or not as the app lock now says, one after another. */
   async rewrite() {
     for (const kept of this.kept) await kept.rewrite?.();
+  }
+
+  /**
+   * Starts what the running plugins do in the main window (`MainWindow`), and from now on what's
+   * turned on, stopping what's turned off. Once, in the main window, sync started.
+   */
+  startMain(synced: Promise<void>) {
+    const started = new Set<MainWindow>();
+    $effect.root(() => {
+      $effect(() => {
+        const now = new Set(this.mainWindow);
+        untrack(() => {
+          for (const work of started) {
+            if (now.has(work)) continue;
+            started.delete(work);
+            work.stop?.();
+          }
+          for (const work of now)
+            if (!started.has(work)) {
+              started.add(work);
+              void Promise.resolve(work.start?.(synced)).catch((error) => console.error("lines: a plugin's work in the main window failed to start", error));
+            }
+        });
+      });
+    });
+  }
+
+  /** Does what another window asked the main window to (`askMain`), if a running plugin can. */
+  asked(ask: string, data: unknown) {
+    this.mainWindow.find((work) => work.asked?.[ask])?.asked?.[ask](data);
   }
 
   isActive(plugin: Plugin) {

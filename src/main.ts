@@ -20,7 +20,6 @@ import { feeds } from "./lib/feeds/feeds.svelte";
 import { imports } from "./lib/imports/imports.svelte";
 import { lists } from "./lib/library/lists.svelte";
 import { ratings } from "./lib/library/ratings.svelte";
-import { player } from "./lib/player/player.svelte";
 import { lock } from "./lib/lock/lock.svelte";
 import { arrived, removeUnusedAttachments } from "./lib/notes/attachments";
 import { lockedNotes } from "./lib/notes/locked.svelte";
@@ -133,8 +132,8 @@ void onAnnounce(async (message) => {
   } else if (message.type === "floating") {
     if (message.open) floatingOpen.add(message.id);
     else floatingOpen.delete(message.id);
-  } else if (message.type === "play" && isMain) {
-    player.play(message.episode, message.at);
+  } else if (message.type === "ask-main" && isMain) {
+    plugins.asked(message.ask, message.data);
   } else if (message.type === "show" && isMain) {
     notes.show(message.id);
     if (isTauri) {
@@ -194,11 +193,11 @@ async function start() {
   );
   await sync.load();
   const synced = sync.start();
-  // Only the main window fetches feeds, as it syncs (what was done with their posts too), and plays episodes; and keeps lists on other sites in step.
+  // Only the main window fetches feeds, as it syncs (what was done with their posts too); keeps lists on other sites in step; and does what plugins do here alone (plays episodes).
   sync.shareFolder(feeds.marksFolder);
   void feeds.start().catch((error) => console.error("lines: couldn't read the feeds kept", error));
   void lists.start(synced).catch((error) => console.error("lines: couldn't keep lists in step", error));
-  void player.load();
+  plugins.startMain(synced);
   // Settings, in its own window, asks this one to sync, lock and add notes.
   if (isTauri) {
     serveSettings(

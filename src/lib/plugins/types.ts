@@ -4,7 +4,7 @@ import type { EditorView } from "@codemirror/view";
 import type { SyntaxNode } from "@lezer/common";
 import type { MarkdownConfig } from "@lezer/markdown";
 import type { Component } from "svelte";
-import type { Feed } from "../feeds/parse";
+import type { Feed, Named } from "../feeds/parse";
 import type { PaletteColor } from "../palette";
 import type { SlashCommand } from "../editor/slashCommands";
 import type { IconName } from "../icons/icons";
@@ -12,9 +12,9 @@ import type { NoteStats } from "../notes/stats";
 import type { Entry } from "../notes/store.svelte";
 import type { NoteMeta } from "../notes/types";
 import type { Asking } from "../outside";
-import type { Episode } from "../player/player.svelte";
 import type { Parts } from "../print/parts";
 import type { ImportWork } from "../imports/imports.svelte";
+import type { MenuItem } from "../ui.svelte";
 
 /*
  * What a plugin is, and what it can add to lines (docs/plugins.md). lines' own languages, themes,
@@ -120,6 +120,14 @@ export interface Contributions {
   libraryFiles?: LibraryFiles[];
   /** Links in notes a plugin opens itself, rather than in the browser or the file's app: a quote's link to its place in a book. */
   linkOpeners?: LinkOpener[];
+  /** What docks at the foot of the sidebar, or of the note list while the sidebar's a drawer: the podcast player. */
+  docked?: Docked[];
+  /** Keys a plugin answers anywhere in the main window, a note's text too, before the app's own: the podcast player's. */
+  keys?: Keys[];
+  /** Items a plugin adds to a note's menu in the list (right-click its row): Play Episode. */
+  noteMenu?: NoteMenu[];
+  /** What a plugin does in the main window alone, which syncs and plays: work it starts there, and what other windows ask of it. */
+  mainWindow?: MainWindow[];
 }
 
 /**
@@ -180,6 +188,64 @@ export interface Kept {
   rewrite?(): Promise<void>;
   /** Keeps what it has only in memory (where a book is read to, an episode played to) before the window locks, closes or quits. */
   save?(): Promise<void>;
+}
+
+/**
+ * What docks at the foot of the sidebar where that's a column, else of the note list (`ui.dockInSidebar`):
+ * the podcast player (MiniPlayer.svelte). The Add button on a phone sits above it while it's shown.
+ */
+export interface Docked {
+  id: string;
+  /** Whether it has something to show now: an episode in the player. */
+  shown(): boolean;
+  /** Drawn there, where it shows only while it has something; `class` places it in the note list. */
+  component: Component<{ class?: string }>;
+}
+
+/** Keys a plugin answers anywhere in the main window (App.svelte), in a note's text too: the podcast player's ⌃⌘P. */
+export interface Keys {
+  /** Does what a key pressed asks, if it's one of the plugin's and there's something for it to do: whether it did. */
+  press(event: KeyboardEvent): boolean;
+}
+
+/** Items a plugin adds to a note's menu in the list (NoteRow.svelte), in a section of their own: an episode note's Play. */
+export interface NoteMenu {
+  /** Its items for a note, not one in the Trash: none where it has nothing for it. */
+  items(entry: Entry): Exclude<MenuItem, "separator">[];
+}
+
+/**
+ * What a plugin does in the main window alone, which syncs, fetches and plays (main.ts): work it
+ * starts once notes are loaded, stopped while it's turned off; and what the other windows (a
+ * floating note) ask it to do, with `askMain` (windows/channel.ts).
+ */
+export interface MainWindow {
+  /** Starts its work, sync started (`synced` resolves once its first pass is done); again if it's turned off and on. */
+  start?(synced: Promise<void>): void | Promise<void>;
+  /** Stops it, turned off. */
+  stop?(): void;
+  /** What another window can ask of it, by name, and the data that comes with it. */
+  asked?: Record<string, (data: unknown) => void>;
+}
+
+/** Something to play: a feed's episode, an `episode` note's audio, or a sound a note links to a time in. */
+export interface Episode {
+  /** What its place is kept under. */
+  key: string;
+  audio: string;
+  title: string;
+  /** The podcast it's an episode of. */
+  show?: string;
+  /** Its picture: a feed's, on the web; or a note's cover, an attachment's name. */
+  artwork?: string;
+  cover?: string;
+  /** Its length in seconds, as its feed or note says, until the audio says itself. */
+  duration?: number;
+  /** Its transcript and chapters, where its feed names them (Podcasting 2.0's). */
+  transcript?: Named;
+  chapters?: Named;
+  /** Where it opens from the player: its post in the Feeds, or its `episode` note; a sound alone opens nowhere. */
+  from: { feed: string; post: string } | { note: string } | { sound: string };
 }
 
 /**

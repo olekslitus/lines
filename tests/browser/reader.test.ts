@@ -800,6 +800,27 @@ test("with the app lock on, what's kept of feeds is encrypted; Erase This Device
   expect(await stored(app)).toEqual({ feeds: [], posts: [], marks: [] });
 });
 
+test("a feed subscribed to while what's kept is read at start stays, its posts with it, though its note isn't made yet", async () => {
+  app = await openApp();
+  const page = app.page;
+  await page.waitForFunction(() => window.testing.feeds.loaded);
+  const early = "https://early.example/feed.xml";
+  const during = "https://during.example/feed.xml";
+  const feeds = { early: await madeFeed(app, early, 3), during: await madeFeed(app, during, 2) };
+  // What's kept read again, as at start: one feed taken just before, another as it reads, neither's note made yet.
+  const kept = await page.evaluate(
+    async ({ early, during, feeds: made }) => {
+      const { feeds } = window.testing;
+      await feeds.take(early, made.early, {});
+      await Promise.all([feeds.load(), feeds.take(during, made.during, {})]);
+      return [early, during].map((url) => feeds.posts(url).length);
+    },
+    { early, during, feeds },
+  );
+  expect(kept).toEqual([3, 2]);
+  await untilStored(app, (stored) => stored.feeds.length === 2 && stored.posts.length === 5);
+});
+
 test("at start, what's kept of a feed no note subscribes to goes", async () => {
   app = await openApp();
   await serveBlog(app);

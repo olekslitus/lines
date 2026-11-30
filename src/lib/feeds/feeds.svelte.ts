@@ -411,16 +411,18 @@ class Feeds {
 
   /**
    * Reads what's kept, letting go of the feeds no note subscribes to any more (a trashed one still
-   * keeps its); unless a locked note is closed, which may be one that does.
+   * keeps its); unless a locked note is closed, which may be one that does. A feed taken here
+   * meanwhile (subscribed to as Lines starts) stays as it was taken, though its note isn't made yet.
    */
   async load() {
     let kept = await feedStorage.all();
     if (!notes.entries.some(({ note }) => isClosed(note))) {
-      const noted = new Set(notes.entries.map(({ meta }) => feedOf(meta.properties)));
+      const noted = new Set([...notes.entries.map(({ meta }) => feedOf(meta.properties)), ...this.records.keys()]);
       await Promise.all(kept.filter((record) => !noted.has(record.url)).map((record) => feedStorage.delete(record)));
       kept = kept.filter((record) => noted.has(record.url));
     }
-    this.records = new Map(kept.map((record) => [record.url, record]));
+    // Those taken meanwhile are as just fetched, newer than what was read of them.
+    this.records = new Map([...kept.map((record) => [record.url, record] as const), ...this.records]);
     // Each feed's marks, with any another tab sent meanwhile; as one, if two tabs each kept them.
     const doubled = new Set<string>();
     for (const { id, feed, marks } of await feedStorage.marks()) {

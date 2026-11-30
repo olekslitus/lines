@@ -1,9 +1,8 @@
-import { readAtMost } from "../feeds/fetch";
+import { getPage, isPublic, readAtMost, request } from "../web/requests";
 import { attachmentNameOf } from "../notes/attachments";
 import { iconPicture } from "../pictures";
 import type { Cover } from "./note";
-import type { Page } from "./page";
-import { getPage, isPublic, request } from "./web";
+import type { Page } from "../web/page";
 
 /*
  * A site's icon, as the cover of a note for something of the site's that has no picture of its own

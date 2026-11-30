@@ -1,5 +1,5 @@
-import { readAtMost } from "../feeds/fetch";
-import { markdownLink } from "../feeds/markdown";
+import { isPublic, readAtMost, request } from "../web/requests";
+import { markdownLink } from "../web/markdown";
 import { attachmentNameOf, putAttachment } from "../notes/attachments";
 import { mentionOf, propertyOf } from "../notes/properties";
 import type { Entry } from "../notes/store.svelte";
@@ -9,7 +9,6 @@ import type { LibraryItem } from "../plugins/types";
 import { iconCover } from "./icon";
 import { firstStatus } from "./shelves.svelte";
 import { COVER_WIDTH, libraryNoteText } from "./text";
-import { isPublic, request } from "./web";
 
 /** The longest side a cover is kept at: sharp in a note on a Retina screen, and light to sync. */
 const COVER_SIDE = 1200;

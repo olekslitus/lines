@@ -8,7 +8,8 @@ import { lookUp } from "./lookup";
 import { addedAgain, libraryNoteOf } from "./same";
 import { namedValues } from "./note";
 import { firstStatus, shelves } from "./shelves.svelte";
-import { known, libraryNoteText } from "./text";
+import { libraryNoteText } from "./text";
+import { known } from "../web/values";
 
 /*
  * Adding to the library from Add to Library (AddToLibrary.svelte): what a search found, or a link

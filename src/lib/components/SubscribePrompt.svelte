@@ -1,7 +1,7 @@
 <script lang="ts">
   import { speak } from "../a11y";
   import { feedError, feeds } from "../feeds/feeds.svelte";
-  import { FetchError } from "../feeds/fetch";
+  import { FetchError } from "../web/requests";
   import { NoFeed } from "../feeds/find";
   import { t } from "../i18n/index.svelte";
   import { notes } from "../notes/store.svelte";

@@ -1,4 +1,4 @@
-import { request } from "../../lib/library/web";
+import { request } from "../../lib/web/requests";
 import { pause } from "../../lib/pacing";
 import type { ExportBook, ReaderDocument } from "./sources";
 

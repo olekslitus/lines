@@ -1,4 +1,4 @@
-import { readPage } from "../../lib/library/page";
+import { readPage } from "../../lib/web/page";
 import { initialData, type ListedVideo, object, objects, onYouTube, text, videosIn } from "./data";
 
 /*

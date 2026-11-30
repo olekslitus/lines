@@ -3,9 +3,9 @@ import type { Asking } from "../outside";
 import { plugins } from "../plugins/registry.svelte";
 import type { LibraryItem } from "../plugins/types";
 import { linkId } from "./keys";
-import { absolute, type Page } from "./page";
-import { known } from "./text";
-import { getPage, LookupError } from "./web";
+import { absolute, type Page } from "../web/page";
+import { known } from "../web/values";
+import { getPage, LookupError } from "../web/requests";
 
 /**
  * What `link` is, asked of the sources in turn (the registry's order: each site's, then those that

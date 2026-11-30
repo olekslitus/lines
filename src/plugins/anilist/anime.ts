@@ -1,4 +1,4 @@
-import { known, names, seasonOf, yearOf } from "../../lib/library/text";
+import { known, names, seasonOf, yearOf } from "../../lib/web/values";
 import type { LibraryItem } from "../../lib/plugins/types";
 import type { Media } from "./api";
 

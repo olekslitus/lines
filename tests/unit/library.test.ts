@@ -38,15 +38,16 @@ const answer = (url: string, init?: RequestInit) => {
 stubApp({ isTauri: false, webFetch: async () => async (url: string, init?: RequestInit) => answer(url, init) });
 
 const text = await import("../../src/lib/library/text");
+const values = await import("../../src/lib/web/values");
 const { escapeMarkdown, propertyValue } = await import("../../src/lib/notes/escape");
 const { frontMatter, itemsOf, mentionOf, nameOf, propertyOf, readMention, setProperties } = await import("../../src/lib/notes/properties");
 const { computeMeta, extractTags } = await import("../../src/lib/notes/parse");
 const { plainLine } = await import("../../src/lib/notes/stats");
 const { pacing, withTimeout } = await import("../../src/lib/pacing");
-const { getPage, isPublic, pageSummary } = await import("../../src/lib/library/web");
+const { getPage, isPublic, pageSummary } = await import("../../src/lib/web/requests");
 const { libraryNote } = await import("../../src/lib/library/note");
 const { subtitleOf } = await import("../../src/lib/library/rows");
-const { readPage, decodeEntities } = await import("../../src/lib/library/page");
+const { readPage, decodeEntities } = await import("../../src/lib/web/page");
 const { itemOfPage } = await import("../../src/plugins/web-pages/read");
 const { webPages } = await import("../../src/plugins/web-pages");
 const { youtube, youtubeId } = await import("../../src/plugins/youtube");
@@ -244,10 +245,10 @@ describe("what something's about", () => {
   });
 
   test("values are written alike, whatever the source", () => {
-    expect([text.dayOf("2009-10-24T23:57:33-07:00"), text.dayOf("+2023-10-18T00:00:00Z"), text.dayOf("1987")]).toEqual(["2009-10-24", "2023-10-18", undefined]);
-    expect([text.yearOf("September 1, 1990"), text.yearOf(2024), text.yearOf("05 Nov 2021 00:00:00 GMT")]).toEqual(["1990", "2024", "2021"]);
-    expect([text.isoSeconds("PT2H47M"), text.isoSeconds("PT3M34S"), text.isoSeconds("P0DT1H"), text.isoSeconds("3:34")]).toEqual([10020, 214, 3600, undefined]);
-    expect([text.clock(214), text.clock(3733), text.runtime(10020)]).toEqual(["3:34", "1:02:13", "167 min"]);
+    expect([values.dayOf("2009-10-24T23:57:33-07:00"), values.dayOf("+2023-10-18T00:00:00Z"), values.dayOf("1987")]).toEqual(["2009-10-24", "2023-10-18", undefined]);
+    expect([values.yearOf("September 1, 1990"), values.yearOf(2024), values.yearOf("05 Nov 2021 00:00:00 GMT")]).toEqual(["1990", "2024", "2021"]);
+    expect([values.isoSeconds("PT2H47M"), values.isoSeconds("PT3M34S"), values.isoSeconds("P0DT1H"), values.isoSeconds("3:34")]).toEqual([10020, 214, 3600, undefined]);
+    expect([values.clock(214), values.clock(3733), values.runtime(10020)]).toEqual(["3:34", "1:02:13", "167 min"]);
   });
 });
 
@@ -1159,8 +1160,8 @@ describe("AniList and MyAnimeList", () => {
     expect(animeIn(new URL("https://anilist.co/user/someone"))).toBeNull();
     expect(myanimelist.animeIn(new URL("https://myanimelist.net/anime/52991/Sousou_no_Frieren"))).toBe(52991);
     expect(myanimelist.animeIn(new URL("https://myanimelist.net/manga/126287"))).toBeNull();
-    expect(text.seasonOf("FALL", 2023)).toBe("Fall 2023");
-    expect(text.seasonOf("fall", undefined)).toBeUndefined();
+    expect(values.seasonOf("FALL", 2023)).toBe("Fall 2023");
+    expect(values.seasonOf("fall", undefined)).toBeUndefined();
   });
 
   test("one AniList, for anime and comics: AniList's ids are one numbering, MyAnimeList's anime and manga two", () => {

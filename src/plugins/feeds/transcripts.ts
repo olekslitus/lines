@@ -1,5 +1,5 @@
-import { parseHtml } from "../../lib/feeds/html";
-import { plainText } from "../../lib/feeds/markdown";
+import { parseHtml } from "../../lib/web/html";
+import { plainText } from "../../lib/web/markdown";
 
 /*
  * Podcasting 2.0's transcripts and chapters (https://podcastindex.org/namespace/1.0): an episode in

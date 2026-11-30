@@ -2,7 +2,7 @@ import { isolateHistory } from "@codemirror/commands";
 import type { EditorState, Line, Transaction, TransactionSpec } from "@codemirror/state";
 import { continueMarkup } from "../editor/markdownKeys";
 import { parsedTo, treeTo } from "../editor/util";
-import { clock } from "../library/text";
+import { clock } from "../web/values";
 import { escapeMarkdown } from "../notes/escape";
 import { frontMatter } from "../notes/properties";
 

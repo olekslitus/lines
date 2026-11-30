@@ -1,7 +1,7 @@
 import { t } from "../../lib/i18n/index.svelte";
-import type { Page } from "../../lib/library/page";
-import { known } from "../../lib/library/text";
-import { getJson, getPage, isPublic } from "../../lib/library/web";
+import type { Page } from "../../lib/web/page";
+import { known } from "../../lib/web/values";
+import { getJson, getPage, isPublic } from "../../lib/web/requests";
 import { isTauri } from "../../lib/platform";
 import type { LibraryItem, LibrarySource, Plugin } from "../../lib/plugins/types";
 import { itemOfPage } from "./read";

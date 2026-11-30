@@ -1,6 +1,7 @@
 import { dayOf } from "../notes/calendar";
 import type { LibraryItem } from "../plugins/types";
-import { known, libraryTag } from "./text";
+import { libraryTag } from "./text";
+import { known } from "../web/values";
 import { linkKey } from "./keys";
 
 /*

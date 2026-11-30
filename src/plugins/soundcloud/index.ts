@@ -1,12 +1,12 @@
 import { solid } from "../../lib/colors";
 import { drawSitePlayer, type SitePlayer, webLink } from "../../lib/editor/sitePlayer";
-import { fetchFeed, FetchError } from "../../lib/feeds/fetch";
+import { fetchFeed } from "../../lib/feeds/fetch";
+import { FetchError, getJson, pageInApps } from "../../lib/web/requests";
 import { feedItem } from "../../lib/feeds/item";
 import { NotAFeed, readFeed } from "../../lib/feeds/parse";
 import { t } from "../../lib/i18n/index.svelte";
-import { decodeEntities } from "../../lib/library/page";
-import { clock, isoSeconds, known } from "../../lib/library/text";
-import { getJson, pageInApps } from "../../lib/library/web";
+import { decodeEntities } from "../../lib/web/page";
+import { clock, isoSeconds, known } from "../../lib/web/values";
 import type { Embed, LibraryItem, LibrarySource, Plugin } from "../../lib/plugins/types";
 
 /*

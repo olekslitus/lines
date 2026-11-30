@@ -3,10 +3,11 @@ import { escapeMarkdown } from "../notes/escape";
 import { address, BLOCK_ELEMENTS, BLOCKS, parseHtml, SKIPPED } from "./html";
 
 /*
- * A feed's HTML as Markdown, for reading a post as a note is drawn: the page is read where nothing
- * in it runs or loads (html.ts) and walked, keeping paragraphs, headings, links, emphasis, lists,
- * quotes, code, pictures and simple tables, and dropping everything else.
- * No HTML is ever put into the page as it came, and nothing in a post is ever more than text there:
+ * HTML from the web as Markdown (a feed's post, read as a note is drawn; a paste; another app's
+ * notes): the page is read where nothing in it runs or loads (html.ts) and walked, keeping
+ * paragraphs, headings, links, emphasis, lists, quotes, code, pictures and simple tables, and
+ * dropping everything else.
+ * No HTML is ever put into the page as it came, and nothing in it is ever more than text there:
  * its words are escaped (notes/escape.ts), its code has no language (so nothing draws or runs it),
  * and its links go only to the web or to mail.
  */

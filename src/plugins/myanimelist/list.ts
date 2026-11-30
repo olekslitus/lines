@@ -1,7 +1,7 @@
 import { t } from "../../lib/i18n/index.svelte";
 import { ListError } from "../../lib/library/lists";
-import { known, names, seasonOf, yearOf } from "../../lib/library/text";
-import { request } from "../../lib/library/web";
+import { known, names, seasonOf, yearOf } from "../../lib/web/values";
+import { request } from "../../lib/web/requests";
 import { pacing } from "../../lib/pacing";
 import { isTauri, openExternal } from "../../lib/platform";
 import type { ListAccount, ListEntry, ListSite } from "../../lib/plugins/types";

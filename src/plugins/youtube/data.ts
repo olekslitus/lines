@@ -1,4 +1,4 @@
-import { readDuration } from "../../lib/feeds/dates";
+import { readDuration } from "../../lib/web/dates";
 
 /*
  * What YouTube's pages say in their own data (`ytInitialData`, and the same shapes in what its

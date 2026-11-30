@@ -1,5 +1,6 @@
 import type { Asking } from "../outside";
-import { FetchError, fetchFeed, type Validators } from "./fetch";
+import { fetchFeed, type Validators } from "./fetch";
+import { FetchError } from "../web/requests";
 import { isFeed, isPodcast, readFeed, type Feed } from "./parse";
 
 /*

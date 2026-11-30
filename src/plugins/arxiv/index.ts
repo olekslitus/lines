@@ -1,5 +1,5 @@
 import { t } from "../../lib/i18n/index.svelte";
-import { known, names } from "../../lib/library/text";
+import { known, names } from "../../lib/web/values";
 import { isTauri } from "../../lib/platform";
 import type { LibraryItem, LibrarySource, Paper, PaperSource, Plugin } from "../../lib/plugins/types";
 import { arxivLinkId, arxivText } from "./links";

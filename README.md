@@ -347,14 +347,13 @@ src/
       plainText.ts           How a note shows while its format's plugin is off
     paper.svelte.ts          The paper chosen in Settings → Plugins → Paper, as custom properties editor.css draws
     library/
-      text.ts                A library note's text from what a source found (the same for every way of adding one), and values written alike
+      text.ts                A library note's text from what a source found (the same for every way of adding one)
       note.ts                That text with its cover downloaded and kept as an attachment
       lookup.ts              Asking the sources in turn what a link is
       linkNotes.ts           A note that's just a link, looked up as it becomes one and filled in as one change
       adding.ts              Add to Library (components/AddToLibrary.svelte): what a search found, as a note filled in from its page
       addLink.ts             Add to Library from a link's menu: makes its note and mentions it in its place
       bookmarks.ts           A browser's exported bookmarks read (Netscape's file, Firefox's backup), as resources; bookmarkImport.ts, what importing them writes
-      page.ts  web.ts        What a page says about itself, read as text; asking the web as Lines
       shelves.svelte.ts      The Library's rows in the sidebar; rows.ts, what a note's row on its shelf shows
       ratings.svelte.ts      What each kind is rated on (Settings → Library → Ratings); ratings.ts, those choices as ratings.json keeps and merges them
     imports/
@@ -365,13 +364,18 @@ src/
     feeds/
       feeds.svelte.ts        Feeds subscribed to (notes with `feed:`), fetching them in turn, their posts, read, unread and dismissed, saving one to the Library
       marks.ts               What was done with posts, synced as a file for each feed and merged mark by mark
-      parse.ts  markdown.ts  Reading RSS, Atom, RSS 1.0 (mended where they're broken) and JSON Feed; a post's HTML as Markdown, by walking it
-      html.ts  text.ts       Reading HTML from the web where nothing in it runs; a comment's HTML as text Lines draws itself
+      parse.ts               Reading RSS, Atom, RSS 1.0 (mended where they're broken) and JSON Feed
+      text.ts                A comment's HTML as text Lines draws itself
       thread.svelte.ts       A post's discussion as the reader shows it (components/Discussion.svelte): folding, and the keys from comment to comment
       fetch.ts  find.ts      Fetching a feed, asking whether it changed; finding the feed a site's page names
       posts.ts  storage.ts   Keeping the newest 200 posts of each, on this device (`lines-feeds`), encrypted under the app lock
-      opml.ts  dates.ts      OPML in and out; the dates and durations feeds write
+      opml.ts                OPML in and out
       groups.ts              Which of the sidebar's kinds a feed is: RSS, Atom, JSON Feed or a podcast's
+    web/                     What the core and plugins read from the web, alike
+      requests.ts            Asking the web as Lines: JSON, pages, a body read only so far, giving up after a while
+      page.ts                What a page says about itself, read as text
+      html.ts  markdown.ts   Reading HTML from the web where nothing in it runs; HTML as Markdown, by walking it (a post, a paste, an import)
+      dates.ts  values.ts    The dates and durations feeds write; values (dates, lengths, names) as notes' properties write them
     player/
       player.svelte.ts       The podcast player: one audio element for all of Lines, where each episode was stopped, the media keys
       episodes.ts  notePlay.ts  A post's or an `episode` note's episode; the Play button in an episode note

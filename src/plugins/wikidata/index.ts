@@ -1,6 +1,6 @@
 import { language, t } from "../../lib/i18n/index.svelte";
-import { known, names, runtime, yearOf } from "../../lib/library/text";
-import { getJson } from "../../lib/library/web";
+import { known, names, runtime, yearOf } from "../../lib/web/values";
+import { getJson } from "../../lib/web/requests";
 import type { LibraryItem, LibrarySource, Plugin } from "../../lib/plugins/types";
 
 /*

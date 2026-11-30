@@ -1,6 +1,6 @@
 import { t } from "../../lib/i18n/index.svelte";
-import { clock, known, yearOf } from "../../lib/library/text";
-import { getJson } from "../../lib/library/web";
+import { clock, known, yearOf } from "../../lib/web/values";
+import { getJson } from "../../lib/web/requests";
 import { pacing } from "../../lib/pacing";
 import type { LibraryItem, LibrarySource, Plugin } from "../../lib/plugins/types";
 
@@ -8,7 +8,7 @@ import type { LibraryItem, LibrarySource, Plugin } from "../../lib/plugins/types
  * MusicBrainz (musicbrainz.org), the open encyclopedia of music: songs and albums by a link to them
  * there, or by a link to them on Spotify, Apple Music, Bandcamp, Deezer or Tidal that MusicBrainz
  * knows; their covers from the Cover Art Archive. MusicBrainz asks for one request a second, and for
- * apps to say who they are (web.ts). Only the link, or the id in it, is sent. It answers web pages too.
+ * apps to say who they are (lib/web/requests.ts). Only the link, or the id in it, is sent. It answers web pages too.
  */
 
 const API = "https://musicbrainz.org/ws/2";

@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from "bun:test";
-import { readDate, readDuration } from "../../src/lib/feeds/dates";
+import { readDate, readDuration } from "../../src/lib/web/dates";
 import { isFeed, mend, type Post } from "../../src/lib/feeds/parse";
 import { backoff, DAY, KEEP, merge, type KeptPost } from "../../src/lib/feeds/posts";
 import { applyMarks, type FeedMarks, GONE_FOR, latestOf, marked, markKey, type Marks, mergeFeed, readShard, shardOf, stateOf, tidyFeed, withCleared, writeShard } from "../../src/lib/feeds/marks";
@@ -14,7 +14,7 @@ import { stubApp } from "./stubs";
 
 stubApp();
 mock.module("../../src/lib/release", () => ({ VERSION: "0.0.0", REPO: "https://github.com/olekslitus/lines" }));
-const { encodingOf, readAtMost } = await import("../../src/lib/feeds/fetch");
+const { encodingOf, readAtMost } = await import("../../src/lib/web/requests");
 const { linkOf, looksLikeFeed, usualFeeds } = await import("../../src/lib/feeds/find");
 const { formatAgo } = await import("../../src/lib/format");
 const { iconsOf, iconToAsk } = await import("../../src/lib/library/icon");

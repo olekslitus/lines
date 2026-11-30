@@ -1,6 +1,6 @@
 import { t } from "../../lib/i18n/index.svelte";
-import { known, names, seasonOf, yearOf } from "../../lib/library/text";
-import { getJson } from "../../lib/library/web";
+import { known, names, seasonOf, yearOf } from "../../lib/web/values";
+import { getJson } from "../../lib/web/requests";
 import { pacing } from "../../lib/pacing";
 import type { LibraryItem, LibrarySource, ListEntry, Plugin } from "../../lib/plugins/types";
 import { list } from "./list";

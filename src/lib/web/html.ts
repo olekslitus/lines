@@ -1,7 +1,7 @@
 /*
  * HTML from the web (a feed's posts, a site's comments), read safely: into a document of its own,
  * DOMParser's, where nothing in it runs or loads, and its addresses kept only where they lead
- * somewhere allowed. What's made of it (markdown.ts, text.ts) is only ever text.
+ * somewhere allowed. What's made of it (markdown.ts, feeds/text.ts) is only ever text.
  */
 
 /** Addresses on the web: no `file:`, `javascript:` or `data:`. */

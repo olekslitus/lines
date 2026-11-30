@@ -1,20 +1,20 @@
 <script lang="ts">
-  import { speak } from "../../a11y";
-  import { feeds } from "../../feeds/feeds.svelte";
-  import { t } from "../../i18n/index.svelte";
-  import Icon from "../../icons/Icon.svelte";
-  import { downloadText, isTauri } from "../../platform";
-  import { FEED_REFRESH, type FeedRefresh, prefs } from "../../prefs.svelte";
-  import Button from "../ui/Button.svelte";
-  import Callout from "../ui/Callout.svelte";
-  import FieldGroup from "../ui/FieldGroup.svelte";
-  import FieldRow from "../ui/FieldRow.svelte";
-  import Segmented from "../ui/Segmented.svelte";
-  import Select from "../ui/Select.svelte";
-  import Switch from "../ui/Switch.svelte";
-  import TextField from "../ui/TextField.svelte";
-  import { termsOf, writeTerms } from "../../feeds/filters";
-  import { mutedWords } from "../../feeds/muted.svelte";
+  import { speak } from "../../lib/a11y";
+  import { feeds } from "../../lib/feeds/feeds.svelte";
+  import { t } from "../../lib/i18n/index.svelte";
+  import Icon from "../../lib/icons/Icon.svelte";
+  import { downloadText, isTauri } from "../../lib/platform";
+  import { FEED_REFRESH, type FeedRefresh, prefs } from "../../lib/prefs.svelte";
+  import Button from "../../lib/components/ui/Button.svelte";
+  import Callout from "../../lib/components/ui/Callout.svelte";
+  import FieldGroup from "../../lib/components/ui/FieldGroup.svelte";
+  import FieldRow from "../../lib/components/ui/FieldRow.svelte";
+  import Segmented from "../../lib/components/ui/Segmented.svelte";
+  import Select from "../../lib/components/ui/Select.svelte";
+  import Switch from "../../lib/components/ui/Switch.svelte";
+  import TextField from "../../lib/components/ui/TextField.svelte";
+  import { termsOf, writeTerms } from "../../lib/feeds/filters";
+  import { mutedWords } from "../../lib/feeds/muted.svelte";
 
   // The feeds' part of Settings → Library: how they're listed in the sidebar, how often they're
   // fetched, whether a post read leaves the list, and OPML in and out; and the words hidden in every

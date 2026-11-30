@@ -9,8 +9,6 @@ import { ratings } from "../library/ratings.svelte";
 import { LOOKS_FILE, readLooks, writeLooks } from "../notes/looks";
 import { looks } from "../notes/looks.svelte";
 import { noteKeys } from "../notes/noteKeys.svelte";
-import { feedOf } from "../feeds/subscribed";
-import { frontMatter, setProperties } from "../notes/properties";
 import { TITLE_LINES } from "../notes/title";
 import { isBlank, notes, opened } from "../notes/store.svelte";
 import { syncRecords, type SyncRecord } from "../notes/storage";
@@ -161,20 +159,11 @@ function conflictCopy(note: Note, kept: Note | undefined): Note {
   if (note.locked && !note.locked.open) {
     return { ...copy, locked: { ...note.locked, title: t("sync.conflicted", { title: note.locked.title || t("sync.untitled") }) } };
   }
-  return { ...copy, body: unsubscribed(markConflicted(note), kept), ...(note.locked ? { locked: { ...note.locked, sealed: "" } } : {}) };
+  return { ...copy, body: ownCopy(markConflicted(note), kept), ...(note.locked ? { locked: { ...note.locked, sealed: "" } } : {}) };
 }
 
-/**
- * A copy of a feed's subscription (feeds/subscribed.ts) is a note of its own, not a second
- * subscription to the same feed: its `feed:` is taken off when the note it's a copy of (`kept`) has
- * the same, which keeps it. Any other `feed:` stays: one that isn't a feed's link is the note's own
- * (`feed: 120 ml at 3am`), and a feed's address changed on one device is a second subscription, the
- * copy's, to keep or put in the Trash.
- */
-function unsubscribed(body: string, kept: Note | undefined) {
-  const feed = feedOf(frontMatter(body)?.properties ?? []);
-  return feed && kept && feed === feedOf(frontMatter(kept.body)?.properties ?? []) ? setProperties(body, { feed: null }) : body;
-}
+/** A copy is a note of its own, not a second of what the note it's a copy of (`kept`) is to a plugin (a feed's subscription). */
+const ownCopy = (body: string, kept: Note | undefined) => plugins.conflictCopies.reduce((text, copy) => copy.copy(text, kept?.body), body);
 
 /**
  * The note's text with its title marked as a conflicted copy's: where its language keeps the title

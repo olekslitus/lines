@@ -58,7 +58,7 @@ const SHARED = new Set(["pele -> mermaid", "styles -> themes"]);
  */
 const FEATURES: [RegExp, string][] = [
   [/^src\/lib\/feeds\//, "feeds"],
-  [/^src\/lib\/components\/(FeedFilters|FeedRows|PostRow|PostView|Discussion|StreamPrompt|SubscribePrompt|settings\/FeedSettings)\.svelte$/, "feeds"],
+  [/^src\/lib\/components\/(FeedFilters|FeedRows|PostRow|PostView|Discussion|StreamPrompt|SubscribePrompt)\.svelte$/, "feeds"],
   [/^src\/lib\/library\//, "library"],
   [/^src\/lib\/components\/(AddToLibrary|LibraryCover|settings\/(LibrarySection|BookmarkImport|ListAccount|RatingSettings|ScaleEditor))\.svelte$/, "library"],
   [/^src\/lib\/player\//, "player"],
@@ -80,7 +80,6 @@ const STILL_IN_THE_CORE: Record<string, string[]> = {
   "src/lib/components/NoteList.svelte": ["feeds", "library"],
   "src/lib/components/NoteRow.svelte": ["library"],
   "src/lib/components/PostRow.svelte": ["player"],
-  "src/lib/components/settings/LibrarySection.svelte": ["feeds"],
   "src/lib/components/settings/Settings.svelte": ["library"],
   "src/lib/components/Sidebar.svelte": ["feeds", "library"],
   "src/lib/editor/Editor.svelte": ["library"],
@@ -91,16 +90,15 @@ const STILL_IN_THE_CORE: Record<string, string[]> = {
   "src/lib/feeds/storage.ts": ["player"],
   "src/lib/imports/imports.svelte.ts": ["library"],
   "src/lib/imports/notes.ts": ["library"],
-  "src/lib/notes/noteDrops.ts": ["feeds"],
   "src/lib/notes/store.svelte.ts": ["library"],
   "src/lib/notes/types.ts": ["feeds"],
   "src/lib/player/episodes.ts": ["feeds", "library"],
   "src/lib/player/player.svelte.ts": ["feeds"],
   "src/lib/plugins/types.ts": ["feeds"],
-  "src/lib/sync/engine.svelte.ts": ["feeds", "library"],
+  "src/lib/sync/engine.svelte.ts": ["library"],
   "src/lib/windows/channel.ts": ["library"],
   "src/lib/windows/settings.svelte.ts": ["library"],
-  "src/main.ts": ["feeds", "library"],
+  "src/main.ts": ["library"],
 };
 
 describe("the core and its plugins", () => {

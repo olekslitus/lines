@@ -6,6 +6,7 @@ import type { NotesPassword } from "../notes/noteKeys.svelte";
 import type { imports } from "../imports/imports.svelte";
 import type { lists } from "../library/lists.svelte";
 import { isDesktopApp } from "../platform";
+import { plugins } from "../plugins/registry.svelte";
 import { prefs, type SettingsOpens } from "../prefs.svelte";
 import { sectionOf, type SettingsSection } from "../components/settings/sections";
 import { ui } from "../ui.svelte";
@@ -97,11 +98,22 @@ const FORWARDED: Record<string, string[]> = {
   lock: ["enable", "disable", "changePassphrase", "setAfter", "setTouchId", "lockNow"],
   lockedNotes: ["unlock", "changePassword", "reset", "setTouchId"],
   notes: ["addSamples", "reset", "setFilter"],
-  feeds: ["importOpml"],
   imports: ["receive", "start", "stop", "undo", "clear"],
   ratings: ["rename"],
   lists: ["signIn", "signOut", "syncNow", "entries"],
 };
+
+/** What's forwarded: lines' own, and what plugins have Settings call (`settingsCalls`), by name. */
+const forwarded = (): Record<string, string[]> => ({
+  ...FORWARDED,
+  ...Object.fromEntries(plugins.settingsCalls.map((calls) => [calls.name, calls.methods])),
+});
+
+/** The objects called: lines' own, and the plugins'. */
+const withPlugins = (own: Record<string, Target>): Record<string, Target> => ({
+  ...own,
+  ...Object.fromEntries(plugins.settingsCalls.map((calls) => [calls.name, calls.target])),
+});
 
 /**
  * The app lock's and locked notes' settings as the main window has them after a call, sent with
@@ -127,9 +139,10 @@ export interface SyncState {
  * `after` takes up the lock settings each leaves there. Sync's state follows the main window's;
  * this resolves once it's first heard.
  */
-export async function forwardToMain(targets: Record<string, Target>, sync: SyncState, after: (state: LockState) => void) {
+export async function forwardToMain(own: Record<string, Target>, sync: SyncState, after: (state: LockState) => void) {
+  const targets = withPlugins(own);
   const waiting = new Map<string, { resolve: (value: unknown) => void; reject: (error: Error) => void }>();
-  for (const [name, names] of Object.entries(FORWARDED)) {
+  for (const [name, names] of Object.entries(forwarded())) {
     for (const method of names) {
       methods(targets[name])[method] = (...args: unknown[]) =>
         new Promise((resolve, reject) => {
@@ -166,7 +179,8 @@ export async function forwardToMain(targets: Record<string, Target>, sync: SyncS
 }
 
 /** In the main window: does what the Settings window asks, and tells it how sync and an import are doing. */
-export function serveSettings(targets: Record<string, Target>, syncState: () => SyncState, lockState: () => LockState) {
+export function serveSettings(own: Record<string, Target>, syncState: () => SyncState, lockState: () => LockState) {
+  const targets = withPlugins(own);
   const tell = () => void announce({ type: "sync-state", state: syncState() });
   const tellImport = () => void announce({ type: "import-state", state: $state.snapshot((targets.imports as typeof imports).state) });
   const tellLists = () => void announce({ type: "lists-state", state: $state.snapshot((targets.lists as typeof lists).state) });
@@ -182,7 +196,7 @@ export function serveSettings(targets: Record<string, Target>, syncState: () => 
       tellLists();
     }
     if (message.type === "open-settings") ui.settings = sectionOf(message.section);
-    if (message.type !== "call" || !FORWARDED[message.target]?.includes(message.method)) return;
+    if (message.type !== "call" || !forwarded()[message.target]?.includes(message.method)) return;
     try {
       const method = methods(targets[message.target])[message.method] as Method;
       const result = await method.apply(targets[message.target], message.args as never[]);

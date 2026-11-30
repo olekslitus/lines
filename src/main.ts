@@ -16,7 +16,6 @@ import FloatingNote from "./lib/components/FloatingNote.svelte";
 import Settings from "./lib/components/settings/Settings.svelte";
 import LockedNote from "./lib/components/LockedNote.svelte";
 import LockScreen from "./lib/components/LockScreen.svelte";
-import { feeds } from "./lib/feeds/feeds.svelte";
 import { imports } from "./lib/imports/imports.svelte";
 import { lists } from "./lib/library/lists.svelte";
 import { ratings } from "./lib/library/ratings.svelte";
@@ -166,7 +165,7 @@ async function start() {
     if (lock.enabled) watchActivity();
   } else if (isSettingsWindow) {
     ui.settings = initialSection();
-    const synced = forwardToMain({ sync, lock, lockedNotes, notes, feeds, imports, ratings, lists }, sync, (state) => {
+    const synced = forwardToMain({ sync, lock, lockedNotes, notes, imports, ratings, lists }, sync, (state) => {
       lock.settings = state.lock;
       noteKeys.settings = state.noteKeys;
     });
@@ -193,15 +192,17 @@ async function start() {
   );
   await sync.load();
   const synced = sync.start();
-  // Only the main window fetches feeds, as it syncs (what was done with their posts too); keeps lists on other sites in step; and does what plugins do here alone (plays episodes).
-  sync.shareFolder(feeds.marksFolder);
-  void feeds.start().catch((error) => console.error("lines: couldn't read the feeds kept", error));
+  // Only the main window syncs what plugins keep (feeds' marks, read with their posts, on or not); keeps lists on other sites in step; and does what plugins do here alone (fetches feeds, plays episodes).
+  for (const kept of plugins.kept) {
+    for (const folder of kept.folders ?? []) sync.shareFolder(folder);
+    void kept.start?.(synced).catch((error) => console.error("lines: a plugin couldn't read what it keeps", error));
+  }
   void lists.start(synced).catch((error) => console.error("lines: couldn't keep lists in step", error));
   plugins.startMain(synced);
   // Settings, in its own window, asks this one to sync, lock and add notes.
   if (isTauri) {
     serveSettings(
-      { sync, lock, lockedNotes, notes, feeds, imports, ratings, lists },
+      { sync, lock, lockedNotes, notes, imports, ratings, lists },
       () => ({
         config: sync.config,
         status: sync.status,

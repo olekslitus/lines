@@ -10,8 +10,11 @@ import { episodePlay } from "../../lib/player/notePlay";
 import { noteTimes, timeCommand } from "../../lib/player/noteTimes";
 import { player } from "../../lib/player/player.svelte";
 import type { Kept, LibraryKind, LibrarySource, PlayerPart, Plugin } from "../../lib/plugins/types";
+import FeedsInLibrary from "./FeedsInLibrary.svelte";
 import ListeningButtons from "./ListeningButtons.svelte";
 import { episodeMenu, miniPlayer, playerKeys, playing } from "./player";
+import { intoStream } from "./streamDrop";
+import { unsubscribedCopy } from "./subscriptions";
 import Transcript from "./Transcript.svelte";
 
 /*
@@ -73,8 +76,18 @@ const site: LibrarySource = {
 /** Notes while listening, in the podcast player: Take Notes, and the episode's transcript and chapters above it. */
 const listening: PlayerPart = { id: "listening", buttons: ListeningButtons, above: Transcript };
 
-/** Feeds' posts, marks and the words muted, and where each episode was stopped, with the one in the player. */
-const kept: Kept = { databases: [FEEDS_DB], keys: [MUTED_KEY], rewrite: () => feeds.rewrite(), save: () => player.keep() };
+/**
+ * Feeds' posts, marks and the words muted, and where each episode was stopped, with the one in the
+ * player. Its marks (what was done with posts) sync, and are read with the posts, on or not.
+ */
+const kept: Kept = {
+  databases: [FEEDS_DB],
+  keys: [MUTED_KEY],
+  rewrite: () => feeds.rewrite(),
+  save: () => player.keep(),
+  folders: [feeds.marksFolder],
+  start: () => feeds.start(),
+};
 
 export const feedsPlugin = (): Plugin => ({
   id: "feeds",
@@ -92,6 +105,11 @@ export const feedsPlugin = (): Plugin => ({
     keys: [playerKeys],
     noteMenu: [episodeMenu],
     mainWindow: [playing],
+    settingsGroups: [{ id: "feeds", section: "library", component: FeedsInLibrary }],
+    // OPML is read in the main window, which fetches the feeds it subscribes to.
+    settingsCalls: [{ name: "feeds", target: feeds, methods: ["importOpml"] }],
+    conflictCopies: [unsubscribedCopy],
+    noteDrops: [intoStream],
     kept: [kept],
   },
 });

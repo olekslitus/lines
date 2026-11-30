@@ -186,6 +186,21 @@ test("a setting changed in one window goes to the others alone and once, isn't s
   await other.close();
 });
 
+test("a plugin's group in one of Settings' sections is there while it's on, and found by search: Feeds' in Library", async () => {
+  app = await openApp();
+  const settings = await app.settings("General");
+  await settings.getByRole("searchbox", { name: "Search settings" }).fill("refresh feeds");
+  const found = settings.getByRole("list", { name: "Settings found" }).getByRole("button");
+  await found.filter({ hasText: /^Refresh feeds\s*Library$/ }).click();
+  await settings.getByRole("heading", { name: "Library", level: 2 }).waitFor();
+  const refresh = settings.locator("[data-setting]").filter({ hasText: "Refresh feeds" });
+  await refresh.first().waitFor();
+  await app.page.evaluate(() => window.testing.plugins.setOn(window.testing.plugins.get("feeds")!, false));
+  await refresh.first().waitFor({ state: "detached" });
+  // Library's own settings stay.
+  await settings.locator("[data-setting]").filter({ hasText: "Look up links" }).first().waitFor();
+});
+
 test("a plugin turned off in one window is off in the others at once", async () => {
   app = await openApp();
   const { page } = app;

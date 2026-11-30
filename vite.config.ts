@@ -114,7 +114,8 @@ const PLUGINS = fileURLToPath(new URL("src/plugins/", import.meta.url));
  * the messages each section shows, by its id, read from its file and the files of its parts, so
  * a setting added to one is found without listing it anywhere else; each with the part it's in
  * (`ThemeEditor`), the first for one in several. A plugin's page is `plugin:<its id>`, the id from
- * its file's name (`SfSymbolsSettings.svelte` is `sf-symbols`'s).
+ * its file's name (`SfSymbolsSettings.svelte` is `sf-symbols`'s); a group a plugin adds to one of
+ * lines' sections is that section's, named for it (`FeedsInLibrary.svelte` is Library's).
  */
 function settingsSearch(): Plugin {
   const id = "virtual:settings-search";
@@ -146,13 +147,14 @@ function settingsSearch(): Plugin {
           const name = basename(file, "Settings.svelte");
           return [`plugin:${name.replace(/(?<=.)([A-Z])/g, "-$1").toLowerCase()}`, join(PLUGINS, file)];
         });
-      const index = Object.fromEntries(
-        [...own, ...pluginPages].map(([section, path]) => {
-          const parts: Record<string, string> = {};
-          for (const [key, part] of keysOf(path, new Set())) parts[key] ??= part;
-          return [section, parts];
-        }),
-      );
+      const sectionGroups = readdirSync(PLUGINS, { recursive: true, encoding: "utf8" })
+        .filter((file) => /In[A-Z][a-z]+\.svelte$/.test(file))
+        .map((file) => [/In([A-Z][a-z]+)\.svelte$/.exec(file)![1].toLowerCase(), join(PLUGINS, file)]);
+      const index: Record<string, Record<string, string>> = {};
+      for (const [section, path] of [...own, ...pluginPages, ...sectionGroups]) {
+        const parts = (index[section] ??= {});
+        for (const [key, part] of keysOf(path, new Set())) parts[key] ??= part;
+      }
       return `export default ${JSON.stringify(index)};`;
     },
   };

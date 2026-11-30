@@ -14,6 +14,7 @@ import type { NoteMeta } from "../notes/types";
 import type { Asking } from "../outside";
 import type { Parts } from "../print/parts";
 import type { ImportWork } from "../imports/imports.svelte";
+import type { SharedFolder } from "../sync/engine.svelte";
 import type { MenuItem } from "../ui.svelte";
 
 /*
@@ -128,6 +129,14 @@ export interface Contributions {
   noteMenu?: NoteMenu[];
   /** What a plugin does in the main window alone, which syncs and plays: work it starts there, and what other windows ask of it. */
   mainWindow?: MainWindow[];
+  /** Groups a plugin adds to one of Settings' own sections, at its end: Feeds', under Library. */
+  settingsGroups?: SectionGroup[];
+  /** What Settings, in a window of its own, has the main window do for a plugin: Feeds' importing OPML. */
+  settingsCalls?: SettingsCalls[];
+  /** What a conflicted copy of a note sync makes leaves out, so it isn't a second of something: a feed's subscription. */
+  conflictCopies?: ConflictCopy[];
+  /** Rows of the sidebar's a note can be dropped on, a plugin's: a feed's subscription onto a stream. */
+  noteDrops?: NoteDrop[];
 }
 
 /**
@@ -188,6 +197,54 @@ export interface Kept {
   rewrite?(): Promise<void>;
   /** Keeps what it has only in memory (where a book is read to, an episode played to) before the window locks, closes or quits. */
   save?(): Promise<void>;
+  /** Folders of its own sync keeps in step with other devices, beside notes (`SharedFolder`): Feeds' marks. */
+  folders?: SharedFolder[];
+  /**
+   * Reads what it keeps, in the main window once sync has started (`synced` resolves once its first
+   * pass is done), so what its folders share is there: Feeds' posts and marks. It waits to be on for
+   * anything more (fetching feeds).
+   */
+  start?(synced: Promise<void>): Promise<void>;
+}
+
+/**
+ * A group a plugin adds at the end of one of Settings' own sections (`library`), while it's on.
+ * Settings' search finds what it says when its file, in the plugin's folder, is named for the
+ * section, `…In<Section>.svelte` (`FeedsInLibrary.svelte`).
+ */
+export interface SectionGroup {
+  id: string;
+  section: string;
+  component: Component;
+}
+
+/**
+ * What Settings, in a window of its own in the desktop apps, has the main window do for a plugin
+ * (windows/settings.svelte.ts): these methods of `target`, called in the main window by `name`,
+ * each giving back what it gives back there, as Settings calls them in its own window.
+ */
+export interface SettingsCalls {
+  name: string;
+  target: object;
+  methods: string[];
+}
+
+/** What a conflicted copy of a note leaves out (sync/engine.svelte.ts), asked of every plugin, on or not. */
+export interface ConflictCopy {
+  /** The copy's text as it's kept: with what makes it a second of something taken off, if the note it's a copy of (`kept`'s text) has the same. */
+  copy(body: string, kept: string | undefined): string;
+}
+
+/**
+ * Rows of the sidebar a note can be dropped on (notes/noteDrops.ts), a plugin's, each saying so as
+ * `data-note-drop="<kind>:<name>"`: a feed's subscription onto a stream, `stream:Must read`.
+ */
+export interface NoteDrop {
+  kind: string;
+  /** Whether dropping the note on the row named `name` would do something it hasn't done already. */
+  accepts(entry: Entry, name: string): boolean;
+  /** Does it, and says so. */
+  drop(entry: Entry, name: string): void;
 }
 
 /**

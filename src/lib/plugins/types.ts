@@ -111,6 +111,23 @@ export interface Contributions {
   playerParts?: PlayerPart[];
   /** Sites that keep someone's list of what they watch (AniList, MyAnimeList), kept in step with the Library's notes once signed in to. */
   lists?: ListSite[];
+  /** What a plugin keeps on this device beside notes, for the app lock to encrypt, save and erase with the rest. */
+  kept?: Kept[];
+}
+
+/**
+ * What a plugin keeps on this device beside notes and their attachments (its own database, its keys
+ * in localStorage), so the app lock (lib/lock/) treats it as it does notes without knowing the plugin.
+ * Asked of every plugin lines has, on or not, as what one kept stays when it's turned off.
+ */
+export interface Kept {
+  /** Its IndexedDB databases and localStorage keys, deleted with the notes when this device is erased (a forgotten passphrase). */
+  databases?: string[];
+  keys?: string[];
+  /** Writes what it keeps again, encrypted or not as the app lock now says (lock/vault.ts). */
+  rewrite?(): Promise<void>;
+  /** Keeps what it has only in memory (where a book is read to, an episode played to) before the window locks, closes or quits. */
+  save?(): Promise<void>;
 }
 
 /**

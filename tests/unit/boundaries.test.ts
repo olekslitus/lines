@@ -98,8 +98,6 @@ const STILL_IN_THE_CORE: Record<string, string[]> = {
   "src/lib/imports/imports.svelte.ts": ["library"],
   "src/lib/imports/notes.ts": ["library"],
   "src/lib/library/rows.ts": ["books"],
-  "src/lib/lock/erase.ts": ["feeds"],
-  "src/lib/lock/lock.svelte.ts": ["books", "feeds", "library", "player"],
   "src/lib/notes/noteDrops.ts": ["feeds"],
   "src/lib/notes/store.svelte.ts": ["library"],
   "src/lib/notes/types.ts": ["feeds"],

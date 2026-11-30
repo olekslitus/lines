@@ -1,9 +1,11 @@
+import { reading } from "../../lib/books/reading.svelte";
 import { t } from "../../lib/i18n/index.svelte";
 import { addLink, linkAdds } from "../../lib/library/addLink";
 import { bookmarkWork } from "../../lib/library/bookmarkImport";
 import { isBookmarks } from "../../lib/library/bookmarks";
 import { linkLookups } from "../../lib/library/linkNotes";
-import type { LibraryKind, Plugin } from "../../lib/plugins/types";
+import { lists, LISTS_KEY } from "../../lib/library/lists.svelte";
+import type { Kept, LibraryKind, Plugin } from "../../lib/plugins/types";
 
 /*
  * The library (docs/library.md): books, movies, music and the rest, each a note with a `type`, listed
@@ -179,6 +181,9 @@ const KINDS: LibraryKind[] = [
   },
 ];
 
+/** The accounts of lists on other sites (lists.svelte.ts), and where each book was read to (books/reading.svelte.ts, kept with feeds' positions). */
+const kept: Kept = { keys: [LISTS_KEY], rewrite: () => lists.rewrite(), save: () => reading.leave() };
+
 export const library = (): Plugin => ({
   id: "library",
   name: t("plugins.library.name"),
@@ -200,5 +205,6 @@ export const library = (): Plugin => ({
         work: bookmarkWork,
       },
     ],
+    kept: [kept],
   },
 });

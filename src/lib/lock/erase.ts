@@ -1,14 +1,14 @@
-import { FEEDS_DB } from "../feeds/storage";
 import { isMacApp } from "../platform";
+import { plugins } from "../plugins/registry.svelte";
 import { forgetKeys } from "../sync/keys";
 
 /**
  * For a forgotten passphrase: deletes everything the app lock protects on this device (notes,
- * attachments, feeds' posts and the words hidden in them, sync settings) and the lock itself, then
- * starts over. Preferences stay; the locked notes' password goes with the notes.
+ * attachments, sync settings, and what plugins keep: feeds' posts and the words hidden in them, a
+ * list's account) and the lock itself, then starts over. Preferences stay; the locked notes' password goes with the notes.
  */
 export async function eraseThisDevice() {
-  for (const name of ["lines", FEEDS_DB]) {
+  for (const name of ["lines", ...plugins.kept.flatMap((kept) => kept.databases ?? [])]) {
     await new Promise<void>((resolve, reject) => {
       const request = indexedDB.deleteDatabase(name);
       request.onsuccess = () => resolve();
@@ -17,7 +17,8 @@ export async function eraseThisDevice() {
       request.onblocked = () => resolve();
     });
   }
-  for (const key of ["lines.lock", "lines.sync", "lines.sync.leftovers", "lines.sync.shared", "lines.floating", "lines.lockedNotes", "lines.mutedWords", "lines.lists", "lines.folds"]) localStorage.removeItem(key);
+  const kept = plugins.kept.flatMap((kept) => kept.keys ?? []);
+  for (const key of ["lines.lock", "lines.sync", "lines.sync.leftovers", "lines.sync.shared", "lines.floating", "lines.lockedNotes", "lines.folds", ...kept]) localStorage.removeItem(key);
   await forgetKeys();
   if (isMacApp) {
     const { invoke } = await import("@tauri-apps/api/core");

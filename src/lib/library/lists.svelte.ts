@@ -25,7 +25,7 @@ import { libraryNoteOf } from "./same";
  * fight. Nothing here is logged but a site's name and how it answered.
  */
 
-const KEY = "lines.lists";
+export const LISTS_KEY = "lines.lists";
 /** How long after a note's status, rating or progress changes its list is asked. */
 const SOON = 5_000;
 
@@ -141,17 +141,17 @@ class Lists {
   }
 
   async load() {
-    this.#kept = (await readSecret<Record<string, Kept>>(KEY)) ?? {};
+    this.#kept = (await readSecret<Record<string, Kept>>(LISTS_KEY)) ?? {};
     this.#show();
   }
 
   /** Kept again, encrypted or not as the app lock now says (lock.svelte.ts). */
   async rewrite() {
-    await writeSecret(KEY, this.#kept);
+    await writeSecret(LISTS_KEY, this.#kept);
   }
 
   async #save() {
-    await writeSecret(KEY, this.#kept);
+    await writeSecret(LISTS_KEY, this.#kept);
     this.#show();
   }
 

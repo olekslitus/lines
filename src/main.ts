@@ -17,7 +17,6 @@ import Settings from "./lib/components/settings/Settings.svelte";
 import LockedNote from "./lib/components/LockedNote.svelte";
 import LockScreen from "./lib/components/LockScreen.svelte";
 import { addBookFile, bookTypes, isBook } from "./lib/books/adding";
-import { reading } from "./lib/books/reading.svelte";
 import { feeds } from "./lib/feeds/feeds.svelte";
 import { imports } from "./lib/imports/imports.svelte";
 import { lists } from "./lib/library/lists.svelte";
@@ -75,11 +74,11 @@ if (isTauri) {
     event.preventDefault();
     void import("@tauri-apps/api/core").then(({ invoke }) => invoke("toggle_devtools"));
   });
-  // Quitting the Mac app waits for every window to store what's typed in it, and where the episode playing and the book read are (src-tauri/src/quit.rs).
+  // Quitting the Mac app waits for every window to store what's typed in it, and what plugins have in memory: where the episode playing and the book read are (src-tauri/src/quit.rs).
   if (isMacApp) {
     void import("@tauri-apps/api/event").then(({ listen }) =>
       listen("quit", async () => {
-        await Promise.all([reading.leave(), notes.leave(), player.keep()]);
+        await Promise.all([notes.leave(), plugins.save()]);
         await (await import("@tauri-apps/api/core")).invoke("quit_ready");
       }),
     );
@@ -96,11 +95,11 @@ const label = windowLabel();
 const floatingId = label.startsWith("note-") ? label.slice("note-".length) : null;
 const isMain = !floatingId && !isSettingsWindow;
 
-// Closing the main window (and so quitting, on Windows and Linux) waits for what's typed in it to be stored, and where the episode playing and the book read are.
+// Closing the main window (and so quitting, on Windows and Linux) waits for what's typed in it to be stored, and what plugins have in memory (where the episode playing and the book read are).
 if (isDesktopApp && isMain) {
   void import("@tauri-apps/api/window").then(({ getCurrentWindow }) =>
     getCurrentWindow().onCloseRequested(async () => {
-      await Promise.all([reading.leave(), notes.leave(), player.keep()]);
+      await Promise.all([notes.leave(), plugins.save()]);
     }),
   );
 }
@@ -109,7 +108,7 @@ if (isDesktopApp && isMain) {
 void onAnnounce(async (message) => {
   if (message.type === "lock") {
     // Locked, or the lock was turned on or off: whatever this window had in memory goes.
-    await Promise.all([reading.leave(), notes.flush(), player.keep()]);
+    await Promise.all([notes.flush(), plugins.save()]);
     location.reload();
   } else if (message.type === "unlocked") {
     if (lock.locked && !isMain) location.reload();

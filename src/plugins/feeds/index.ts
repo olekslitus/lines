@@ -15,6 +15,7 @@ import StreamPrompt from "../../lib/components/StreamPrompt.svelte";
 import SubscribePrompt from "../../lib/components/SubscribePrompt.svelte";
 import FeedsInLibrary from "./FeedsInLibrary.svelte";
 import ListeningButtons from "./ListeningButtons.svelte";
+import { postList } from "./list";
 import { dismissalUndo, dismissKeys, postPane } from "./pane";
 import { episodeMenu, miniPlayer, playerKeys, playing } from "./player";
 import { intoStream } from "./streamDrop";
@@ -115,6 +116,7 @@ export const feedsPlugin = (): Plugin => ({
     conflictCopies: [unsubscribedCopy],
     noteDrops: [intoStream],
     paneViews: [postPane],
+    listViews: [postList],
     undos: [dismissalUndo],
     overlays: [
       { id: "subscribe", component: SubscribePrompt },

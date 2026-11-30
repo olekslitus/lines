@@ -163,14 +163,21 @@ test("under the sidebar's dimming, opened by its button or a swipe: dimmed as mu
   expect(await at(spot)).toBe("Close sidebar");
 });
 
-test("held, a menu of other kinds: a plain note, a type of your own, Add to Library", async () => {
+test("held, a menu of other kinds: a plain note, a type of your own, Add to Library, and Subscribe to a Feed while Feeds is on", async () => {
   app = await openApp(PHONE);
   const { page } = app;
   await page.evaluate(() => window.testing.notes.add("---\ntype: recipe\n---\n# Soup"));
-  await button().click({ button: "right" });
   const menu = page.getByRole("menu", { name: "New" });
-  await menu.waitFor();
-  expect((await menu.getByRole("menuitem").allInnerTexts()).slice(0, 3)).toEqual(["Note", "Recipe", "Add to Library"]);
+  const items = async () => {
+    await button().click({ button: "right" });
+    await menu.waitFor();
+    return menu.getByRole("menuitem").allInnerTexts();
+  };
+  expect(await items()).toEqual(["Note", "Recipe", "Add to Library", "Subscribe to a Feed"]);
+  await page.keyboard.press("Escape");
+  await menu.waitFor({ state: "detached" });
+  await page.evaluate(() => window.testing.plugins.setOn(window.testing.plugins.get("feeds")!, false));
+  expect(await items()).toEqual(["Note", "Recipe", "Add to Library"]);
   await menu.getByRole("menuitem", { name: "Recipe" }).click();
   await page.waitForFunction(() => window.testing.notes.selected?.meta.type === "recipe");
 });

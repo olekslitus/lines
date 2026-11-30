@@ -73,10 +73,9 @@ const featureOf = (path: string) => FEATURES.find(([where]) => where.test(path))
  * plugins are left out, plugins being checked once the code is theirs.
  */
 const STILL_IN_THE_CORE: Record<string, string[]> = {
-  "src/lib/components/AddButton.svelte": ["feeds"],
   "src/lib/components/FeedRows.svelte": ["library"],
   "src/lib/components/MiniPlayer.svelte": ["feeds"],
-  "src/lib/components/NoteList.svelte": ["feeds", "library"],
+  "src/lib/components/NoteList.svelte": ["library"],
   "src/lib/components/NoteRow.svelte": ["library"],
   "src/lib/components/PostRow.svelte": ["player"],
   "src/lib/components/settings/Settings.svelte": ["library"],
@@ -129,7 +128,7 @@ describe("the core and its plugins", () => {
     expect(has("src/plugins/tex/typeset.ts", "src/plugins/latex/text")).toBe(true);
     expect(has("src/plugins/anilist/index.ts", "src/lib/library/lists.svelte")).toBe(true);
     expect(has("src/lib/windows/channel.ts", "src/lib/library/lists.svelte")).toBe(true);
-    expect(has("src/lib/components/NoteList.svelte", "src/lib/components/PostRow.svelte")).toBe(true);
+    expect(has("src/lib/components/Sidebar.svelte", "src/lib/components/FeedRows.svelte")).toBe(true);
     expect([...needs("hacker-news")].sort()).toEqual(["feeds", "library", "web-pages"]);
   });
 });

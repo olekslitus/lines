@@ -4,6 +4,7 @@ import type { EditorView } from "@codemirror/view";
 import type { SyntaxNode } from "@lezer/common";
 import type { MarkdownConfig } from "@lezer/markdown";
 import type { Component } from "svelte";
+import type { Attachment } from "svelte/attachments";
 import type { Feed, Named } from "../feeds/parse";
 import type { PaletteColor } from "../palette";
 import type { SlashCommand } from "../editor/slashCommands";
@@ -143,6 +144,8 @@ export interface Contributions {
   undos?: Undo[];
   /** What a plugin draws over the app, once, shown when it says: its dialogs (Subscribe, a stream's name, a feed's filters). */
   overlays?: Overlay[];
+  /** A list of a plugin's own in the note list, for a filter of its own: the Feeds' posts. */
+  listViews?: ListView[];
 }
 
 /**
@@ -271,6 +274,36 @@ export interface PaneView {
   component: Component;
   /** What the pane says with nothing open while its list is shown (`notes.filter.kind`): "Choose a post". */
   empty?: { filter: string; icon: IconName; label: string };
+}
+
+/**
+ * A list of a plugin's own in the note list (NoteList.svelte), shown for its filter (`notes.filter.kind`)
+ * in place of notes: the Feeds' posts. The list keeps its title bar, search field and scrolling, and
+ * draws only the rows in view (listWindow.svelte.ts); the plugin says what's listed and draws each row.
+ */
+export interface ListView<T = any> {
+  /** The filter's kind it's shown for (`feeds`), which the sidebar's rows set. */
+  filter: string;
+  /** The list's title. */
+  title(): string;
+  /** What's listed now, in order, and each one's lasting key. */
+  items(): readonly T[];
+  key(item: T): string;
+  /** The open one's key, shown in the list as it opens (not as it only moves) and where Tab lands; else Tab lands on the first. */
+  open(): string | null;
+  /** A row, an `<li>` the list places: `measure` attached to it, at `top`, its `index` of `count` for screen readers; `tabbable` once. */
+  row: Component<{ item: T; index: number; count: number; top?: number; measure: Attachment<HTMLElement>; selected: boolean; tabbable: boolean; now: Date }>;
+  /** Buttons in the title bar before its + (Refresh). */
+  header?: Component;
+  /** What's above the rows: a notice, and what the list says while it's empty, with `data-list-empty` on it. */
+  notices?: Component;
+  /**
+   * What it adds, in its title bar's + (on a phone the round + at the bottom) and in the round +'s
+   * menu: "Subscribe to a Feed". `run` opens it at a point, lined up there; `open` says it is.
+   */
+  add?: { label: string; icon: IconName; open(): boolean; run(at: { x: number; y: number; align: "center" | "end" }): void };
+  /** Pulled down past its top on a touch screen, it refreshes (rather than showing the search) while it `can`. */
+  refresh?: { can(): boolean; run(): unknown };
 }
 
 /** What ⌘Z undoes of a plugin's (App.svelte), asked before a note's own undo, outside text being typed in. */

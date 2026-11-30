@@ -1,4 +1,4 @@
-import { htmlToMarkdown, type MarkdownOf, type OwnElements } from "../../lib/feeds/markdown";
+import { htmlToMarkdown, type MarkdownOf, type OwnElements } from "../../lib/web/markdown";
 import { t } from "../../lib/i18n/index.svelte";
 import type { Exported, ExportedFile } from "../../lib/imports/exported";
 import { attachmentPath, type Source, type SourceNote, Tally, withTitle } from "../../lib/imports/notes";
@@ -10,7 +10,7 @@ import { md5 } from "./md5";
 /*
  * Evernote's notebooks, as it exports them (docs/importing.md#evernote): an .enex file each, XML
  * holding each note's title, dates, tags and attributes, its text as ENML (Evernote's HTML) and its
- * files, in base64. The text goes through the HTML lines reads feeds with (feeds/markdown.ts), so
+ * files, in base64. The text goes through the HTML lines reads feeds with (web/markdown.ts), so
  * nothing in it runs and it's only ever text; Evernote's own elements become lines': its files
  * (`<en-media>`, by their MD5) as attachments, its checklists as tasks, its code blocks and
  * highlights, and an encrypted part as text saying so, kept as Evernote encrypted it.

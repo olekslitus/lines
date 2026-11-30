@@ -1,6 +1,6 @@
 import { t } from "../../lib/i18n/index.svelte";
-import { clock, dayOf, known } from "../../lib/library/text";
-import { getJson, request } from "../../lib/library/web";
+import { clock, dayOf, known } from "../../lib/web/values";
+import { getJson, request } from "../../lib/web/requests";
 import type { LibraryItem, LibrarySource, Plugin } from "../../lib/plugins/types";
 
 /*

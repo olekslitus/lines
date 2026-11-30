@@ -7,7 +7,7 @@
   import { subtitleOf } from "../library/rows";
   import { shelves } from "../library/shelves.svelte";
   import { linkOnly } from "../library/text";
-  import { readsPages } from "../library/web";
+  import { readsPages } from "../web/requests";
   import { plugins } from "../plugins/registry.svelte";
   import type { LibraryItem, SearchPage } from "../plugins/types";
   import Button from "./ui/Button.svelte";

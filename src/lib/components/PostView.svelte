@@ -4,18 +4,18 @@
   import { onMount } from "svelte";
   import { readingExtensions } from "../editor/setup";
   import { feeds, type Row } from "../feeds/feeds.svelte";
-  import { destination, htmlToMarkdown, markdownLink, saysMore } from "../feeds/markdown";
+  import { destination, htmlToMarkdown, markdownLink, saysMore } from "../web/markdown";
   import { formatDay } from "../format";
   import { t } from "../i18n/index.svelte";
   import Icon from "../icons/Icon.svelte";
-  import { pageSummary, readsPages } from "../library/web";
+  import { pageSummary, readsPages } from "../web/requests";
   import { escapeMarkdown } from "../notes/escape";
   import { plugins } from "../plugins/registry.svelte";
   import { prefs } from "../prefs.svelte";
   import Discussion from "./Discussion.svelte";
 
   // A feed's post in the note's place, drawn as a note is but only to be read (setup.ts'
-  // readingExtensions): its HTML as Markdown (feeds/markdown.ts), under its title, a link to it,
+  // readingExtensions): its HTML as Markdown (web/markdown.ts), under its title, a link to it,
   // and a line of where it's from, by whom and when, and where it's talked about. A post that says
   // nothing of its own, only a link (Hacker News'), shows what the page it links to says of itself,
   // where pages are read. Where a plugin reads its discussion (Hacker News'), it's under the post,

@@ -4,7 +4,7 @@
   import { feeds } from "../feeds/feeds.svelte";
   import { t } from "../i18n/index.svelte";
   import Icon from "../icons/Icon.svelte";
-  import { clock } from "../library/text";
+  import { clock } from "../web/values";
   import { attachmentURL } from "../notes/attachments";
   import { notes } from "../notes/store.svelte";
   import { plugins } from "../plugins/registry.svelte";

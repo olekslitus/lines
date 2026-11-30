@@ -1,9 +1,8 @@
-import { readAtMost } from "../../lib/feeds/fetch";
+import { getJson, LookupError, readAtMost, request } from "../../lib/web/requests";
 import { t } from "../../lib/i18n/index.svelte";
 import type { ImportWork, NewLibraryNote } from "../../lib/imports/imports.svelte";
-import { clock, known } from "../../lib/library/text";
+import { clock, known } from "../../lib/web/values";
 import { dayOf } from "../../lib/notes/calendar";
-import { getJson, LookupError, request } from "../../lib/library/web";
 import { propertyValue } from "../../lib/notes/escape";
 import { frontMatter, itemsOf, propertyOf } from "../../lib/notes/properties";
 import type { Entry } from "../../lib/notes/store.svelte";

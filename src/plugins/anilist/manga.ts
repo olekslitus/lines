@@ -1,6 +1,6 @@
-import { decodeEntities } from "../../lib/library/page";
-import { known, names } from "../../lib/library/text";
-import { getJson } from "../../lib/library/web";
+import { decodeEntities } from "../../lib/web/page";
+import { known, names } from "../../lib/web/values";
+import { getJson } from "../../lib/web/requests";
 import { isTauri } from "../../lib/platform";
 import type { LibraryItem } from "../../lib/plugins/types";
 import { ask } from "./api";

@@ -1,5 +1,5 @@
 import { t } from "../../lib/i18n/index.svelte";
-import { clock } from "../../lib/library/text";
+import { clock } from "../../lib/web/values";
 import { escapeMarkdown, escapeMarkdownText } from "../../lib/notes/escape";
 import type { Highlight, Source } from "./sources";
 

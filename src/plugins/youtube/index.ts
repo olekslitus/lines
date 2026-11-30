@@ -1,8 +1,7 @@
 import { drawSitePlayer, type SitePlayer, webLink } from "../../lib/editor/sitePlayer";
-import { readAtMost } from "../../lib/feeds/fetch";
+import { getJson, LookupError, pageInApps, readAtMost, request } from "../../lib/web/requests";
 import { t } from "../../lib/i18n/index.svelte";
-import { clock, dayOf, isoSeconds, known } from "../../lib/library/text";
-import { getJson, LookupError, pageInApps, request } from "../../lib/library/web";
+import { clock, dayOf, isoSeconds, known } from "../../lib/web/values";
 import type { Embed, LibraryItem, LibraryKind, LibrarySource, Plugin } from "../../lib/plugins/types";
 import { asked } from "./asked.svelte";
 import { type Channel, channelAsFeed, channelFeed, channelPage, channelPath, feedChannel, readChannelPage } from "./channel";

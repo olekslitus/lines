@@ -1,14 +1,14 @@
 import type { TextBlock, TextSpan } from "../plugins/types";
-import { address, BLOCK_ELEMENTS, parseHtml, SKIPPED } from "./html";
+import { address, BLOCK_ELEMENTS, parseHtml, SKIPPED } from "../web/html";
 
 /*
  * A comment's HTML as text lines draws itself (Discussion.svelte), for the sites whose comments a
- * plugin reads: read where nothing in it runs or loads (html.ts) and walked, keeping paragraphs,
+ * plugin reads: read where nothing in it runs or loads (web/html.ts) and walked, keeping paragraphs,
  * quotes, code, links to the web, emphasis and line breaks, and the words of everything else.
  * Nothing of the HTML itself is kept.
  */
 
-/** Left out with all that's in them: what html.ts leaves out, and pictures and players, which a comment's text doesn't show. */
+/** Left out with all that's in them: what web/html.ts leaves out, and pictures and players, which a comment's text doesn't show. */
 const LEFT_OUT = new Set([...SKIPPED, "img", "picture", "iframe", "video", "audio"]);
 /** Elements that end the paragraph before them and start one of their own. */
 const BREAKS = new Set([...BLOCK_ELEMENTS, "dt", "dd", "tr"]);

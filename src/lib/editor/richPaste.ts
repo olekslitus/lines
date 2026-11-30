@@ -1,7 +1,7 @@
 import { isolateHistory } from "@codemirror/commands";
 import { EditorView } from "@codemirror/view";
-import { htmlToMarkdown, type OwnElements } from "../feeds/markdown";
-import { parseHtml } from "../feeds/html";
+import { htmlToMarkdown, type OwnElements } from "../web/markdown";
+import { parseHtml } from "../web/html";
 import { escapeMarkdown } from "../notes/escape";
 import { prefs } from "../prefs.svelte";
 import { placeItems } from "./lists";
@@ -10,7 +10,7 @@ import { inMarkdownCode } from "./tables";
 /*
  * What's pasted keeps its formatting, as Markdown: the HTML a page, Slack, Google Docs, Notes or
  * Mail copies with the text (its links, lists, headings, emphasis, quotes and code) is read the way
- * feed posts are (feeds/markdown.ts), so nothing in it runs and its words stay only words. Lines of
+ * feed posts are (web/markdown.ts), so nothing in it runs and its words stay only words. Lines of
  * plain text starting with "•" are a list too. The paste goes in as it was copied first, so ⌘Z right
  * after leaves it plain; Settings → Editor → Keep formatting when pasting, off, keeps every paste plain.
  */

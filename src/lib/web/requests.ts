@@ -6,10 +6,11 @@ import { REPO, VERSION } from "../release";
 import { absolute, type Page, readPage } from "./page";
 
 /*
- * Asking the web what a link is, for the library's sources (src/plugins/): only what's needed (the
- * link, an id, the words searched for), and in the apps as lines, which some services ask of apps
- * that call them (MusicBrainz, Wikimedia). A browser says what it is itself, and nothing else is sent.
- * Each request gives up after a while, so one that never answers holds nothing up.
+ * Asking the web for what's at a link, for whatever reads it (the library's sources, a site's
+ * discussions, feeds, covers and icons): only what's needed (the link, an id, the words searched
+ * for), and in the apps as lines, which some services ask of apps that call them (MusicBrainz,
+ * Wikimedia). A browser says what it is itself, and nothing else is sent. Each request gives up
+ * after a while, so one that never answers holds nothing up, and a body is read only so far.
  */
 
 /** Who's asking: lines, and where its source is. Never anything about whoever uses it. */
@@ -23,6 +24,57 @@ const PAGE_CHARACTERS = 3_000_000;
 
 /** An answer that isn't what was asked for: a server's error, or something else. */
 export class LookupError extends Error {}
+
+/** Why something couldn't be fetched: `blocked`, `timeout`, `too big`…, or the status it answered with. */
+export class FetchError extends Error {
+  constructor(
+    message: string,
+    /** The HTTP status it answered with, if it answered. */
+    readonly status?: number,
+    /** When it said to ask again, if it did (429, 503). */
+    readonly retryAt?: number,
+  ) {
+    super(message);
+  }
+}
+
+/** The text's encoding: its byte order mark's, its XML declaration's, the server's, else UTF-8. */
+export function encodingOf(bytes: Uint8Array, contentType: string): string {
+  if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) return "utf-8";
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return "utf-16le";
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return "utf-16be";
+  const head = new TextDecoder("latin1").decode(bytes.subarray(0, 200));
+  const declared = /^<\?xml[^>]*encoding=["']([\w.:-]+)["']/i.exec(head)?.[1] ?? /charset=["']?([\w.:-]+)/i.exec(contentType)?.[1];
+  if (!declared) return "utf-8";
+  try {
+    return new TextDecoder(declared).encoding;
+  } catch {
+    return "utf-8";
+  }
+}
+
+/** A body read as it comes, given up on (and stopped) once it's more than `limit` bytes, whatever its length said. */
+export async function readAtMost(body: ReadableStream<Uint8Array> | null, limit: number): Promise<Uint8Array<ArrayBuffer>> {
+  if (!body) return new Uint8Array();
+  const reader = body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (let read = await reader.read(); !read.done; read = await reader.read()) {
+    size += read.value.length;
+    if (size > limit) {
+      void reader.cancel();
+      throw new FetchError("too big");
+    }
+    chunks.push(read.value);
+  }
+  const bytes = new Uint8Array(size);
+  let at = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, at);
+    at += chunk.length;
+  }
+  return bytes;
+}
 
 /**
  * Asks for `url` (as lines, in the apps), giving up once `signal` aborts, or after `timeout` ms,
@@ -48,7 +100,7 @@ export const postJson = <T>(url: string, body: unknown, signal: AbortSignal) =>
 
 /**
  * The pages read for each lookup, by its signal: what Web Pages read of a page is what a resource is
- * made of (lookup.ts), rather than reading it twice; another lookup reads it afresh.
+ * made of (library/lookup.ts), rather than reading it twice; another lookup reads it afresh.
  */
 const readings = new WeakMap<AbortSignal, Map<string, Promise<Page | null>>>();
 

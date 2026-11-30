@@ -1,4 +1,4 @@
-import { readDuration } from "../feeds/dates";
+import { readDuration } from "../web/dates";
 import { feeds, type Row } from "../feeds/feeds.svelte";
 import { t } from "../i18n/index.svelte";
 import { libraryNoteOf } from "../library/same";

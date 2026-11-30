@@ -1,6 +1,6 @@
-import { readDate, readDuration } from "./dates";
-import { address } from "./html";
-import { plainText, saysMore } from "./markdown";
+import { readDate, readDuration } from "../web/dates";
+import { address } from "../web/html";
+import { plainText, saysMore } from "../web/markdown";
 import { fingerprint } from "./posts";
 
 /*

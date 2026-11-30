@@ -1,7 +1,7 @@
 import { t } from "../../lib/i18n/index.svelte";
 import { isbnKey } from "../../lib/library/keys";
-import { known, names, yearOf } from "../../lib/library/text";
-import { getJson } from "../../lib/library/web";
+import { known, names, yearOf } from "../../lib/web/values";
+import { getJson } from "../../lib/web/requests";
 import { plainLine } from "../../lib/notes/stats";
 import type { LibraryItem, LibrarySource, Plugin } from "../../lib/plugins/types";
 

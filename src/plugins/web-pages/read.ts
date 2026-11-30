@@ -1,5 +1,5 @@
-import { absolute, imageOf, namesOf, type Page, textOf, typesOf } from "../../lib/library/page";
-import { clock, dayOf, isoSeconds, known, names, runtime, yearOf } from "../../lib/library/text";
+import { absolute, imageOf, namesOf, type Page, textOf, typesOf } from "../../lib/web/page";
+import { clock, dayOf, isoSeconds, known, names, runtime, yearOf } from "../../lib/web/values";
 import type { LibraryItem } from "../../lib/plugins/types";
 import { comicOf, comicTitle } from "./comics";
 

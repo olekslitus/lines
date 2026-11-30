@@ -1,5 +1,5 @@
 import { ListError } from "../../lib/library/lists";
-import { request } from "../../lib/library/web";
+import { request } from "../../lib/web/requests";
 import { pacing } from "../../lib/pacing";
 
 /*

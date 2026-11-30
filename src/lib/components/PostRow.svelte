@@ -6,7 +6,7 @@
   import { formatDate } from "../format";
   import { t } from "../i18n/index.svelte";
   import Icon from "../icons/Icon.svelte";
-  import { clock } from "../library/text";
+  import { clock } from "../web/values";
   import { longPress } from "../longPress";
   import { notes } from "../notes/store.svelte";
   import { postEpisode } from "../player/episodes";

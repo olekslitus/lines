@@ -1,4 +1,4 @@
-import { namesOf, type Page, textOf, typesOf } from "../../lib/library/page";
+import { namesOf, type Page, textOf, typesOf } from "../../lib/web/page";
 
 /*
  * Telling a comic from a book by what its page says (read.ts asks): manga, manhwa, manhua, webtoons,

@@ -1,4 +1,5 @@
-import { known, libraryTag, yearOf } from "../../lib/library/text";
+import { libraryTag } from "../../lib/library/text";
+import { known, yearOf } from "../../lib/web/values";
 import { dayOf } from "../../lib/notes/calendar";
 import type { LibraryItem } from "../../lib/plugins/types";
 

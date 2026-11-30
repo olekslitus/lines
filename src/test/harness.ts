@@ -4,7 +4,7 @@ import { EditorView } from "@codemirror/view";
 import { codeLanguage } from "../lib/editor/codeLanguages";
 import { feeds } from "../lib/feeds/feeds.svelte";
 import { NoFeed } from "../lib/feeds/find";
-import { htmlToMarkdown, saysMore } from "../lib/feeds/markdown";
+import { htmlToMarkdown, saysMore } from "../lib/web/markdown";
 import { readOpml } from "../lib/feeds/opml";
 import { siteIcon } from "../lib/library/icon";
 import { iconPicture } from "../lib/pictures";

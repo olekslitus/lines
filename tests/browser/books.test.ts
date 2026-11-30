@@ -143,6 +143,53 @@ test("a book note's PDF opens in its place, turns with the keys, and keeps where
   await at(app, "Page 4 of 6");
 });
 
+test("where a book was left, kept among the podcast player's places before, is where it opens, and is the Library's own from then on", async () => {
+  app = await openApp({ onDisk: true });
+  const { page } = app;
+  const name = await attach(app, PDF);
+  const id = await app.open(`---\ntype: book\nstatus: reading\n---\n# Pride and Prejudice\n\n[${PDF.name}](../attachments/${name})\n`);
+  await page.waitForFunction(() => window.testing.feeds.loaded);
+  /** The records of a store in a database, as kept. */
+  const records = (db: string) =>
+    page.evaluate(
+      (db) =>
+        new Promise<{ id: string }[]>((resolve, reject) => {
+          const open = indexedDB.open(db);
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const all = open.result.transaction("positions").objectStore("positions").getAll();
+            all.onsuccess = () => {
+              open.result.close();
+              resolve(all.result);
+            };
+          };
+        }),
+      db,
+    );
+  // Kept as Lines kept it before, beside an episode's.
+  await page.evaluate(
+    ({ id, name }) =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open("lines-feeds");
+        open.onsuccess = () => {
+          const tx = open.result.transaction("positions", "readwrite");
+          tx.objectStore("positions").put({ id, book: name, place: { at: "page=4", progress: 0.6, label: "Page 4 of 6" }, furthest: 0.6 });
+          tx.objectStore("positions").put({ id: "https://example.com/episode.mp3", at: 12, played: false });
+          tx.oncomplete = () => {
+            open.result.close();
+            resolve();
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+      }),
+    { id, name },
+  );
+  await reader(app).click();
+  await at(app, "Page 4 of 6");
+  expect((await records("lines-books")).map((record) => record.id)).toEqual([id]);
+  expect((await records("lines-feeds")).map((record) => record.id)).toEqual(["https://example.com/episode.mp3"]);
+});
+
 test("how far a book's been read never goes back, nor forward by going to a place", async () => {
   app = await openApp({ onDisk: true });
   const { page } = app;

@@ -294,6 +294,7 @@ test("a feed kept from before its format was is with RSS (a podcast's with podca
   const atom = "https://daringfireball.net/feeds/main";
   const body = fixture("blog.atom");
   await page.route((url) => url.href === atom, (route) => route.fulfill({ body, contentType: "application/atom+xml", headers: { "access-control-allow-origin": "*" } }));
+  await feedsLoaded(app);
   await page.evaluate(
     async ({ atom, body }) => {
       const { feeds, notes, reading } = window.testing;
@@ -659,14 +660,23 @@ async function untilStored(app: App, ready: (kept: Awaited<ReturnType<typeof sto
 }
 
 /** A feed of `count` posts, each with `size` characters of content, as the page reads it. */
-const madeFeed = (app: App, url: string, count: number, size = 100, version = "") =>
-  app.page.evaluate(
+/**
+ * Once what's kept of feeds is read. The app takes a feed only after that (main.ts), and a test
+ * mustn't either: one taken before then is lost when it's read, which on a busy machine is later.
+ */
+const feedsLoaded = (app: App) => app.page.waitForFunction(() => window.testing.feeds.loaded);
+
+/** A feed of `count` posts, read as if fetched; once feeds are loaded, so it can be taken. */
+async function madeFeed(app: App, url: string, count: number, size = 100, version = "") {
+  await feedsLoaded(app);
+  return app.page.evaluate(
     ({ url, count, size, version }) => {
       const items = Array.from({ length: count }, (_, i) => `<item><title>Post ${i}</title><guid>${url}#${i}</guid><pubDate>${new Date(Date.UTC(2026, 10, 1) - i * 3_600_000).toUTCString()}</pubDate><description>${"x".repeat(size)} ${version}</description></item>`);
       return window.testing.reading.readFeed(`<rss version="2.0"><channel><title>Made</title>${items.join("")}</channel></rss>`, url);
     },
     { url, count, size, version },
   );
+}
 
 test("a post is only read: its links go to the web alone, its code never runs or sends, and nothing in it acts as lines' own", async () => {
   app = await openApp();
@@ -1409,6 +1419,7 @@ async function wordyFeed(app: App) {
     `<item><title>Café notes</title><guid>3</guid><pubDate>Fri, 13 Nov 2026 08:00:00 GMT</pubDate><description>&lt;p&gt;On Web Components, and cafés.&lt;/p&gt;</description></item>`,
     `<item><title>In practice</title><guid>4</guid><author>zoe@example.com (Zoë Rust)</author><pubDate>Fri, 13 Nov 2026 07:00:00 GMT</pubDate><description>Trust the compiler.</description></item>`,
   ];
+  await feedsLoaded(app);
   await app.page.evaluate(
     async ({ url, rss }) => {
       const { feeds, notes, reading } = window.testing;
@@ -1513,6 +1524,7 @@ test("a JSON Feed's posts are filtered by their tags, listed in its stream and u
     { id: "2", title: "A word from our sponsor", content_text: "Buy.", tags: ["ad"], date_published: "2026-11-13T09:00:00Z" },
     { id: "3", title: "Go 2.0", content_text: "News.", tags: ["go"], date_published: "2026-11-13T08:00:00Z" },
   ];
+  await feedsLoaded(app);
   await page.evaluate(
     async ({ url, json }) => {
       const { feeds, notes, reading } = window.testing;

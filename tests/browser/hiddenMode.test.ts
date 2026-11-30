@@ -65,6 +65,9 @@ async function steps(from: number, key: string) {
 async function hiddenEverywhere(markdown: string, inside: number, expected: string | { none: string[] }) {
   const body = `Intro\n\n${markdown}\n\nEnd`;
   await app.open(body);
+  // A picture from the web fails (tests answer the web with nothing), and only then shows that it
+  // couldn't be: on a busy machine, after the note is read. Wait until each has loaded or given way.
+  await app.page.waitForFunction(() => [...document.querySelectorAll<HTMLImageElement>(".editor-pane img.cm-lp-image")].every((img) => img.complete && img.naturalWidth));
   const start = body.indexOf(markdown);
   const states: [where: string, anchor: number, head?: number][] = [
     ["away", 1],

@@ -122,6 +122,21 @@ class Plugins {
     return !!plugin.required || (this.#choices[plugin.id] ?? plugin.enabledByDefault);
   }
 
+  /** What every plugin keeps on this device, on or not (`Kept`). */
+  get kept() {
+    return this.all.flatMap((plugin) => plugin.contributes.kept ?? []);
+  }
+
+  /** Has every plugin keep what it has only in memory, before the window locks, closes or quits. */
+  async save() {
+    await Promise.all(this.kept.map((kept) => kept.save?.()));
+  }
+
+  /** Has every plugin write what it keeps again, encrypted or not as the app lock now says, one after another. */
+  async rewrite() {
+    for (const kept of this.kept) await kept.rewrite?.();
+  }
+
   isActive(plugin: Plugin) {
     return this.active.includes(plugin);
   }

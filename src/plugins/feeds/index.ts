@@ -1,4 +1,6 @@
 import { FEED_SOURCE, feeds, namedFeed } from "../../lib/feeds/feeds.svelte";
+import { MUTED_KEY } from "../../lib/feeds/muted.svelte";
+import { FEEDS_DB } from "../../lib/feeds/storage";
 import { feedItem } from "../../lib/feeds/item";
 import { fetchFeed } from "../../lib/feeds/fetch";
 import { findFeed, looksLikeFeed, NoFeed } from "../../lib/feeds/find";
@@ -6,7 +8,8 @@ import { isFeed, readFeed } from "../../lib/feeds/parse";
 import { t } from "../../lib/i18n/index.svelte";
 import { episodePlay } from "../../lib/player/notePlay";
 import { noteTimes, timeCommand } from "../../lib/player/noteTimes";
-import type { LibraryKind, LibrarySource, PlayerPart, Plugin } from "../../lib/plugins/types";
+import { player } from "../../lib/player/player.svelte";
+import type { Kept, LibraryKind, LibrarySource, PlayerPart, Plugin } from "../../lib/plugins/types";
 import ListeningButtons from "./ListeningButtons.svelte";
 import Transcript from "./Transcript.svelte";
 
@@ -69,6 +72,9 @@ const site: LibrarySource = {
 /** Notes while listening, in the podcast player: Take Notes, and the episode's transcript and chapters above it. */
 const listening: PlayerPart = { id: "listening", buttons: ListeningButtons, above: Transcript };
 
+/** Feeds' posts, marks and the words muted, and where each episode was stopped (and each book left: books/reading.svelte.ts), with the one in the player. */
+const kept: Kept = { databases: [FEEDS_DB], keys: [MUTED_KEY], rewrite: () => feeds.rewrite(), save: () => player.keep() };
+
 export const feedsPlugin = (): Plugin => ({
   id: "feeds",
   name: t("feeds.title"),
@@ -81,5 +87,6 @@ export const feedsPlugin = (): Plugin => ({
     librarySources: [source, site],
     markdown: [{ editor: [episodePlay, noteTimes], commands: [timeCommand] }],
     playerParts: [listening],
+    kept: [kept],
   },
 });

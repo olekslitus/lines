@@ -7,11 +7,11 @@ import type { Muted } from "./filters";
  * later setting winning.
  */
 
-const KEY = "lines.mutedWords";
+export const MUTED_KEY = "lines.mutedWords";
 
 function read(): Muted {
   try {
-    const { words, at } = JSON.parse(localStorage.getItem(KEY) ?? "null") ?? {};
+    const { words, at } = JSON.parse(localStorage.getItem(MUTED_KEY) ?? "null") ?? {};
     if (Array.isArray(words) && Number.isFinite(at)) return { words: words.filter((word): word is string => typeof word === "string"), at };
   } catch {
     // Private mode, or not written by lines: none.
@@ -26,7 +26,7 @@ class MutedWords {
   constructor() {
     // Set in Settings' own window, they're hidden here at once, and synced from here.
     window.addEventListener("storage", (event) => {
-      if (event.key !== KEY) return;
+      if (event.key !== MUTED_KEY) return;
       this.#muted = read();
       this.#notify();
     });
@@ -66,7 +66,7 @@ class MutedWords {
 
   #save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify(this.#muted));
+      localStorage.setItem(MUTED_KEY, JSON.stringify(this.#muted));
     } catch {
       // Private mode or full storage: they last until lines is closed, and sync if it's on.
     }

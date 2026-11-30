@@ -800,6 +800,34 @@ test("with the app lock on, what's kept of feeds is encrypted; Erase This Device
   expect(await stored(app)).toEqual({ feeds: [], posts: [], marks: [] });
 });
 
+test("what Feeds and the Library keep is encrypted and erased with the rest while they're turned off", async () => {
+  app = await openApp();
+  await serveBlog(app);
+  await openFeeds(app);
+  await subscribe(app, BLOG);
+  const page = app.page;
+  await page.evaluate(() => {
+    localStorage.setItem("lines.mutedWords", JSON.stringify({ words: ["spoilers"], at: 1 }));
+    localStorage.setItem("lines.lists", JSON.stringify({ anilist: "an account" }));
+    const { plugins } = window.testing;
+    for (const id of ["feeds", "library"]) plugins.setOn(plugins.get(id)!, false);
+  });
+  expect(await page.evaluate(() => window.testing.plugins.isActive(window.testing.plugins.get("feeds")!))).toBe(false);
+  await page.evaluate(() => window.testing.lock.enable("a passphrase only tests know"));
+  const kept = await stored(app);
+  expect(kept.feeds.length).toBe(1);
+  expect(JSON.stringify(kept)).not.toContain("Svelte");
+  expect(await page.evaluate(() => localStorage.getItem("lines.lists"))).not.toContain("an account");
+
+  await Promise.all([page.waitForEvent("load"), page.evaluate(() => void window.testing.lock.lockNow())]);
+  await page.getByRole("button", { name: "Forgot your passphrase?" }).click();
+  await page.getByRole("button", { name: "Erase this device…" }).click();
+  await Promise.all([page.waitForEvent("load"), page.getByRole("button", { name: "Erase", exact: true }).click()]);
+  await page.waitForFunction(() => window.testing?.notes.ready);
+  expect(await stored(app)).toEqual({ feeds: [], posts: [], marks: [] });
+  expect(await page.evaluate(() => [localStorage.getItem("lines.mutedWords"), localStorage.getItem("lines.lists")])).toEqual([null, null]);
+});
+
 test("a feed subscribed to while what's kept is read at start stays, its posts with it, though its note isn't made yet", async () => {
   app = await openApp();
   const page = app.page;

@@ -114,6 +114,18 @@ class Plugins {
   readonly keys = $derived(this.#from("keys"));
   readonly noteMenu = $derived(this.#from("noteMenu"));
   readonly mainWindow = $derived(this.#from("mainWindow"));
+  readonly settingsGroups = $derived(this.#from("settingsGroups"));
+  readonly noteDrops = $derived(this.#from("noteDrops"));
+
+  /** What every plugin has Settings, in its own window, call in the main window, on or not, so both windows agree. */
+  get settingsCalls() {
+    return this.all.flatMap((plugin) => plugin.contributes.settingsCalls ?? []);
+  }
+
+  /** What every plugin leaves out of a conflicted copy, on or not: one made while it's off is no second of anything once it's on. */
+  get conflictCopies() {
+    return this.all.flatMap((plugin) => plugin.contributes.conflictCopies ?? []);
+  }
 
   constructor() {
     // Turned on or off in another window (Settings is one in the desktop apps).

@@ -1,9 +1,8 @@
 <script lang="ts">
   // Library: whether a note that's just a link is looked up and filled in, and on the web, which
-  // sources a web page can ask at all (docs/library.md); what things are rated on; bringing things
-  // in from elsewhere, each import a plugin's group (a browser's bookmarks, Readwise); and feeds:
-  // how often they're fetched, and OPML.
-  import { feeds } from "../../feeds/feeds.svelte";
+  // sources a web page can ask at all (docs/library.md); what things are rated on; and bringing
+  // things in from elsewhere, each import a plugin's group (a browser's bookmarks, Readwise). Feeds'
+  // own group follows (FeedsInLibrary.svelte, a plugin's `settingsGroups`).
   import { locale, t } from "../../i18n/index.svelte";
   import { isTauri } from "../../platform";
   import { plugins } from "../../plugins/registry.svelte";
@@ -12,7 +11,6 @@
   import FieldGroup from "../ui/FieldGroup.svelte";
   import FieldRow from "../ui/FieldRow.svelte";
   import Switch from "../ui/Switch.svelte";
-  import FeedSettings from "./FeedSettings.svelte";
   import RatingSettings from "./RatingSettings.svelte";
   import ImportGroup from "./ImportGroup.svelte";
 
@@ -37,7 +35,3 @@
 {#each plugins.imports.filter((source) => source.into === "library") as source (source.id)}
   <ImportGroup {source} />
 {/each}
-
-{#if feeds.on}
-  <FeedSettings />
-{/if}

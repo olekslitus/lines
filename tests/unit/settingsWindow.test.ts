@@ -14,6 +14,7 @@ mock.module("../../src/lib/prefs.svelte", () => ({ prefs }));
 mock.module("../../src/lib/ui.svelte", () => ({ ui }));
 mock.module("../../src/lib/i18n/index.svelte", () => ({ t: (key: string) => key }));
 mock.module("../../src/lib/components/settings/sections", () => ({ sectionOf: (id: string | null) => id ?? "general" }));
+mock.module("../../src/lib/plugins/registry.svelte", () => ({ plugins: { settingsCalls: [] } }));
 mock.module("../../src/lib/windows/channel", () => ({ announce: async () => {}, onAnnounce: async () => () => {}, windowLabel: () => "main" }));
 mock.module("@tauri-apps/api/dpi", () => ({ LogicalPosition: function LogicalPosition() {} }));
 mock.module("@tauri-apps/api/webviewWindow", () => ({

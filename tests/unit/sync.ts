@@ -98,9 +98,14 @@ export const stubPlugins = () =>
       get imports() {
         return importers;
       },
+      get conflictCopies() {
+        return conflictCopies;
+      },
     },
   }));
 stubPlugins();
+/** What plugins leave out of a conflicted copy: Feeds' `feed:`, as the app has it. */
+const conflictCopies = [(await import("../../src/plugins/feeds/subscriptions")).unsubscribedCopy];
 
 /** The folder's files by path, the same on every device, as the drive keeps them. */
 export const drive = new Map<string, { text: string; etag: string }>();

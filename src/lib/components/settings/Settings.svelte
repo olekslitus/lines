@@ -3,6 +3,7 @@
   import { SvelteMap, SvelteSet } from "svelte/reactivity";
   import { tick, type Component } from "svelte";
   import { t } from "../../i18n/index.svelte";
+  import { plugins } from "../../plugins/registry.svelte";
   import Icon from "../../icons/Icon.svelte";
   import { reducedMotion } from "../../platform";
   import { ui } from "../../ui.svelte";
@@ -367,6 +368,9 @@
             <PluginPage plugin={current.plugin} page={pages.get(current.id)} />
           {:else if Shown}
             <Shown />
+            {#each plugins.settingsGroups.filter((group) => group.section === current.id) as group (group.id)}
+              <group.component />
+            {/each}
           {/if}
         </section>
       </div>

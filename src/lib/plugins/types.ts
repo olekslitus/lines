@@ -137,6 +137,12 @@ export interface Contributions {
   conflictCopies?: ConflictCopy[];
   /** Rows of the sidebar's a note can be dropped on, a plugin's: a feed's subscription onto a stream. */
   noteDrops?: NoteDrop[];
+  /** What a plugin opens in the note's place with no note open, with its own toolbar: a feed's post. */
+  paneViews?: PaneView[];
+  /** What ⌘Z undoes of a plugin's, before a note's edit: posts dismissed. */
+  undos?: Undo[];
+  /** What a plugin draws over the app, once, shown when it says: its dialogs (Subscribe, a stream's name, a feed's filters). */
+  overlays?: Overlay[];
 }
 
 /**
@@ -245,6 +251,38 @@ export interface NoteDrop {
   accepts(entry: Entry, name: string): boolean;
   /** Does it, and says so. */
   drop(entry: Entry, name: string): void;
+}
+
+/**
+ * What a plugin opens in the note's place (App.svelte) while no note is open: a feed's post, read
+ * there. It has the pane's toolbar for its buttons, and on a phone the pane slides in over the
+ * list, as a note's does, its Back closing it.
+ */
+export interface PaneView {
+  id: string;
+  /** What it has open now, as a key that changes when that does, drawing it afresh (a post's); null when nothing is. */
+  open(): string | null;
+  /** Closes it: back to the list, on a phone. */
+  close(): void;
+  /** What Back says on a phone while it's open ("Back to Posts"). */
+  back: string;
+  /** Its buttons, at the end of the pane's toolbar; and what it shows below it. */
+  toolbar: Component;
+  component: Component;
+  /** What the pane says with nothing open while its list is shown (`notes.filter.kind`): "Choose a post". */
+  empty?: { filter: string; icon: IconName; label: string };
+}
+
+/** What ⌘Z undoes of a plugin's (App.svelte), asked before a note's own undo, outside text being typed in. */
+export interface Undo {
+  /** Undoes what was done last, if ⌘Z pressed on `target` is for it: what to say it did, or null. */
+  undo(target: HTMLElement): string | null;
+}
+
+/** What a plugin draws over the app (App.svelte), once: a dialog, which shows itself when it's asked for. */
+export interface Overlay {
+  id: string;
+  component: Component;
 }
 
 /**

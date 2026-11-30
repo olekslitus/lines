@@ -1,15 +1,15 @@
-import { feedStorage, type BookPosition } from "../../../lib/feeds/storage";
 import { propertyOf, setProperties } from "../../../lib/notes/properties";
 import { isClosed, notes, type Entry } from "../../../lib/notes/store.svelte";
 import { plugins } from "../../../lib/plugins/registry.svelte";
 import { progressOf, progressValue } from "../../../lib/library/text";
 import { bookIn, quoteMarkdown, statusFor, withQuote, type KeptBook } from "./books";
+import { bookStorage, type BookPosition } from "./storage";
 import type { BookPlace } from "../../../lib/plugins/types";
 
 /*
  * The book read in a note's place (BookReader.svelte), and where each book was left. Where it was
- * left, and how far it's been read, is kept on this device among the podcast player's positions
- * (lib/feeds/storage.ts: under the note's id, encrypted while the app lock is on). How far through goes
+ * left, and how far it's been read, is kept on this device (storage.ts: under the note's id,
+ * encrypted while the app lock is on). How far through goes
  * into the note (`progress: 37%`) as the reader closes, and as lines locks, quits or is closed, with
  * its status following along its kind's statuses, so both sync and its shelf in the Library shows
  * them, without the note changing at every page. Only pages read count, never a place gone to, and
@@ -69,9 +69,9 @@ class Reading {
 
   /** Reads where books were left on this device, once. */
   load() {
-    this.#loaded ??= feedStorage
+    this.#loaded ??= bookStorage
       .positions()
-      .then(({ books }) => {
+      .then((books) => {
         for (const position of books) this.#positions.set(position.id, position);
       })
       .catch((error) => console.error("lines: couldn't read where books were left", error));
@@ -103,7 +103,7 @@ class Reading {
     clearTimeout(this.#saving);
     const positions = [...this.#unsaved].flatMap((id) => this.#positions.get(id) ?? []);
     this.#unsaved.clear();
-    await Promise.all(positions.map((position) => feedStorage.putPosition(position))).catch((error) => console.error("lines: couldn't keep where the book was", error));
+    await Promise.all(positions.map((position) => bookStorage.put(position))).catch((error) => console.error("lines: couldn't keep where the book was", error));
   }
 
   /**

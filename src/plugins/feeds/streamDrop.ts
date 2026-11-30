@@ -1,6 +1,6 @@
 import { speak } from "../../lib/a11y";
-import { feedOf, feeds } from "../../lib/feeds/feeds.svelte";
-import { streamKey, streamsOf } from "../../lib/feeds/streams";
+import { feedOf, feeds } from "./feeds.svelte";
+import { streamKey, streamsOf } from "./streams";
 import { t } from "../../lib/i18n/index.svelte";
 import type { NoteDrop } from "../../lib/plugins/types";
 

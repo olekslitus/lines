@@ -1,4 +1,4 @@
-import type { Discussion, DiscussionComment } from "../plugins/types";
+import type { Discussion, DiscussionComment } from "../../lib/plugins/types";
 
 /*
  * A discussion as the reader shows it (Discussion.svelte): every comment in the order it's read,

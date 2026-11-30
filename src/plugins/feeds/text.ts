@@ -1,5 +1,5 @@
-import type { TextBlock, TextSpan } from "../plugins/types";
-import { address, BLOCK_ELEMENTS, parseHtml, SKIPPED } from "../web/html";
+import type { TextBlock, TextSpan } from "../../lib/plugins/types";
+import { address, BLOCK_ELEMENTS, parseHtml, SKIPPED } from "../../lib/web/html";
 
 /*
  * A comment's HTML as text lines draws itself (Discussion.svelte), for the sites whose comments a

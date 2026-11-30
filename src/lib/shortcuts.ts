@@ -179,7 +179,7 @@ export const SHORTCUTS: ShortcutGroup[] = [
     ],
   },
   {
-    // The podcast player's (player/keys.ts), and times in notes (player/noteTimes.ts).
+    // The podcast player's (plugins/feeds/player/keys.ts), and times in notes (noteTimes.ts there).
     name: "shortcuts.group.listening",
     shortcuts: [
       { action: "shortcuts.playPause", keys: [{ mac: "Ctrl-Mod-p", other: "Ctrl-Alt-p" }] },

@@ -1,5 +1,5 @@
-import { propertyValue } from "../notes/escape";
-import { type Property, propertyOf, setProperties } from "../notes/properties";
+import { propertyValue } from "../../lib/notes/escape";
+import { type Property, propertyOf, setProperties } from "../../lib/notes/properties";
 
 /*
  * Streams: feeds grouped by topic or priority ("Must read", "Work", "Later"), named on their

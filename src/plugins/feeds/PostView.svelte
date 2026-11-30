@@ -2,16 +2,16 @@
   import { EditorState, Prec } from "@codemirror/state";
   import { Decoration, EditorView } from "@codemirror/view";
   import { onMount } from "svelte";
-  import { readingExtensions } from "../editor/setup";
-  import { feeds, type Row } from "../feeds/feeds.svelte";
-  import { destination, htmlToMarkdown, markdownLink, saysMore } from "../web/markdown";
-  import { formatDay } from "../format";
-  import { t } from "../i18n/index.svelte";
-  import Icon from "../icons/Icon.svelte";
-  import { pageSummary, readsPages } from "../web/requests";
-  import { escapeMarkdown } from "../notes/escape";
-  import { plugins } from "../plugins/registry.svelte";
-  import { prefs } from "../prefs.svelte";
+  import { readingExtensions } from "../../lib/editor/setup";
+  import { feeds, type Row } from "./feeds.svelte";
+  import { destination, htmlToMarkdown, markdownLink, saysMore } from "../../lib/web/markdown";
+  import { formatDay } from "../../lib/format";
+  import { t } from "../../lib/i18n/index.svelte";
+  import Icon from "../../lib/icons/Icon.svelte";
+  import { pageSummary, readsPages } from "../../lib/web/requests";
+  import { escapeMarkdown } from "../../lib/notes/escape";
+  import { plugins } from "../../lib/plugins/registry.svelte";
+  import { prefs } from "../../lib/prefs.svelte";
   import Discussion from "./Discussion.svelte";
 
   // A feed's post in the note's place, drawn as a note is but only to be read (setup.ts'

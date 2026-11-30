@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { speak } from "../a11y";
-  import { feeds } from "../feeds/feeds.svelte";
-  import { cleanStream, streamKey } from "../feeds/streams";
-  import { sidebarLayout } from "../sidebarLayout.svelte";
+  import { speak } from "../../lib/a11y";
+  import { feeds } from "./feeds.svelte";
+  import { cleanStream, streamKey } from "./streams";
+  import { sidebarLayout } from "../../lib/sidebarLayout.svelte";
   import { refold } from "./FeedRows.svelte";
-  import { t } from "../i18n/index.svelte";
-  import { ui } from "../ui.svelte";
-  import Prompt from "./ui/Prompt.svelte";
+  import { t } from "../../lib/i18n/index.svelte";
+  import { ui } from "../../lib/ui.svelte";
+  import Prompt from "../../lib/components/ui/Prompt.svelte";
 
   // The box a stream's name is typed in, where its menu was: a new one for a feed (its menu's Add to
   // Stream → New Stream…), or a stream's new name (its menu's Rename…).

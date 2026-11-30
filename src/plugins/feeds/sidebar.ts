@@ -1,11 +1,11 @@
-import { feedRowLabel, feeds, type Subscription } from "../../lib/feeds/feeds.svelte";
-import { FEED_GROUPS, type FeedGroup } from "../../lib/feeds/groups";
-import { streamKey } from "../../lib/feeds/streams";
+import { feedRowLabel, feeds, type Subscription } from "./feeds.svelte";
+import { FEED_GROUPS, type FeedGroup } from "./groups";
+import { streamKey } from "./streams";
 import { t } from "../../lib/i18n/index.svelte";
 import type { SidebarRows } from "../../lib/plugins/types";
 import { prefs } from "../../lib/prefs.svelte";
 import { ui } from "../../lib/ui.svelte";
-import FeedsRow from "./FeedsRow.svelte";
+import FeedRows from "./FeedRows.svelte";
 
 /*
  * The Feeds' rows in the sidebar's Library (FeedRows.svelte): its streams, then its feeds, a row for
@@ -40,7 +40,7 @@ export const feedRows: SidebarRows<FeedsRowOf> = {
     const stream = feeds.streams.find((each) => streamKey(each.name) === name);
     return stream ? { label: stream.name, icon: "waves" } : null;
   },
-  component: FeedsRow,
+  component: FeedRows,
   add: {
     label: t("feeds.subscribe"),
     icon: "rss",

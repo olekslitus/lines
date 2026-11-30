@@ -61,7 +61,7 @@ async function connect(config: SyncConfig) {
  * Tags' and types' icons and colors are one file, `library.json`, merged choice by choice (looks.ts);
  * what the Library's kinds are rated on another, `ratings.json`, merged the same way (library/ratings.ts).
  * What's done with feeds' posts is a folder of small files, `feeds/`, a file for each feed
- * (feeds/marks.ts): each is read only when its tag says it changed, merged by what keeps it
+ * (plugins/feeds/marks.ts): each is read only when its tag says it changed, merged by what keeps it
  * (`SharedFolder`), and written only when what this device would write differs from what it read.
  * With nothing to keep there (no feeds), the folder isn't listed, nor made.
  *

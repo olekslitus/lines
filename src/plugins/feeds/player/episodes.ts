@@ -1,10 +1,10 @@
-import { readDuration } from "../web/dates";
-import { feeds, type Row } from "../feeds/feeds.svelte";
-import { t } from "../i18n/index.svelte";
-import { libraryNoteOf } from "../library/same";
-import { coverOf } from "../library/text";
-import { propertyOf, readMention, setProperties } from "../notes/properties";
-import { type Entry, notes } from "../notes/store.svelte";
+import { readDuration } from "../../../lib/web/dates";
+import { feeds, type Row } from "../feeds.svelte";
+import { t } from "../../../lib/i18n/index.svelte";
+import { libraryNoteOf } from "../../../lib/library/same";
+import { coverOf } from "../../../lib/library/text";
+import { propertyOf, readMention, setProperties } from "../../../lib/notes/properties";
+import { type Entry, notes } from "../../../lib/notes/store.svelte";
 import { type Episode, player } from "./player.svelte";
 
 /** Whether an address is one to play or fetch: on the web, not `javascript:`, `file:` or `data:`. */

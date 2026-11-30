@@ -1,6 +1,6 @@
 import type { Filtered } from "./filters";
 import type { Dismissal } from "./marks";
-import { type Feed, fingerprint, type Post } from "../web/feeds/parse";
+import { type Feed, fingerprint, type Post } from "../../lib/web/feeds/parse";
 
 /*
  * What's kept of a feed's posts on this device: the newest KEEP, each with whether it was read and

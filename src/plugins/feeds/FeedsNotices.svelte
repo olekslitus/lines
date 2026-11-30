@@ -1,6 +1,6 @@
 <script lang="ts">
   import Button from "../../lib/components/ui/Button.svelte";
-  import { feedError, feeds, type FeedsFilter } from "../../lib/feeds/feeds.svelte";
+  import { feedError, feeds, type FeedsFilter } from "./feeds.svelte";
   import { t } from "../../lib/i18n/index.svelte";
   import { notes } from "../../lib/notes/store.svelte";
   import { isTauri } from "../../lib/platform";

@@ -2,7 +2,7 @@
   // Above the podcast player while its transcript's button is on: the episode's transcript and
   // chapters once they're read (transcript.ts), or why they couldn't be.
   import { t } from "../../lib/i18n/index.svelte";
-  import type { Episode } from "../../lib/player/player.svelte";
+  import type { Episode } from "./player/player.svelte";
   import { listening, TRANSCRIPT_ID } from "./listening.svelte";
   import { filesOf, hear } from "./transcript";
   import TranscriptLines from "./TranscriptLines.svelte";

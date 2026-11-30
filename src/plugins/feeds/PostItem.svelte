@@ -2,9 +2,9 @@
   import { flushSync } from "svelte";
   import type { Attachment } from "svelte/attachments";
   import { speak } from "../../lib/a11y";
-  import PostRow from "../../lib/components/PostRow.svelte";
-  import { dismissPosts, feeds, type Row } from "../../lib/feeds/feeds.svelte";
-  import type { Dismissal } from "../../lib/feeds/marks";
+  import PostRow from "./PostRow.svelte";
+  import { dismissPosts, feeds, type Row } from "./feeds.svelte";
+  import type { Dismissal } from "./marks";
   import { t } from "../../lib/i18n/index.svelte";
   import { feedsShown } from "./list";
 

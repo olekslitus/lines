@@ -1,10 +1,10 @@
 import { describe, expect, mock, test } from "bun:test";
 import { readDate, readDuration } from "../../src/lib/web/dates";
 import { isFeed, mend, type Post } from "../../src/lib/web/feeds/parse";
-import { backoff, DAY, KEEP, merge, type KeptPost } from "../../src/lib/feeds/posts";
-import { applyMarks, type FeedMarks, GONE_FOR, latestOf, marked, markKey, type Marks, mergeFeed, readShard, shardOf, stateOf, tidyFeed, withCleared, writeShard } from "../../src/lib/feeds/marks";
-import { writeOpml } from "../../src/lib/feeds/opml";
-import { Thread } from "../../src/lib/feeds/thread.svelte";
+import { backoff, DAY, KEEP, merge, type KeptPost } from "../../src/plugins/feeds/posts";
+import { applyMarks, type FeedMarks, GONE_FOR, latestOf, marked, markKey, type Marks, mergeFeed, readShard, shardOf, stateOf, tidyFeed, withCleared, writeShard } from "../../src/plugins/feeds/marks";
+import { writeOpml } from "../../src/plugins/feeds/opml";
+import { Thread } from "../../src/plugins/feeds/thread.svelte";
 import type { DiscussionComment } from "../../src/lib/plugins/types";
 import { drawable, isDrawing, pictureOf } from "../../src/lib/pictures";
 import { storyId, storyPage } from "../../src/plugins/hacker-news/links";
@@ -15,7 +15,7 @@ import { stubApp } from "./stubs";
 stubApp();
 mock.module("../../src/lib/release", () => ({ VERSION: "0.0.0", REPO: "https://github.com/olekslitus/lines" }));
 const { encodingOf, readAtMost } = await import("../../src/lib/web/requests");
-const { linkOf, looksLikeFeed, usualFeeds } = await import("../../src/lib/feeds/find");
+const { linkOf, looksLikeFeed, usualFeeds } = await import("../../src/plugins/feeds/find");
 const { formatAgo } = await import("../../src/lib/format");
 const { iconsOf, iconToAsk } = await import("../../src/lib/library/icon");
 
@@ -128,7 +128,7 @@ describe("keeping posts", () => {
 
 describe("streams, named on subscriptions' notes", async () => {
   const { frontMatter } = await import("../../src/lib/notes/properties");
-  const { cleanStream, streamKey, streamsOf, withoutStream, withStream, writeStreams } = await import("../../src/lib/feeds/streams");
+  const { cleanStream, streamKey, streamsOf, withoutStream, withStream, writeStreams } = await import("../../src/plugins/feeds/streams");
   const streams = (body: string) => streamsOf(frontMatter(body)?.properties ?? []);
 
   test("a note's `stream:` is a list, written on one line or as YAML's, each name once whatever its case", () => {
@@ -157,7 +157,7 @@ describe("streams, named on subscriptions' notes", async () => {
 });
 
 describe("filters, keeping or hiding posts by their words", async () => {
-  const { filterKey, fold, matcher, postFilter, readMuted, termsOf, termsValue, wordsOf, writeMuted } = await import("../../src/lib/feeds/filters");
+  const { filterKey, fold, matcher, postFilter, readMuted, termsOf, termsValue, wordsOf, writeMuted } = await import("../../src/plugins/feeds/filters");
   const post = { title: "Café culture in Rust", author: "Zoë", categories: ["Programming", "Web3"], excerpt: "A look at trust." };
 
   test("a filter's words and phrases are between commas, their quotes taken off, each once whatever its case", () => {

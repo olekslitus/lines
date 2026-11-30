@@ -1,4 +1,4 @@
-import { htmlToText } from "../../lib/feeds/text";
+import { htmlToText } from "../feeds/text";
 import { getJson, LookupError } from "../../lib/web/requests";
 import { withTimeout } from "../../lib/pacing";
 import type { Discussion, DiscussionComment, TextBlock } from "../../lib/plugins/types";

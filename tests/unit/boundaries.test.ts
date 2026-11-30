@@ -57,12 +57,8 @@ const SHARED = new Set(["pele -> mermaid", "styles -> themes"]);
  * where it is.
  */
 const FEATURES: [RegExp, string][] = [
-  [/^src\/lib\/feeds\//, "feeds"],
-  [/^src\/lib\/components\/(FeedFilters|FeedRows|PostRow|PostView|Discussion|StreamPrompt|SubscribePrompt)\.svelte$/, "feeds"],
   [/^src\/lib\/library\//, "library"],
   [/^src\/lib\/components\/(AddToLibrary|LibraryCover|settings\/(LibrarySection|BookmarkImport|ListAccount|RatingSettings|ScaleEditor))\.svelte$/, "library"],
-  [/^src\/lib\/player\//, "player"],
-  [/^src\/lib\/components\/(MiniPlayer|EpisodePlay)\.svelte$/, "player"],
 ];
 const featureOf = (path: string) => FEATURES.find(([where]) => where.test(path))?.[1] ?? null;
 
@@ -73,24 +69,17 @@ const featureOf = (path: string) => FEATURES.find(([where]) => where.test(path))
  * plugins are left out, plugins being checked once the code is theirs.
  */
 const STILL_IN_THE_CORE: Record<string, string[]> = {
-  "src/lib/components/FeedRows.svelte": ["library"],
-  "src/lib/components/MiniPlayer.svelte": ["feeds"],
   "src/lib/components/NoteList.svelte": ["library"],
   "src/lib/components/NoteRow.svelte": ["library"],
-  "src/lib/components/PostRow.svelte": ["player"],
   "src/lib/components/settings/Settings.svelte": ["library"],
   "src/lib/components/Sidebar.svelte": ["library"],
   "src/lib/editor/Editor.svelte": ["library"],
   "src/lib/editor/livePreview.ts": ["library"],
   "src/lib/editor/ratings.ts": ["library"],
   "src/lib/editor/typeTables.ts": ["library"],
-  "src/lib/feeds/feeds.svelte.ts": ["library"],
-  "src/lib/feeds/storage.ts": ["player"],
   "src/lib/imports/imports.svelte.ts": ["library"],
   "src/lib/imports/notes.ts": ["library"],
   "src/lib/notes/store.svelte.ts": ["library"],
-  "src/lib/player/episodes.ts": ["feeds", "library"],
-  "src/lib/player/player.svelte.ts": ["feeds"],
   "src/lib/sync/engine.svelte.ts": ["library"],
   "src/lib/windows/channel.ts": ["library"],
   "src/lib/windows/settings.svelte.ts": ["library"],
@@ -126,7 +115,7 @@ describe("the core and its plugins", () => {
     expect(has("src/plugins/tex/typeset.ts", "src/plugins/latex/text")).toBe(true);
     expect(has("src/plugins/anilist/index.ts", "src/lib/library/lists.svelte")).toBe(true);
     expect(has("src/lib/windows/channel.ts", "src/lib/library/lists.svelte")).toBe(true);
-    expect(has("src/plugins/feeds/FeedsRow.svelte", "src/lib/components/FeedRows.svelte")).toBe(true);
+    expect(has("src/lib/components/NoteList.svelte", "src/lib/components/AddButton.svelte")).toBe(true);
     expect([...needs("hacker-news")].sort()).toEqual(["feeds", "library", "web-pages"]);
   });
 });

@@ -12,26 +12,26 @@
 
 <script lang="ts">
   import type { Attachment } from "svelte/attachments";
-  import { speak } from "../a11y";
-  import { dismissAll, feedError, feedRowLabel, feeds, type FeedsFilter, type Subscription } from "../feeds/feeds.svelte";
-  import type { FeedGroup } from "../feeds/groups";
-  import { streamKey } from "../feeds/streams";
-  import { t } from "../i18n/index.svelte";
-  import Icon from "../icons/Icon.svelte";
-  import { longPress } from "../longPress";
-  import { coverOf } from "../library/text";
-  import { arrivedURL } from "../notes/attachments";
-  import { notes } from "../notes/store.svelte";
-  import { panes } from "../panes.svelte";
-  import { plugins } from "../plugins/registry.svelte";
-  import type { Filter } from "../notes/types";
-  import { copyText } from "../platform";
-  import { menuPoint } from "../popover";
-  import type { RowSize } from "../sidebarLayout.svelte";
-  import { type MenuItem, menuSections, ui } from "../ui.svelte";
-  import { fitPicture, TONE_BACKING } from "./fitPicture";
-  import { followPointer } from "./followPointer";
-  import SidebarRow from "./SidebarRow.svelte";
+  import { speak } from "../../lib/a11y";
+  import { dismissAll, feedError, feedRowLabel, feeds, type FeedsFilter, type Subscription } from "./feeds.svelte";
+  import { streamKey } from "./streams";
+  import { t } from "../../lib/i18n/index.svelte";
+  import Icon from "../../lib/icons/Icon.svelte";
+  import { longPress } from "../../lib/longPress";
+  import { coverOf } from "../../lib/library/text";
+  import { arrivedURL } from "../../lib/notes/attachments";
+  import { notes } from "../../lib/notes/store.svelte";
+  import { panes } from "../../lib/panes.svelte";
+  import { plugins } from "../../lib/plugins/registry.svelte";
+  import type { Filter } from "../../lib/notes/types";
+  import { copyText } from "../../lib/platform";
+  import { menuPoint } from "../../lib/popover";
+  import type { RowSize } from "../../lib/sidebarLayout.svelte";
+  import { type MenuItem, menuSections, ui } from "../../lib/ui.svelte";
+  import { fitPicture, TONE_BACKING } from "../../lib/components/fitPicture";
+  import { followPointer } from "../../lib/components/followPointer";
+  import SidebarRow from "../../lib/components/SidebarRow.svelte";
+  import type { FeedsRowOf } from "./sidebar";
 
   // A row of the Library's feeds: a stream's posts, a kind of feed's (RSS, Atom, podcasts'), or
   // every feed's, and under it each of its feeds with its unread posts counted, as the tag tree nests
@@ -40,28 +40,22 @@
   // sizing and hiding it.
 
   let {
-    group,
-    stream,
-    subscriptions,
-    unread,
+    row,
     size = "standard",
     marked = false,
     onchoose,
     onmenu,
     reorder,
   }: {
-    /** Its kind of feed, or null for every feed (or a stream's). */
-    group: FeedGroup | null;
-    /** Its stream's name, if it's a stream's (feeds/streams.ts). */
-    stream?: string;
-    subscriptions: Subscription[];
-    unread: number;
+    /** Its kind of feed, or none for every feed (or a stream's); its stream's name if it's one (streams.ts); its feeds, and their unread posts. */
+    row: FeedsRowOf;
     size?: RowSize;
     marked?: boolean;
     onchoose: (filter: Filter) => void;
     onmenu: (label: string, items: MenuItem[], x: number, y: number) => void;
     reorder: Attachment<HTMLElement>;
   } = $props();
+  const { group, stream, subscriptions, unread } = $derived(row);
 
   /** The subscription whose menu is open, outlined like a right-clicked note. */
   let menuFor = $state<string | null>(null);

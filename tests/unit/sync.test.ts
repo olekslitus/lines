@@ -1,10 +1,10 @@
 import { afterEach, beforeAll, describe, expect, setSystemTime, test } from "bun:test";
-import type { MarkField, Marks } from "../../src/lib/feeds/marks";
+import type { MarkField, Marks } from "../../src/plugins/feeds/marks";
 import { beforeDelete, beforeRead, beforeWrite, type Device, devices, drive, driveFiles, editElsewhere, FOLDER, fileOf, inAnotherTab, languages, listings, notes, placeholders, reads, refused, serialize, sync, used, written } from "./sync";
 // After ./sync, which sets up the page they run in and the notes' storage in memory: imported first,
 // a module would read a page that isn't there, or bind the real storage (IndexedDB) before it's replaced.
 const { latexContent, markTitle } = await import("../../src/plugins/latex/text");
-const { latestOf, marked, markKey, mergeFeed, readShard, shardOf, sharedMarks, stateOf, tidyFeed } = await import("../../src/lib/feeds/marks");
+const { latestOf, marked, markKey, mergeFeed, readShard, shardOf, sharedMarks, stateOf, tidyFeed } = await import("../../src/plugins/feeds/marks");
 const { looks, tagLooks, typeLooks } = await import("../../src/lib/notes/looks.svelte");
 const { ratings } = await import("../../src/lib/library/ratings.svelte");
 const { writeLooks } = await import("../../src/lib/notes/looks");

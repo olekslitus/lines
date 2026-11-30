@@ -1,4 +1,4 @@
-import { isApple } from "../platform";
+import { isApple } from "../../../lib/platform";
 import { BACK, FORWARD, player } from "./player.svelte";
 
 /*

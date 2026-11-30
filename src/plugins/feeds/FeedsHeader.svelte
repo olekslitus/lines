@@ -1,6 +1,6 @@
 <script lang="ts">
   import IconButton from "../../lib/components/ui/IconButton.svelte";
-  import { feeds } from "../../lib/feeds/feeds.svelte";
+  import { feeds } from "./feeds.svelte";
   import { t } from "../../lib/i18n/index.svelte";
   import { feedsShown, listedFeeds } from "./list";
 

@@ -1,11 +1,11 @@
 <script lang="ts">
-  // An `episode` note's Play button, before its `audio` link (player/notePlay.ts): plays it in
+  // An `episode` note's Play button, before its `audio` link (notePlay.ts): plays it in
   // the mini player from where it was stopped, or pauses it.
-  import { t } from "../i18n/index.svelte";
-  import Icon from "../icons/Icon.svelte";
-  import { notes } from "../notes/store.svelte";
-  import { noteEpisode } from "../player/episodes";
-  import { player } from "../player/player.svelte";
+  import { t } from "../../../lib/i18n/index.svelte";
+  import Icon from "../../../lib/icons/Icon.svelte";
+  import { notes } from "../../../lib/notes/store.svelte";
+  import { noteEpisode } from "./episodes";
+  import { player } from "./player.svelte";
 
   let { note }: { note: string } = $props();
 

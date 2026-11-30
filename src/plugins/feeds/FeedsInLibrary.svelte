@@ -1,6 +1,6 @@
 <script lang="ts">
   import { speak } from "../../lib/a11y";
-  import { feeds } from "../../lib/feeds/feeds.svelte";
+  import { feeds } from "./feeds.svelte";
   import { t } from "../../lib/i18n/index.svelte";
   import Icon from "../../lib/icons/Icon.svelte";
   import { downloadText, isTauri } from "../../lib/platform";
@@ -13,12 +13,12 @@
   import Select from "../../lib/components/ui/Select.svelte";
   import Switch from "../../lib/components/ui/Switch.svelte";
   import TextField from "../../lib/components/ui/TextField.svelte";
-  import { termsOf, writeTerms } from "../../lib/feeds/filters";
-  import { mutedWords } from "../../lib/feeds/muted.svelte";
+  import { termsOf, writeTerms } from "./filters";
+  import { mutedWords } from "./muted.svelte";
 
   // The feeds' part of Settings → Library: how they're listed in the sidebar, how often they're
   // fetched, whether a post read leaves the list, and OPML in and out; and the words hidden in every
-  // feed (feeds/filters.ts), which sync.
+  // feed (filters.ts), which sync.
 
   /** What's typed, starting as they are. */
   let muted = $derived(writeTerms(mutedWords.words));

@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { speak } from "../a11y";
-  import { feedError, feeds } from "../feeds/feeds.svelte";
-  import { FetchError } from "../web/requests";
-  import { NoFeed } from "../feeds/find";
-  import { t } from "../i18n/index.svelte";
-  import { notes } from "../notes/store.svelte";
-  import { isTauri } from "../platform";
-  import { ui } from "../ui.svelte";
-  import Prompt from "./ui/Prompt.svelte";
+  import { speak } from "../../lib/a11y";
+  import { feedError, feeds } from "./feeds.svelte";
+  import { FetchError } from "../../lib/web/requests";
+  import { NoFeed } from "./find";
+  import { t } from "../../lib/i18n/index.svelte";
+  import { notes } from "../../lib/notes/store.svelte";
+  import { isTauri } from "../../lib/platform";
+  import { ui } from "../../lib/ui.svelte";
+  import Prompt from "../../lib/components/ui/Prompt.svelte";
 
   // Subscribing to a feed: its link, its site's, or its podcast's page on Apple Podcasts, pasted in.
 

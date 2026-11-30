@@ -3,8 +3,8 @@
   import IconButton from "../../lib/components/ui/IconButton.svelte";
   import { t } from "../../lib/i18n/index.svelte";
   import { reducedMotion } from "../../lib/platform";
-  import { type Episode, player } from "../../lib/player/player.svelte";
-  import { stamp } from "../../lib/player/times";
+  import { type Episode, player } from "./player/player.svelte";
+  import { stamp } from "./player/times";
   import { quote } from "./takeNotes";
   import type { Heard } from "./transcript";
   import { indexAt } from "./transcripts";

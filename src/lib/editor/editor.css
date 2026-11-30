@@ -90,7 +90,7 @@
   overflow: visible;
 }
 
-/* An episode note's Play button, before its `audio` link (player/notePlay.ts): a small round button in the accent. */
+/* An episode note's Play button, before its `audio` link (plugins/feeds/player/notePlay.ts): a small round button in the accent. */
 .cm-episode-play {
   display: inline-grid;
   place-items: center;

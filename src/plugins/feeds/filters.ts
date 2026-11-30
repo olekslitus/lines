@@ -1,4 +1,4 @@
-import { propertyValue } from "../notes/escape";
+import { propertyValue } from "../../lib/notes/escape";
 
 /*
  * Filters that keep or hide feeds' posts by their words: a feed's own, on its subscription's note

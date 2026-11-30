@@ -1,4 +1,4 @@
-import { createReadStream, readdirSync, readFileSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type EnvironmentModuleNode, type Plugin } from "vite";
@@ -135,7 +135,11 @@ function settingsSearch(): Plugin {
         const source = readFileSync(path, "utf8").replace(/(speak\(|\b\w+ = t\(|\b(busyLabel|copyLabel|copied|downloadLabel)=\{)[^\n]*/g, "");
         const part = basename(path, ".svelte");
         const keys = [...source.matchAll(/"([a-z][A-Za-z]*\.[A-Za-z0-9_.-]+)"/g)].map((found): [string, string] => [found[1], part]);
-        const parts = [...source.matchAll(/from "\.\/([A-Za-z]+\.svelte)"/g)].flatMap((found) => keysOf(join(dirname(path), found[1]), seen));
+        // A component beside it, not a module named like one (`./feeds.svelte`, feeds.svelte.ts).
+        const parts = [...source.matchAll(/from "\.\/([A-Za-z]+\.svelte)"/g)]
+          .map((found) => join(dirname(path), found[1]))
+          .filter((part) => existsSync(part))
+          .flatMap((part) => keysOf(part, seen));
         return [...keys, ...parts];
       };
       const own = readdirSync(SETTINGS)

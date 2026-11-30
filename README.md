@@ -325,6 +325,16 @@ src/
     spotify/  soundcloud/    Their links played in notes with the sites' own players (lib/editor/sitePlayer.ts); SoundCloud's looked up too
     feeds/                   Feeds as a kind of the library (subscriptions), and a note that's just a feed's link made one;
                              notes while listening: Take Notes, transcripts and chapters (transcripts.ts) in the player
+      feeds.svelte.ts        Feeds subscribed to (notes with `feed:`), fetching them in turn, their posts, read, unread and dismissed, saving one to the Library
+      marks.ts               What was done with posts, synced as a file for each feed and merged mark by mark
+      posts.ts  storage.ts   Keeping the newest 200 posts of each, on this device (`lines-feeds`), encrypted under the app lock
+      find.ts  opml.ts       Finding the feed a site's page names; OPML in and out
+      groups.ts  streams.ts  Which of the sidebar's kinds a feed is (RSS, Atom, JSON Feed or a podcast's); streams, feeds grouped by topic or priority
+      list.ts  pane.ts  sidebar.ts  The posts in the note list, one open in the note's place, the Feeds' rows in the sidebar's Library
+      PostView.svelte  Discussion.svelte  A post read in the note's place; its discussion under it (thread.svelte.ts, text.ts: a comment's HTML as text Lines draws itself)
+      player/                The podcast player: one audio element for all of Lines, where each episode was stopped, the media keys (player.svelte.ts);
+                             the mini player (MiniPlayer.svelte); a post's or an `episode` note's episode, and its Play in the note (episodes.ts, notePlay.ts);
+                             times in an episode written in notes, drawn as chips that play from there (times.ts, noteTimes.ts); its keys (keys.ts)
     hacker-news/             A Hacker News story's discussion under its post: Algolia's copy of the thread, ranked by the official API (thread.ts)
     readwise/                Moving from Readwise: its API (api.ts), what it has as library notes (sources.ts), their highlights (write.ts), what importing writes (plan.ts)
     obsidian/                Moving from Obsidian: a vault read (vault.ts), its notes in Linedown (markdown.ts)
@@ -362,26 +372,12 @@ src/
       exported.ts            What another app exported, chosen to import: a folder's files or a ZIP's, read when asked
       notes.ts               Notes from another app: what importing them would do, their attachments kept, and the notes, each knowing where it came from
       markdown.ts            Another app's Markdown changed only outside code; paths and links in it
-    feeds/
-      feeds.svelte.ts        Feeds subscribed to (notes with `feed:`), fetching them in turn, their posts, read, unread and dismissed, saving one to the Library
-      marks.ts               What was done with posts, synced as a file for each feed and merged mark by mark
-      text.ts                A comment's HTML as text Lines draws itself
-      thread.svelte.ts       A post's discussion as the reader shows it (components/Discussion.svelte): folding, and the keys from comment to comment
-      find.ts                Finding the feed a site's page names
-      posts.ts  storage.ts   Keeping the newest 200 posts of each, on this device (`lines-feeds`), encrypted under the app lock
-      opml.ts                OPML in and out
-      groups.ts              Which of the sidebar's kinds a feed is: RSS, Atom, JSON Feed or a podcast's
     web/                     What the core and plugins read from the web, alike
       requests.ts            Asking the web as Lines: JSON, pages, a body read only so far, giving up after a while
       page.ts                What a page says about itself, read as text
       html.ts  markdown.ts   Reading HTML from the web where nothing in it runs; HTML as Markdown, by walking it (a post, a paste, an import)
       dates.ts  values.ts    The dates and durations feeds write; values (dates, lengths, names) as notes' properties write them
       feeds/                 Feeds read from the web, for the Feeds plugin and any source of podcasts (SoundCloud's): fetched asking whether they changed (fetch.ts); RSS, Atom, RSS 1.0 (mended where they're broken) and JSON Feed read (parse.ts); one as a Library item (item.ts)
-    player/
-      player.svelte.ts       The podcast player: one audio element for all of Lines, where each episode was stopped, the media keys
-      episodes.ts  notePlay.ts  A post's or an `episode` note's episode; the Play button in an episode note
-      times.ts  noteTimes.ts    Times in an episode written in notes (`[12:34]`), drawn as chips that play from there
-      keys.ts                   The player's keys, from anywhere in the window
     themes/                  Themes worked out from their palettes (palette.ts) as CSS (css.ts, which the website uses too), and this window's theme (show.svelte.ts) and style (styles.svelte.ts); presets (presets.svelte.ts); your own themes and palettes, their files, importing them, and colors' names
     editor/
       Editor.svelte          CodeMirror host; per-note undo history

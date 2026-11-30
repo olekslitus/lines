@@ -605,7 +605,7 @@ export interface DiscussionComment {
 }
 
 /**
- * Text a site gave as HTML, kept as what lines draws itself (feeds/text.ts) and never as HTML:
+ * Text a site gave as HTML, kept as what lines draws itself (plugins/feeds/text.ts) and never as HTML:
  * paragraphs, quotes and code, with links, emphasis and code within them.
  */
 export interface TextBlock {

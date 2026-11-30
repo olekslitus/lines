@@ -1,4 +1,4 @@
-import type { SharedFolder } from "../sync/engine.svelte";
+import type { SharedFolder } from "../../lib/sync/engine.svelte";
 import { DAY, fingerprint, type KeptPost } from "./posts";
 
 /*

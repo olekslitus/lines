@@ -1,7 +1,7 @@
-import { fromUtf8, utf8 } from "../crypto";
-import { isSealed, openRecord, sealRecord, vault, type Sealed } from "../lock/vault";
-import { database, ObjectStore } from "../notes/storage";
-import type { Episode } from "../player/player.svelte";
+import { fromUtf8, utf8 } from "../../lib/crypto";
+import { isSealed, openRecord, sealRecord, vault, type Sealed } from "../../lib/lock/vault";
+import { database, ObjectStore } from "../../lib/notes/storage";
+import type { Episode } from "./player/player.svelte";
 import type { FeedMarks } from "./marks";
 import type { FeedRecord } from "./posts";
 

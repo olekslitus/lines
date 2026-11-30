@@ -1,19 +1,19 @@
 <script lang="ts">
   import type { Attachment } from "svelte/attachments";
   import { on } from "svelte/events";
-  import { feeds } from "../feeds/feeds.svelte";
-  import { t } from "../i18n/index.svelte";
-  import Icon from "../icons/Icon.svelte";
-  import { clock } from "../web/values";
-  import { attachmentURL } from "../notes/attachments";
-  import { notes } from "../notes/store.svelte";
-  import { plugins } from "../plugins/registry.svelte";
-  import { BACK, FORWARD, player, STEP } from "../player/player.svelte";
-  import { ui } from "../ui.svelte";
-  import Button from "./ui/Button.svelte";
-  import { fitPicture, TONE_BACKING } from "./fitPicture";
-  import IconButton from "./ui/IconButton.svelte";
-  import Slider from "./ui/Slider.svelte";
+  import { feeds } from "../feeds.svelte";
+  import { t } from "../../../lib/i18n/index.svelte";
+  import Icon from "../../../lib/icons/Icon.svelte";
+  import { clock } from "../../../lib/web/values";
+  import { attachmentURL } from "../../../lib/notes/attachments";
+  import { notes } from "../../../lib/notes/store.svelte";
+  import { plugins } from "../../../lib/plugins/registry.svelte";
+  import { BACK, FORWARD, player, STEP } from "./player.svelte";
+  import { ui } from "../../../lib/ui.svelte";
+  import Button from "../../../lib/components/ui/Button.svelte";
+  import { fitPicture, TONE_BACKING } from "../../../lib/components/fitPicture";
+  import IconButton from "../../../lib/components/ui/IconButton.svelte";
+  import Slider from "../../../lib/components/ui/Slider.svelte";
 
   // The episode playing, at the bottom of the sidebar (or of the note list, where the sidebar is a
   // drawer), lined up with the sidebar's rows: its artwork, title and show, which open it; where

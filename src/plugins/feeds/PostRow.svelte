@@ -1,20 +1,20 @@
 <script lang="ts">
   import type { Attachment } from "svelte/attachments";
-  import { speak } from "../a11y";
-  import { feeds, type Row, savePost } from "../feeds/feeds.svelte";
-  import type { Dismissal } from "../feeds/marks";
-  import { formatDate } from "../format";
-  import { t } from "../i18n/index.svelte";
-  import Icon from "../icons/Icon.svelte";
-  import { clock } from "../web/values";
-  import { longPress } from "../longPress";
-  import { notes } from "../notes/store.svelte";
-  import { postEpisode } from "../player/episodes";
-  import { player } from "../player/player.svelte";
-  import { copyText, openExternal } from "../platform";
-  import { menuPoint } from "../popover";
-  import { menuSections, ui } from "../ui.svelte";
-  import IconButton from "./ui/IconButton.svelte";
+  import { speak } from "../../lib/a11y";
+  import { feeds, type Row, savePost } from "./feeds.svelte";
+  import type { Dismissal } from "./marks";
+  import { formatDate } from "../../lib/format";
+  import { t } from "../../lib/i18n/index.svelte";
+  import Icon from "../../lib/icons/Icon.svelte";
+  import { clock } from "../../lib/web/values";
+  import { longPress } from "../../lib/longPress";
+  import { notes } from "../../lib/notes/store.svelte";
+  import { postEpisode } from "./player/episodes";
+  import { player } from "./player/player.svelte";
+  import { copyText, openExternal } from "../../lib/platform";
+  import { menuPoint } from "../../lib/popover";
+  import { menuSections, ui } from "../../lib/ui.svelte";
+  import IconButton from "../../lib/components/ui/IconButton.svelte";
 
   let {
     row,

@@ -1,6 +1,6 @@
 import { focusList } from "../../lib/components/listFocus";
-import { dismissPosts, feeds, type Row, undoDismissal } from "../../lib/feeds/feeds.svelte";
-import type { Dismissal } from "../../lib/feeds/marks";
+import { dismissPosts, feeds, type Row, undoDismissal } from "./feeds.svelte";
+import type { Dismissal } from "./marks";
 import { t } from "../../lib/i18n/index.svelte";
 import { notes } from "../../lib/notes/store.svelte";
 import type { Keys, PaneView, Undo } from "../../lib/plugins/types";

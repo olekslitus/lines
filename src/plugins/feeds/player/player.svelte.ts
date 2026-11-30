@@ -1,11 +1,11 @@
 import { SvelteMap } from "svelte/reactivity";
-import { feedStorage, type Position } from "../feeds/storage";
-import { t } from "../i18n/index.svelte";
-import { attachmentURL } from "../notes/attachments";
-import { oneAtATime } from "../playing";
-import { PLAYBACK_RATES, type PlaybackRate, prefs } from "../prefs.svelte";
-import type { Episode } from "../plugins/types";
-import { askMain, windowLabel } from "../windows/channel";
+import { feedStorage, type Position } from "../storage";
+import { t } from "../../../lib/i18n/index.svelte";
+import { attachmentURL } from "../../../lib/notes/attachments";
+import { oneAtATime } from "../../../lib/playing";
+import { PLAYBACK_RATES, type PlaybackRate, prefs } from "../../../lib/prefs.svelte";
+import type { Episode } from "../../../lib/plugins/types";
+import { askMain, windowLabel } from "../../../lib/windows/channel";
 
 /*
  * The podcast player: one audio element for all of lines, in the main window, so an episode plays

@@ -1,10 +1,10 @@
 import { isolateHistory } from "@codemirror/commands";
 import type { EditorState, Line, Transaction, TransactionSpec } from "@codemirror/state";
-import { continueMarkup } from "../editor/markdownKeys";
-import { parsedTo, treeTo } from "../editor/util";
-import { clock } from "../web/values";
-import { escapeMarkdown } from "../notes/escape";
-import { frontMatter } from "../notes/properties";
+import { continueMarkup } from "../../../lib/editor/markdownKeys";
+import { parsedTo, treeTo } from "../../../lib/editor/util";
+import { clock } from "../../../lib/web/values";
+import { escapeMarkdown } from "../../../lib/notes/escape";
+import { frontMatter } from "../../../lib/notes/properties";
 
 /*
  * Times in an episode, written in a note as you listen (docs/library.md#notes-while-listening). In an

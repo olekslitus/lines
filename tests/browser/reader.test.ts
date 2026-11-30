@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import type { Request, Route } from "playwright";
-import { MUTED_FILE, readMuted, writeMuted } from "../../src/lib/feeds/filters";
-import { markKey, readShard, shardOf, writeShard } from "../../src/lib/feeds/marks";
+import { MUTED_FILE, readMuted, writeMuted } from "../../src/plugins/feeds/filters";
+import { markKey, readShard, shardOf, writeShard } from "../../src/plugins/feeds/marks";
 import { type App, choose, engine, mod, noErrors, openApp, toggle } from "./app";
 import { answerPictures, ico, png } from "./files";
 

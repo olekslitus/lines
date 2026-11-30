@@ -5,7 +5,7 @@ import { EditorState, type TransactionSpec } from "@codemirror/state";
 import { stubApp } from "./stubs";
 
 stubApp();
-const { fragmentTime, isSoundFile, quoteItem, readStamp, soundOf, stamp, timeEnter, timeIn, timeItem, timeLink } = await import("../../src/lib/player/times");
+const { fragmentTime, isSoundFile, quoteItem, readStamp, soundOf, stamp, timeEnter, timeIn, timeItem, timeLink } = await import("../../src/plugins/feeds/player/times");
 const { indexAt, readChapters, readTranscript, sentences } = await import("../../src/plugins/feeds/transcripts");
 type Cue = Awaited<ReturnType<typeof readTranscript>>[number];
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { groupOf } from "../../src/lib/feeds/groups";
-import type { FeedRecord, KeptPost } from "../../src/lib/feeds/posts";
+import { groupOf } from "../../src/plugins/feeds/groups";
+import type { FeedRecord, KeptPost } from "../../src/plugins/feeds/posts";
 
 /*
  * Which row of the Library's feeds a subscription is listed in, by kind. (The setting that lists

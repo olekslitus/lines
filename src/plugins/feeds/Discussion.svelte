@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import type { Discussion } from "../plugins/types";
+  import type { Discussion } from "../../lib/plugins/types";
 
   /** Discussions read since lines started, by their page, the latest last: a post opened again shows its comments at once. */
   const read = new Map<string, Discussion>();
@@ -14,13 +14,13 @@
 
 <script lang="ts">
   import { onMount, tick } from "svelte";
-  import { Thread, type ThreadComment } from "../feeds/thread.svelte";
-  import { formatAgo } from "../format";
-  import { t } from "../i18n/index.svelte";
-  import Icon from "../icons/Icon.svelte";
-  import { openExternal } from "../platform";
-  import type { DiscussionSource, TextBlock, TextSpan } from "../plugins/types";
-  import Button from "./ui/Button.svelte";
+  import { Thread, type ThreadComment } from "./thread.svelte";
+  import { formatAgo } from "../../lib/format";
+  import { t } from "../../lib/i18n/index.svelte";
+  import Icon from "../../lib/icons/Icon.svelte";
+  import { openExternal } from "../../lib/platform";
+  import type { DiscussionSource, TextBlock, TextSpan } from "../../lib/plugins/types";
+  import Button from "../../lib/components/ui/Button.svelte";
 
   // A post's discussion, under it in the reader (PostView.svelte), from the plugin that reads its
   // comments link (`discussions`): each reply under what it answers, to a depth the width has room

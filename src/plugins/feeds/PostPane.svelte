@@ -1,5 +1,5 @@
 <script lang="ts">
-  import PostView from "../../lib/components/PostView.svelte";
+  import PostView from "./PostView.svelte";
   import { openPost } from "./pane";
 
   // The feed's post open in the note's place (pane.ts), read there.

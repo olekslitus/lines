@@ -1,13 +1,13 @@
 <script lang="ts">
   import { Dialog } from "bits-ui";
-  import { speak } from "../a11y";
-  import { feeds } from "../feeds/feeds.svelte";
-  import { termsOf, writeTerms } from "../feeds/filters";
-  import { t } from "../i18n/index.svelte";
-  import Icon from "../icons/Icon.svelte";
-  import { ui } from "../ui.svelte";
-  import Button from "./ui/Button.svelte";
-  import TextField from "./ui/TextField.svelte";
+  import { speak } from "../../lib/a11y";
+  import { feeds } from "./feeds.svelte";
+  import { termsOf, writeTerms } from "./filters";
+  import { t } from "../../lib/i18n/index.svelte";
+  import Icon from "../../lib/icons/Icon.svelte";
+  import { ui } from "../../lib/ui.svelte";
+  import Button from "../../lib/components/ui/Button.svelte";
+  import TextField from "../../lib/components/ui/TextField.svelte";
 
   // A feed's own filters (its menu's Filters…, feeds/filters.ts): the words and phrases, between
   // commas, its posts are kept for, and those they're hidden for. Saved on its note, as its

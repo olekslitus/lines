@@ -1,12 +1,12 @@
 <script lang="ts">
   import { speak } from "../../lib/a11y";
   import IconButton from "../../lib/components/ui/IconButton.svelte";
-  import { feeds, savePost } from "../../lib/feeds/feeds.svelte";
+  import { feeds, savePost } from "./feeds.svelte";
   import { t } from "../../lib/i18n/index.svelte";
   import { notes } from "../../lib/notes/store.svelte";
   import { openExternal } from "../../lib/platform";
-  import { postEpisode } from "../../lib/player/episodes";
-  import { player } from "../../lib/player/player.svelte";
+  import { postEpisode } from "./player/episodes";
+  import { player } from "./player/player.svelte";
   import { dismissOpen, openPost } from "./pane";
 
   // The open post's buttons, in the note pane's toolbar (pane.ts): play its episode, save it to the

@@ -1,7 +1,7 @@
-import type { Asking } from "../outside";
-import { fetchFeed, type Validators } from "../web/feeds/fetch";
-import { FetchError } from "../web/requests";
-import { isFeed, isPodcast, readFeed, type Feed } from "../web/feeds/parse";
+import type { Asking } from "../../lib/outside";
+import { fetchFeed, type Validators } from "../../lib/web/feeds/fetch";
+import { FetchError } from "../../lib/web/requests";
+import { isFeed, isPodcast, readFeed, type Feed } from "../../lib/web/feeds/parse";
 
 /*
  * Finding the feed at a link: the feed itself, or a site's page, which says where its feed is or,

@@ -1,10 +1,10 @@
 import { type EditorState, StateField } from "@codemirror/state";
 import { Decoration, type DecorationSet, EditorView, WidgetType } from "@codemirror/view";
 import { mount, unmount } from "svelte";
-import EpisodePlay from "../components/EpisodePlay.svelte";
-import { frontMatterField } from "../editor/objects";
-import { editedNote } from "../editor/util";
-import { frontMatter, propertyOf, typeOf } from "../notes/properties";
+import EpisodePlay from "./EpisodePlay.svelte";
+import { frontMatterField } from "../../../lib/editor/objects";
+import { editedNote } from "../../../lib/editor/util";
+import { frontMatter, propertyOf, typeOf } from "../../../lib/notes/properties";
 import { isWeb } from "./episodes";
 
 /*

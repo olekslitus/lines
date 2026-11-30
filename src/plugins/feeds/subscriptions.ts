@@ -1,9 +1,9 @@
-import { feedOf } from "../../lib/feeds/subscribed";
+import { feedOf } from "./subscribed";
 import { frontMatter, setProperties } from "../../lib/notes/properties";
 import type { ConflictCopy } from "../../lib/plugins/types";
 
 /**
- * A copy of a feed's subscription (lib/feeds/subscribed.ts) is a note of its own, not a second
+ * A copy of a feed's subscription (subscribed.ts) is a note of its own, not a second
  * subscription to the same feed: its `feed:` is taken off when the note it's a copy of (`kept`) has
  * the same, which keeps it. Any other `feed:` stays: one that isn't a feed's link is the note's own
  * (`feed: 120 ml at 3am`), and a feed's address changed on one device is a second subscription, the

@@ -1,12 +1,12 @@
-import MiniPlayer from "../../lib/components/MiniPlayer.svelte";
-import { t } from "../../lib/i18n/index.svelte";
-import { noteEpisode } from "../../lib/player/episodes";
-import { playerKey } from "../../lib/player/keys";
-import { PLAY, playAsked, player } from "../../lib/player/player.svelte";
-import type { Docked, Keys, MainWindow, NoteMenu } from "../../lib/plugins/types";
+import MiniPlayer from "./MiniPlayer.svelte";
+import { t } from "../../../lib/i18n/index.svelte";
+import { noteEpisode } from "./episodes";
+import { playerKey } from "./keys";
+import { PLAY, playAsked, player } from "./player.svelte";
+import type { Docked, Keys, MainWindow, NoteMenu } from "../../../lib/plugins/types";
 
 /*
- * The podcast player (lib/player/), Feeds': the mini player docked at the foot of the sidebar or the
+ * The podcast player (player.svelte.ts), Feeds': the mini player docked at the foot of the sidebar or the
  * note list, its keys anywhere in the main window, an episode note's Play in its row's menu, and
  * the main window, which alone plays, putting back the episode that was in it. Turned off, it pauses.
  */

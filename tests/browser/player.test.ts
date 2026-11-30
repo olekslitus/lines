@@ -901,17 +901,34 @@ test("on the web, a transcript whose site doesn't let pages read it says so", as
   app.errors.length = 0;
 });
 
-test("with the Feeds plugin off, the player has no Take Notes nor transcript", async () => {
+test("with the Feeds plugin off, the player is paused and put away, its keys do nothing, and an episode note's menu has no Play; on again, it's back where it was", async () => {
   app = await openApp();
   const page = app.page;
-  await serveTranscript(app);
+  const id = await app.open("---\ntype: episode\naudio: https://audio.example/1055.wav\n---\n# An episode");
   await subscribeToPodcast(app, { length: 60_000 });
   await playRow(app, 0);
+  await playing(app);
   const mini = page.getByRole("region", { name: "Podcast player" });
-  await mini.getByRole("button", { name: "Transcript" }).waitFor();
-  await page.evaluate(() => window.testing.plugins.setOn(window.testing.plugins.get("feeds")!, false));
-  await mini.getByRole("button", { name: "Take Notes" }).waitFor({ state: "detached" });
-  expect(await mini.getByRole("button", { name: "Transcript" }).count()).toBe(0);
+  await mini.getByRole("button", { name: "Take Notes" }).waitFor();
+  const feedsOn = (on: boolean) => page.evaluate((on) => window.testing.plugins.setOn(window.testing.plugins.get("feeds")!, on), on);
+  await feedsOn(false);
+  await mini.waitFor({ state: "detached" });
+  await page.waitForFunction(() => !window.testing.player.playing);
+  const stoppedAt = await page.evaluate(() => window.testing.player.time);
+  // ⌃⌘P (Ctrl+Alt+P elsewhere) isn't the player's now.
+  await page.keyboard.press((await playerKeys(app)).toggle);
+  await page.evaluate(() => window.testing.notes.setFilter({ kind: "all" }));
+  await page.locator(`.note-list [data-id="${id}"]`).click({ button: "right" });
+  await page.getByRole("menuitem", { name: "Icon and Color" }).waitFor();
+  expect(await page.getByRole("menuitem", { name: "Play Episode" }).count()).toBe(0);
+  await page.keyboard.press("Escape");
+  expect(await page.evaluate(() => window.testing.player.playing)).toBe(false);
+  await feedsOn(true);
+  await mini.getByRole("button", { name: "Take Notes" }).waitFor();
+  expect(await page.evaluate(() => [window.testing.player.playing, window.testing.player.time])).toEqual([false, stoppedAt]);
+  await page.locator(`.note-list [data-id="${id}"]`).click({ button: "right" });
+  await page.getByRole("menuitem", { name: "Play Episode" }).waitFor();
+  await page.keyboard.press("Escape");
 });
 
 test("sought far ahead while it plays, an episode waits for its sound, then plays on and says so", async () => {

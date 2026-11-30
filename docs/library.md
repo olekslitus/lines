@@ -213,6 +213,7 @@ Subscribe to blogs, sites and podcasts, and read their posts in Lines.
 - It plays on across notes, tabs and views: there's one player for all of Lines, in the main window (a floating note's Play asks it to play there). Playing an episode pauses audio or video playing in a note, and the other way round. The slider's arrow keys go 5 seconds.
 - Where each episode was stopped is kept on this device, a feed's episode by its post, a note's by the note, and it starts there next time; an episode's row says how much is left. Locked or quit while it plays, it's back in the player afterwards, paused where it was. Played to the end, or stopped in its last 20 seconds, it's Played (its row's menu marks it played or not; Mark as Played on the one playing puts the player away), and an `episode` note's `status` becomes `listened`: done by Lines, not by you, so ⌘Z doesn't undo it. One that couldn't be played plays when Play is pressed again.
 - The system's media controls (media keys, the Mac's Now Playing) show what's playing and play, pause and skip it; previous and next go back 15 seconds and forward 30.
+- The player is part of the Feeds plugin: with Feeds off, one playing is paused and put away, its keys do nothing and an `episode` note has no Play; on again, it's back, paused where it was.
 - Episodes play from their feeds' addresses, over https (an `http:` one is asked for over https), as the apps' web views allow; nothing is downloaded to listen to offline yet.
 
 ## Notes while listening

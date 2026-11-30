@@ -74,15 +74,15 @@ const featureOf = (path: string) => FEATURES.find(([where]) => where.test(path))
  */
 const STILL_IN_THE_CORE: Record<string, string[]> = {
   "src/App.svelte": ["feeds", "player"],
-  "src/lib/components/AddButton.svelte": ["feeds", "player"],
+  "src/lib/components/AddButton.svelte": ["feeds"],
   "src/lib/components/FeedRows.svelte": ["library"],
   "src/lib/components/MiniPlayer.svelte": ["feeds"],
-  "src/lib/components/NoteList.svelte": ["feeds", "library", "player"],
-  "src/lib/components/NoteRow.svelte": ["library", "player"],
+  "src/lib/components/NoteList.svelte": ["feeds", "library"],
+  "src/lib/components/NoteRow.svelte": ["library"],
   "src/lib/components/PostRow.svelte": ["player"],
   "src/lib/components/settings/LibrarySection.svelte": ["feeds"],
   "src/lib/components/settings/Settings.svelte": ["library"],
-  "src/lib/components/Sidebar.svelte": ["feeds", "library", "player"],
+  "src/lib/components/Sidebar.svelte": ["feeds", "library"],
   "src/lib/editor/Editor.svelte": ["library"],
   "src/lib/editor/livePreview.ts": ["library"],
   "src/lib/editor/ratings.ts": ["library"],
@@ -96,11 +96,11 @@ const STILL_IN_THE_CORE: Record<string, string[]> = {
   "src/lib/notes/types.ts": ["feeds"],
   "src/lib/player/episodes.ts": ["feeds", "library"],
   "src/lib/player/player.svelte.ts": ["feeds"],
-  "src/lib/plugins/types.ts": ["feeds", "player"],
+  "src/lib/plugins/types.ts": ["feeds"],
   "src/lib/sync/engine.svelte.ts": ["feeds", "library"],
-  "src/lib/windows/channel.ts": ["library", "player"],
+  "src/lib/windows/channel.ts": ["library"],
   "src/lib/windows/settings.svelte.ts": ["library"],
-  "src/main.ts": ["feeds", "library", "player"],
+  "src/main.ts": ["feeds", "library"],
 };
 
 describe("the core and its plugins", () => {
@@ -131,8 +131,8 @@ describe("the core and its plugins", () => {
     const has = (from: string, to: string) => edges.some((edge) => edge.from === from && edge.to === to);
     expect(has("src/plugins/tex/typeset.ts", "src/plugins/latex/text")).toBe(true);
     expect(has("src/plugins/anilist/index.ts", "src/lib/library/lists.svelte")).toBe(true);
-    expect(has("src/lib/windows/channel.ts", "src/lib/player/player.svelte")).toBe(true);
-    expect(has("src/lib/components/Sidebar.svelte", "src/lib/components/MiniPlayer.svelte")).toBe(true);
+    expect(has("src/lib/windows/channel.ts", "src/lib/library/lists.svelte")).toBe(true);
+    expect(has("src/lib/components/NoteList.svelte", "src/lib/components/PostRow.svelte")).toBe(true);
     expect([...needs("hacker-news")].sort()).toEqual(["feeds", "library", "web-pages"]);
   });
 });

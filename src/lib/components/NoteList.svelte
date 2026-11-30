@@ -13,6 +13,7 @@
   import { isApple, isMobile, isTauri, newNoteKey, reducedMotion } from "../platform";
   import { deletePicked, inboxPicked, pinPicked, restorePicked, tagPicked, trashPicked } from "../notes/picked";
   import { pull } from "../gestures";
+  import { plugins } from "../plugins/registry.svelte";
   import { SLIDE_EASE, SLIDE_MS } from "../spring";
   import { prefs } from "../prefs.svelte";
   import { today } from "../today.svelte";
@@ -20,7 +21,6 @@
   import AddButton from "./AddButton.svelte";
   import CalendarMonth from "./CalendarMonth.svelte";
   import { ListWindow } from "./listWindow.svelte";
-  import MiniPlayer from "./MiniPlayer.svelte";
   import NoteRow from "./NoteRow.svelte";
   import PostRow from "./PostRow.svelte";
   import PullIndicator from "./PullIndicator.svelte";
@@ -569,8 +569,10 @@
       <AddButton bar={titleBar} />
     {/if}
   </div>
-  {#if !ui.playerInSidebar}
-    <MiniPlayer class="pb-[calc(8px_+_env(safe-area-inset-bottom))]" />
+  {#if !ui.dockInSidebar}
+    {#each plugins.docked as docked (docked.id)}
+      <docked.component class="pb-[calc(8px_+_env(safe-area-inset-bottom))]" />
+    {/each}
   {/if}
 </section>
 

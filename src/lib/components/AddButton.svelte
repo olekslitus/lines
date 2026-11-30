@@ -8,7 +8,6 @@
   import { typeLooks } from "../notes/looks.svelte";
   import { typeLabel } from "../notes/properties";
   import { notes } from "../notes/store.svelte";
-  import { player } from "../player/player.svelte";
   import { plugins } from "../plugins/registry.svelte";
   import { type MenuItem, ui } from "../ui.svelte";
 
@@ -126,7 +125,7 @@
   class={[
     "add-button absolute left-1/2 z-10 grid size-14 -translate-x-1/2 place-items-center rounded-[min(50%,calc(28px*var(--radius-scale)))] bg-accent text-on-accent shadow-menu outline-offset-3 select-none [-webkit-touch-callout:none]",
     "transition-[translate,scale,opacity,bottom] duration-220 ease-sheet active:scale-90 active:duration-100",
-    player.episode ? "bottom-4" : ui.notice ? "bottom-[calc(76px+env(safe-area-inset-bottom))]" : "bottom-[calc(16px+env(safe-area-inset-bottom))]",
+    plugins.docked.some((docked) => docked.shown()) ? "bottom-4" : ui.notice ? "bottom-[calc(76px+env(safe-area-inset-bottom))]" : "bottom-[calc(16px+env(safe-area-inset-bottom))]",
     (away || typing) && "pointer-events-none translate-y-[calc(100%+24px)] scale-75 opacity-0 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:scale-100 focus-visible:opacity-100",
   ]}
   onclick={add}

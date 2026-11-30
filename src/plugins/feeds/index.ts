@@ -11,6 +11,7 @@ import { noteTimes, timeCommand } from "../../lib/player/noteTimes";
 import { player } from "../../lib/player/player.svelte";
 import type { Kept, LibraryKind, LibrarySource, PlayerPart, Plugin } from "../../lib/plugins/types";
 import ListeningButtons from "./ListeningButtons.svelte";
+import { episodeMenu, miniPlayer, playerKeys, playing } from "./player";
 import Transcript from "./Transcript.svelte";
 
 /*
@@ -87,6 +88,10 @@ export const feedsPlugin = (): Plugin => ({
     librarySources: [source, site],
     markdown: [{ editor: [episodePlay, noteTimes], commands: [timeCommand] }],
     playerParts: [listening],
+    docked: [miniPlayer],
+    keys: [playerKeys],
+    noteMenu: [episodeMenu],
+    mainWindow: [playing],
     kept: [kept],
   },
 });

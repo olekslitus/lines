@@ -8,7 +8,7 @@ import { htmlToMarkdown, saysMore } from "../lib/web/markdown";
 import { readOpml } from "../lib/feeds/opml";
 import { siteIcon } from "../lib/library/icon";
 import { iconPicture } from "../lib/pictures";
-import { isFeed, NotAFeed, readFeed } from "../lib/feeds/parse";
+import { isFeed, NotAFeed, readFeed } from "../lib/web/feeds/parse";
 import { htmlToText } from "../lib/feeds/text";
 import { readBookmarks } from "../lib/library/bookmarks";
 import { lists } from "../lib/library/lists.svelte";

@@ -365,10 +365,9 @@ src/
     feeds/
       feeds.svelte.ts        Feeds subscribed to (notes with `feed:`), fetching them in turn, their posts, read, unread and dismissed, saving one to the Library
       marks.ts               What was done with posts, synced as a file for each feed and merged mark by mark
-      parse.ts               Reading RSS, Atom, RSS 1.0 (mended where they're broken) and JSON Feed
       text.ts                A comment's HTML as text Lines draws itself
       thread.svelte.ts       A post's discussion as the reader shows it (components/Discussion.svelte): folding, and the keys from comment to comment
-      fetch.ts  find.ts      Fetching a feed, asking whether it changed; finding the feed a site's page names
+      find.ts                Finding the feed a site's page names
       posts.ts  storage.ts   Keeping the newest 200 posts of each, on this device (`lines-feeds`), encrypted under the app lock
       opml.ts                OPML in and out
       groups.ts              Which of the sidebar's kinds a feed is: RSS, Atom, JSON Feed or a podcast's
@@ -377,6 +376,7 @@ src/
       page.ts                What a page says about itself, read as text
       html.ts  markdown.ts   Reading HTML from the web where nothing in it runs; HTML as Markdown, by walking it (a post, a paste, an import)
       dates.ts  values.ts    The dates and durations feeds write; values (dates, lengths, names) as notes' properties write them
+      feeds/                 Feeds read from the web, for the Feeds plugin and any source of podcasts (SoundCloud's): fetched asking whether they changed (fetch.ts); RSS, Atom, RSS 1.0 (mended where they're broken) and JSON Feed read (parse.ts); one as a Library item (item.ts)
     player/
       player.svelte.ts       The podcast player: one audio element for all of Lines, where each episode was stopped, the media keys
       episodes.ts  notePlay.ts  A post's or an `episode` note's episode; the Play button in an episode note

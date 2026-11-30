@@ -1,6 +1,6 @@
 import type { Filtered } from "./filters";
 import type { Dismissal } from "./marks";
-import type { Feed, Post } from "./parse";
+import { type Feed, fingerprint, type Post } from "../web/feeds/parse";
 
 /*
  * What's kept of a feed's posts on this device: the newest KEEP, each with whether it was read and
@@ -54,12 +54,8 @@ export interface FeedRecord extends Omit<Feed, "posts"> {
   own?: boolean;
 }
 
-/** A short fingerprint of some text (FNV-1a): enough to tell a post's content changed. */
-export function fingerprint(text: string): string {
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
-  return (hash >>> 0).toString(36) + text.length.toString(36);
-}
+/** A short fingerprint of some text, as a feed's post is read with (parse.ts). */
+export { fingerprint };
 
 /** Newest first: by date, and those with none by when they were seen. */
 export const newestFirst = (a: KeptPost, b: KeptPost) => (b.date ?? b.seen) - (a.date ?? a.seen);

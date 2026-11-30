@@ -1,7 +1,7 @@
-import { type Asking, LocalAddress, outsideFetch } from "../outside";
-import { isTauri } from "../platform";
-import { REPO, VERSION } from "../release";
-import { encodingOf, FetchError, readAtMost } from "../web/requests";
+import { type Asking, LocalAddress, outsideFetch } from "../../outside";
+import { isTauri } from "../../platform";
+import { REPO, VERSION } from "../../release";
+import { encodingOf, FetchError, readAtMost } from "../requests";
 
 /*
  * Fetching a feed, or a page that may say where its feed is, politely: asking whether it changed

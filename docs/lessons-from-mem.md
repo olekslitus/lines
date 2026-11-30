@@ -55,7 +55,6 @@ From reviews, forums and Hacker News over the years. Review aggregators are summ
 6. **Mobile is not an afterthought.** Mem's neglected iPhone app and missing Android app lost it users. Lines builds for iPhone, iPad and Android from the same code as the desktop and web apps, and what doesn't work there yet is written down ([limitations.md](limitations.md#the-iphone-ipad-and-android-apps)).
 7. **Let people see all their notes.** Mem never showed the whole of what you'd written. Lines has the note list, tags, types, the calendar and the Library, each a way to look at everything.
 8. **Keep it affordable to run.** A product that sends every note to a paid model has to charge per message, and Mem's caps grew while its price rose. On-device models cost the person nothing per question. Remote ones use the person's own key, so Lines never needs to meter thinking.
-9. **Be a good place to land.** Mem's users have until 2027-01-15. An importer that keeps their collections, links, dates and meetings ([#375](https://github.com/olekslitus/lines/issues/375)), with a page saying where each Mem feature is in Lines, is worth more to them now than any new feature.
 
 ## What Lines is doing about it
 
@@ -63,7 +62,6 @@ The spikes this research produced, and the issues they build on:
 
 | Issue | What |
 |---|---|
-| [#375](https://github.com/olekslitus/lines/issues/375) | Import from Mem, before it shuts down |
 | [#374](https://github.com/olekslitus/lines/issues/374) | AI in Lines, local-first: where models run, what they may read, off by default |
 | [#376](https://github.com/olekslitus/lines/issues/376) | Related notes and search by meaning, on the device |
 | [#377](https://github.com/olekslitus/lines/issues/377) | Ask your notes, with answers that link to them, and Clean Up and write from them |

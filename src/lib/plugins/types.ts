@@ -5,7 +5,6 @@ import type { SyntaxNode } from "@lezer/common";
 import type { MarkdownConfig } from "@lezer/markdown";
 import type { Component } from "svelte";
 import type { Attachment } from "svelte/attachments";
-import type { Feed, Named } from "../feeds/parse";
 import type { PaletteColor } from "../palette";
 import type { SlashCommand } from "../editor/slashCommands";
 import type { IconName } from "../icons/icons";
@@ -408,6 +407,63 @@ export interface Episode {
   chapters?: Named;
   /** Where it opens from the player: its post in the Feeds, or its `episode` note; a sound alone opens nowhere. */
   from: { feed: string; post: string } | { note: string } | { sound: string };
+}
+
+/** What a feed is written in: RSS 2.0, Atom, RSS 1.0 (RDF), or JSON Feed. */
+export type FeedFormat = "rss" | "atom" | "rdf" | "json";
+
+/** A feed as it was read. */
+export interface Feed {
+  title: string;
+  /** What it's written in; not known of one only listed somewhere (an OPML file). */
+  format?: FeedFormat;
+  /** The site it's from. */
+  link?: string;
+  description?: string;
+  author?: string;
+  /** Its picture: a podcast's artwork, a site's logo. */
+  image?: string;
+  /** Its posts, as the feed lists them. */
+  posts: Post[];
+}
+
+/** A feed's post, as it was read. */
+export interface Post {
+  /** What tells it from the feed's other posts: its guid or id, else its link, else its title and date. */
+  id: string;
+  title: string;
+  link?: string;
+  /** Where it's talked about: its comments' page (Hacker News'), if the feed says. */
+  comments?: string;
+  author?: string;
+  /** Its categories or tags, as the feed names them, if it does. */
+  categories?: string[];
+  /** When it was published (or last updated, if that's all it says), in milliseconds. */
+  date?: number;
+  /** Its date is a guess, from "3 days ago" (a YouTube channel's page): kept as it was once one's known. */
+  approximate?: boolean;
+  /** Its content, as HTML. */
+  html: string;
+  /** Where its content's relative links and pictures are from. */
+  base: string;
+  /** What it says, in a sentence or two of plain text. */
+  excerpt: string;
+  image?: string;
+  /** An episode's sound, or any file it comes with that plays. */
+  audio?: { url: string; type?: string };
+  /** In seconds. */
+  duration?: number;
+  season?: number;
+  episode?: number;
+  /** Podcasting 2.0's transcript of an episode, in the format with most in it that lines reads, and its chapters. */
+  transcript?: Named;
+  chapters?: Named;
+}
+
+/** A file a feed names for an episode: its transcript (`podcast:transcript`), its chapters (`podcast:chapters`). */
+export interface Named {
+  url: string;
+  type?: string;
 }
 
 /**

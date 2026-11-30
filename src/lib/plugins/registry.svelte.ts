@@ -116,6 +116,9 @@ class Plugins {
   readonly mainWindow = $derived(this.#from("mainWindow"));
   readonly settingsGroups = $derived(this.#from("settingsGroups"));
   readonly noteDrops = $derived(this.#from("noteDrops"));
+  readonly paneViews = $derived(this.#from("paneViews"));
+  readonly undos = $derived(this.#from("undos"));
+  readonly overlays = $derived(this.#from("overlays"));
 
   /** What every plugin has Settings, in its own window, call in the main window, on or not, so both windows agree. */
   get settingsCalls() {

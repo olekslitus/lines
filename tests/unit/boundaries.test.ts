@@ -73,7 +73,6 @@ const featureOf = (path: string) => FEATURES.find(([where]) => where.test(path))
  * plugins are left out, plugins being checked once the code is theirs.
  */
 const STILL_IN_THE_CORE: Record<string, string[]> = {
-  "src/App.svelte": ["feeds", "player"],
   "src/lib/components/AddButton.svelte": ["feeds"],
   "src/lib/components/FeedRows.svelte": ["library"],
   "src/lib/components/MiniPlayer.svelte": ["feeds"],

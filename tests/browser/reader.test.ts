@@ -48,6 +48,21 @@ async function subscribe(app: App, link: string) {
   await field.waitFor({ state: "detached" });
 }
 
+test("on a phone, a post opened slides in over the list with its buttons, and its Back goes back to the posts", async () => {
+  app = await openApp({ phone: true });
+  const page = app.page;
+  await serveBlog(app);
+  await openFeeds(app);
+  await subscribe(app, BLOG);
+  await page.locator(".note-list [data-post]").first().click();
+  const pane = page.locator(".editor-pane");
+  await pane.getByRole("button", { name: "Save to Library" }).waitFor();
+  await page.waitForFunction(() => !document.querySelector<HTMLElement>(".editor-pane")!.inert);
+  await pane.getByRole("button", { name: "Back to posts" }).click();
+  await page.waitForFunction(() => window.testing.feeds.open === null && document.querySelector<HTMLElement>(".editor-pane")!.inert);
+  await page.locator(".note-list [data-post]").first().waitFor();
+});
+
 test("subscribing makes a note for the feed, and lists its posts, unread", async () => {
   app = await openApp();
   await serveBlog(app);

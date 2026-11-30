@@ -2,16 +2,13 @@
   import Icon from "./lib/icons/Icon.svelte";
   import ColorPicking from "./lib/components/ColorPicking.svelte";
   import ContextMenu from "./lib/components/ContextMenu.svelte";
+  import { focusList } from "./lib/components/listFocus";
   import NoteList from "./lib/components/NoteList.svelte";
   import Sidebar from "./lib/components/Sidebar.svelte";
   import NoteInfo from "./lib/components/NoteInfo.svelte";
   import Settings from "./lib/components/settings/Settings.svelte";
   import IconPicker from "./lib/components/IconPicker.svelte";
   import TagPrompt from "./lib/components/TagPrompt.svelte";
-  import SubscribePrompt from "./lib/components/SubscribePrompt.svelte";
-  import StreamPrompt from "./lib/components/StreamPrompt.svelte";
-  import FeedFilters from "./lib/components/FeedFilters.svelte";
-  import PostView from "./lib/components/PostView.svelte";
   import LockedNoteView from "./lib/components/LockedNoteView.svelte";
   import NotesPasswordDialog from "./lib/components/NotesPasswordDialog.svelte";
   import PdfPreview from "./lib/components/PdfPreview.svelte";
@@ -40,12 +37,8 @@
   import { lockedNotes } from "./lib/notes/locked.svelte";
   import { isClosed, notes } from "./lib/notes/store.svelte";
   import { plugins } from "./lib/plugins/registry.svelte";
-  import { dismissPosts, feeds, type Row, savePost, undoDismissal } from "./lib/feeds/feeds.svelte";
-  import type { Dismissal } from "./lib/feeds/marks";
-  import { postEpisode } from "./lib/player/episodes";
-  import { player } from "./lib/player/player.svelte";
   import { EDGE, type Frames, pull, slide, swipes, type Swipe } from "./lib/gestures";
-  import { canPrint, copyText, isApple, isIOS, isMobile, isNewNoteShortcut, newNoteKey, openExternal } from "./lib/platform";
+  import { canPrint, copyText, isApple, isIOS, isMobile, isNewNoteShortcut, newNoteKey } from "./lib/platform";
   import { saveAndShow } from "./lib/save";
   import { NOTE_MIN, ui, type MenuItem } from "./lib/ui.svelte";
   import { MAIN } from "./lib/panes";
@@ -88,7 +81,7 @@
 
   /** The pane at the window's left edge, which leaves room for the Mac app's window buttons (app.css). */
   const first = $derived.by((): Pane => {
-    if (ui.layout === "narrow") return selected || post ? "editor" : "list";
+    if (ui.layout === "narrow") return selected || paneItem ? "editor" : "list";
     if (ui.layout === "wide" && prefs.sidebarSide === "left" && ui.sidebarOpen && !ui.focus) return "sidebar";
     return prefs.listSide === "left" && !ui.focus ? "list" : "editor";
   });
@@ -172,15 +165,20 @@
     });
   });
   const inPlace = $derived(views.find(({ view }) => view.shown(selected!.note.id)) ?? null);
-  /** The feed's post open in the note's place, in the Feeds, with no note open. */
-  const post = $derived.by(() => {
-    const f = notes.filter;
-    const row = feeds.openRow;
-    return !selected && f.kind === "feeds" && row && feeds.chose(f, row.feed) ? row : null;
+  /** What a plugin has open in the note's place with no note open (a feed's post), and its view; one at most. */
+  const paneItem = $derived.by(() => {
+    if (selected) return null;
+    for (const view of plugins.paneViews) {
+      const key = view.open();
+      if (key !== null) return { view, key };
+    }
+    return null;
   });
+  /** What the pane says with nothing open in a plugin's list (the Feeds' "Choose a post"). */
+  const paneEmpty = $derived(plugins.paneViews.find((view) => view.empty?.filter === notes.filter.kind)?.empty ?? null);
 
   /** On a phone, the note list and the note side by side, slid along to the one showing. */
-  const stacked = $derived(["row-start-1 transition-[translate] duration-(--spring-duration) ease-spring", (selected || post) && "-translate-x-full"]);
+  const stacked = $derived(["row-start-1 transition-[translate] duration-(--spring-duration) ease-spring", (selected || paneItem) && "-translate-x-full"]);
   const listPaneClass = $derived([
     "min-h-0 min-w-0 bg-surface-list",
     narrow
@@ -200,10 +198,10 @@
     showBars({ sidebar: sidebarPane, list: listPane, editor: editorPane }[topPane]);
   });
 
-  /** Back to the list on a phone: no note open, nor post. */
+  /** Back to the list on a phone: no note open, nor anything a plugin opened there. */
   function back() {
     notes.select(null);
-    feeds.open = null;
+    paneItem?.view.close();
   }
 
   /**
@@ -220,7 +218,7 @@
       ui.sidebarOpen = false;
       return true;
     }
-    if (narrow && (selected || post)) {
+    if (narrow && (selected || paneItem)) {
       back();
       return true;
     }
@@ -239,7 +237,7 @@
     const drawer = !wide;
     if (drawer && ui.sidebarOpen) return sidebarSwipe(false);
     if (!isIOS) return null;
-    if (narrow && (selected || post)) return x <= EDGE ? backSwipe() : null;
+    if (narrow && (selected || paneItem)) return x <= EDGE ? backSwipe() : null;
     if (drawer && (prefs.sidebarSide === "left" ? x <= EDGE : x >= innerWidth - EDGE)) return sidebarSwipe(true);
     return null;
   }
@@ -263,7 +261,7 @@
   /** A note's swipe back still sliding after the finger's lifted, the list already in reach: a row tapped meanwhile opens its note from there. */
   let settling: { stop(): void } | null = null;
   $effect(() => {
-    void [selected, post];
+    void [selected, paneItem?.key];
     untrack(() => settling?.stop());
   });
 
@@ -579,8 +577,8 @@
     const target = event.target as HTMLElement;
     if (!(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey || event.key.toLowerCase() !== "z") return;
     if (target.matches("input, textarea")) return;
-    // In a note's editor, its own undo; posts dismissed come back from where they were (or the notice's Undo).
-    const undone = (forPosts(target) ? undoDismissal() : null) ?? (notes.undoTrash() ? t("list.didRestore") : notes.undoEdit());
+    // In a note's editor, its own undo; a plugin's first (posts dismissed come back from where they were, as the notice's Undo does).
+    const undone = pluginUndo(target) ?? (notes.undoTrash() ? t("list.didRestore") : notes.undoEdit());
     if (!undone) return;
     speak(undone);
     event.preventDefault();
@@ -610,14 +608,13 @@
     focusList();
   }
 
-  /** Dismisses the open post (`why`), or puts it back in the list (null); with none opened in its place, focus goes to the list. */
-  function dismissOpen(row: Row, why: Dismissal | null) {
-    if (why) dismissPosts([row], why);
-    else {
-      feeds.restore([row]);
-      speak(t("feeds.didRestore", { count: 1 }));
+  /** What a plugin undoes for ⌘Z pressed on `target`, the first that does something: what to say it did. */
+  function pluginUndo(target: HTMLElement): string | null {
+    for (const undo of plugins.undos) {
+      const said = undo.undo(target);
+      if (said) return said;
     }
-    if (!feeds.openRow) focusList();
+    return null;
   }
 
   function togglePin(id: string, pinned: boolean) {
@@ -625,13 +622,6 @@
     speak(pinned ? t("list.didUnpin") : t("list.pinned"));
   }
 
-  /** Once the list has redrawn: its row that takes focus, or else what an empty list offers to do, or else its search field. */
-  function focusList() {
-    requestAnimationFrame(() => {
-      const row = document.querySelector<HTMLElement>('.note-list .item[tabindex="0"], .note-list [data-list-empty] button');
-      (row ?? searchInput)?.focus({ preventScroll: !row });
-    });
-  }
 
   /**
    * F6 (⇧F6 back) moves between the sidebar, the note list and the open note, left to right, as
@@ -655,24 +645,6 @@
     target?.focus();
   }
 
-  /**
-   * Whether a key pressed on `target` is for the Feeds' posts: pressed in their list, in the open
-   * post, or with focus on nothing in particular while they're shown (where WebKit leaves it after a click).
-   */
-  const forPosts = (target: HTMLElement) =>
-    notes.filter.kind === "feeds" && !selected && (target === document.body || !!target.closest(".note-list") || (!!post && !!target.closest(".editor-pane")));
-
-  /** E or ⌫, and N, dismiss the open post as they do its row, pressed in it or with focus on nothing in particular. */
-  function dismissKey(event: KeyboardEvent) {
-    const target = event.target as HTMLElement;
-    if (!post || post.post.dismissed || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return false;
-    if (target.closest(".note-list") || target.matches("input, textarea, select, [contenteditable=true]") || !forPosts(target)) return false;
-    const key = event.key.toLowerCase();
-    const why: Dismissal | null = key === "e" || key === "backspace" || key === "delete" ? "done" : key === "n" ? "uninteresting" : null;
-    if (why) dismissOpen(post, why);
-    return !!why;
-  }
-
   function onKeydown(event: KeyboardEvent) {
     // ⌃⌘L locks lines (Ctrl+Alt+L elsewhere), by key position so other keyboard layouts work too.
     if (event.code === "KeyL" && event.ctrlKey && (isApple ? event.metaKey : event.altKey) && lock.enabled) {
@@ -681,7 +653,7 @@
       return;
     }
     if (modalOpen()) return;
-    if (plugins.keys.some((keys) => keys.press(event)) || dismissKey(event)) {
+    if (plugins.keys.some((keys) => keys.press(event))) {
       event.preventDefault();
       return;
     }
@@ -764,7 +736,7 @@
   {/if}
 
   <!-- On a phone one pane shows at a time; the other is off-screen and out of reach. -->
-  <div class={listPaneClass} data-pane="list" data-scheme={isDarkPane("list") ? "dark" : undefined} inert={narrow && !!(selected || post)} bind:this={listPane}>
+  <div class={listPaneClass} data-pane="list" data-scheme={isDarkPane("list") ? "dark" : undefined} inert={narrow && !!(selected || paneItem)} bind:this={listPane}>
     <NoteList bind:searchInput />
     <!-- Over the list as a note's swiped back off it on a phone, dimmed as UIKit's is until it's out. -->
     <div class="pointer-events-none absolute inset-0 z-30 bg-scrim opacity-0" aria-hidden="true" data-list-dim bind:this={underList}></div>
@@ -799,7 +771,7 @@
 
   <main
     class={["editor-pane relative flex min-h-0 min-w-0 bg-surface", narrow ? ["col-start-2", stacked] : "[grid-area:editor]"]}
-    inert={narrow && !selected && !post}
+    inert={narrow && !selected && !paneItem}
     bind:this={editorPane}
     bind:clientWidth={ui.editorWidth}
     bind:clientHeight={ui.editorHeight}
@@ -816,7 +788,7 @@
           <SidebarToggle />
         {/if}
         {#if narrow}
-          <IconButton icon="chevron-left" iconSize={22} label={post ? t("feeds.back") : t("app.backToNotes")} onclick={back} />
+          <IconButton icon="chevron-left" iconSize={22} label={paneItem ? paneItem.view.back : t("app.backToNotes")} onclick={back} />
         {:else if selected || ui.focus}
           {#if selected && notes.filter.kind === "calendar"}
             <IconButton icon="calendar" iconSize={17} label={t("calendar.back")} onclick={() => notes.select(null)} />
@@ -891,58 +863,8 @@
             />
             <IconButton icon="trash" iconSize={17} label={t("app.trash")} onclick={() => trash(selected.note.id)} />
           {/if}
-        {:else if post}
-          {@const { feed, post: shown } = post}
-          {@const episode = postEpisode(post)}
-          {#if episode}
-            {@const playing = player.isPlaying(episode.key)}
-            <IconButton
-              icon={playing ? "pause" : "play"}
-              iconSize={17}
-              label={playing ? t("player.pauseEpisode") : t("player.playEpisode")}
-              onclick={() => player.toggle(episode)}
-            />
-          {/if}
-          {@const saved = feeds.savedNote(post)}
-          <IconButton
-            icon={saved ? "bookmark" : "bookmark-plus"}
-            iconSize={17}
-            on={!!saved}
-            label={saved ? t("feeds.openSaved") : t("feeds.save")}
-            busy={feeds.saving.has(shown.key)}
-            disabled={feeds.saving.has(shown.key)}
-            onclick={() => (saved ? notes.show(saved.note.id) : void savePost(post))}
-          />
-          <IconButton
-            icon="circle-dot"
-            iconSize={17}
-            label={t("feeds.markUnread")}
-            onclick={() => {
-              feeds.setRead(feed, [shown.id], false);
-              speak(t("feeds.didUnread"));
-            }}
-          />
-          {#if shown.link}
-            {@const link = shown.link}
-            <IconButton icon="external-link" iconSize={17} label={t("feeds.openInBrowser")} onclick={() => void openExternal(link)} />
-          {/if}
-          {#if !shown.dismissed}
-            <IconButton
-              icon="thumbs-down"
-              iconSize={17}
-              label={t("feeds.uninteresting")}
-              tooltip={t("feeds.uninterestingWithKey", { key: "N" })}
-              onclick={() => dismissOpen(post, "uninteresting")}
-            />
-          {/if}
-          <!-- One button either way, so focus stays on it. -->
-          <IconButton
-            icon={shown.dismissed ? "restore" : "archive"}
-            iconSize={17}
-            label={shown.dismissed ? t("feeds.restore") : t("feeds.dismiss")}
-            tooltip={shown.dismissed ? undefined : t("feeds.dismissWithKey", { key: "E" })}
-            onclick={() => dismissOpen(post, shown.dismissed ? null : "done")}
-          />
+        {:else if paneItem}
+          <paneItem.view.toolbar />
         {/if}
         {#if ui.sidebarToggle === "editor" && prefs.sidebarSide === "right"}
           <SidebarToggle />
@@ -983,14 +905,14 @@
         </div>
       {:else if calendarDay}
         <CalendarDays day={calendarDay} header={tabs.shown} />
-      {:else if post}
-        {#key post.post.key}
-          <PostView row={post} />
+      {:else if paneItem}
+        {#key `${paneItem.view.id} ${paneItem.key}`}
+          <paneItem.view.component />
         {/key}
-      {:else if notes.filter.kind === "feeds"}
+      {:else if paneEmpty}
         <div class={placeholder}>
-          <Icon name="rss" size={36} strokeWidth={1.25} />
-          <p class="m-0 text-md">{t("feeds.choosePost")}</p>
+          <Icon name={paneEmpty.icon} size={36} strokeWidth={1.25} />
+          <p class="m-0 text-md">{paneEmpty.label}</p>
         </div>
       {:else if notes.ready}
         <div class={placeholder}>
@@ -1055,6 +977,6 @@
 {/if}
 <IconPicker />
 <TagPrompt />
-<SubscribePrompt />
-<StreamPrompt />
-<FeedFilters />
+{#each plugins.overlays as overlay (overlay.id)}
+  <overlay.component />
+{/each}

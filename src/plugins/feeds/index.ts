@@ -10,8 +10,12 @@ import { episodePlay } from "../../lib/player/notePlay";
 import { noteTimes, timeCommand } from "../../lib/player/noteTimes";
 import { player } from "../../lib/player/player.svelte";
 import type { Kept, LibraryKind, LibrarySource, PlayerPart, Plugin } from "../../lib/plugins/types";
+import FeedFilters from "../../lib/components/FeedFilters.svelte";
+import StreamPrompt from "../../lib/components/StreamPrompt.svelte";
+import SubscribePrompt from "../../lib/components/SubscribePrompt.svelte";
 import FeedsInLibrary from "./FeedsInLibrary.svelte";
 import ListeningButtons from "./ListeningButtons.svelte";
+import { dismissalUndo, dismissKeys, postPane } from "./pane";
 import { episodeMenu, miniPlayer, playerKeys, playing } from "./player";
 import { intoStream } from "./streamDrop";
 import { unsubscribedCopy } from "./subscriptions";
@@ -102,7 +106,7 @@ export const feedsPlugin = (): Plugin => ({
     markdown: [{ editor: [episodePlay, noteTimes], commands: [timeCommand] }],
     playerParts: [listening],
     docked: [miniPlayer],
-    keys: [playerKeys],
+    keys: [playerKeys, dismissKeys],
     noteMenu: [episodeMenu],
     mainWindow: [playing],
     settingsGroups: [{ id: "feeds", section: "library", component: FeedsInLibrary }],
@@ -110,6 +114,13 @@ export const feedsPlugin = (): Plugin => ({
     settingsCalls: [{ name: "feeds", target: feeds, methods: ["importOpml"] }],
     conflictCopies: [unsubscribedCopy],
     noteDrops: [intoStream],
+    paneViews: [postPane],
+    undos: [dismissalUndo],
+    overlays: [
+      { id: "subscribe", component: SubscribePrompt },
+      { id: "stream", component: StreamPrompt },
+      { id: "filters", component: FeedFilters },
+    ],
     kept: [kept],
   },
 });

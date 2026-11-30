@@ -1335,6 +1335,32 @@ async function madeFeeds(app: App, made: { title: string; posts: number; streams
 const bodyOf = (app: App, id: string) => app.page.evaluate((id) => window.testing.notes.get(id)?.note.body, id);
 
 describe("streams, feeds grouped by topic or priority", () => {
+  test("a stream's row and a kind of feeds' hide from their menus, and come back from Show Hidden by their names", async () => {
+    app = await openApp();
+    await madeFeeds(app, [
+      { title: "Alpha", posts: 3, streams: "Later" },
+      { title: "Beta", posts: 2 },
+    ]);
+    const page = app.page;
+    const sidebar = page.getByRole("navigation", { name: "Library" });
+    const later = sidebar.getByRole("button", { name: "Later, 3 unread" });
+    const rss = sidebar.getByRole("button", { name: "RSS Feeds, 5 unread" });
+    await later.click({ button: "right" });
+    await page.getByRole("menuitem", { name: "Hide" }).click();
+    await later.waitFor({ state: "detached" });
+    await rss.click({ button: "right" });
+    await page.getByRole("menuitem", { name: "Hide" }).click();
+    await rss.waitFor({ state: "detached" });
+
+    // From the Library heading's menu, each by its name.
+    await sidebar.getByRole("button", { name: "Library", exact: true }).click({ button: "right" });
+    await page.getByRole("menuitem", { name: "Show Hidden" }).click();
+    await page.getByRole("menuitem", { name: "RSS Feeds" }).waitFor();
+    await page.getByRole("menuitem", { name: "Later" }).click();
+    await later.waitFor();
+    expect(await rss.count()).toBe(0);
+  });
+
   test("a feed's menu puts it in a new stream, named in the page: a row at the Library's top of its posts, counted; the menu adds another, and takes one out", async () => {
     app = await openApp();
     await madeFeeds(app, [

@@ -10,8 +10,8 @@ import { type MenuItem, ui } from "../ui.svelte";
  * Rows are moved by dragging, or ⌥↑ and ⌥↓ (reorder.ts).
  */
 
-/** What kind of row a list holds, as hidden rows are named (`tag:work`). */
-export type RowKind = "place" | "section" | "type" | "shelf" | "feeds" | "stream" | "tag";
+/** What kind of row a list holds, as hidden rows are named (`tag:work`): lines' own, or a plugin's (the Feeds' `stream` and `feeds`). */
+export type RowKind = "place" | "section" | "type" | "shelf" | "tag" | (string & {});
 
 /** How a hidden row is shown in Show Hidden's menu: its name and icon, or null if it's gone (a tag no note has now). */
 export type Describe = (hidden: string) => { label: string; icon: IconName } | null;

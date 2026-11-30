@@ -79,7 +79,7 @@ const STILL_IN_THE_CORE: Record<string, string[]> = {
   "src/lib/components/NoteRow.svelte": ["library"],
   "src/lib/components/PostRow.svelte": ["player"],
   "src/lib/components/settings/Settings.svelte": ["library"],
-  "src/lib/components/Sidebar.svelte": ["feeds", "library"],
+  "src/lib/components/Sidebar.svelte": ["library"],
   "src/lib/editor/Editor.svelte": ["library"],
   "src/lib/editor/livePreview.ts": ["library"],
   "src/lib/editor/ratings.ts": ["library"],
@@ -128,7 +128,7 @@ describe("the core and its plugins", () => {
     expect(has("src/plugins/tex/typeset.ts", "src/plugins/latex/text")).toBe(true);
     expect(has("src/plugins/anilist/index.ts", "src/lib/library/lists.svelte")).toBe(true);
     expect(has("src/lib/windows/channel.ts", "src/lib/library/lists.svelte")).toBe(true);
-    expect(has("src/lib/components/Sidebar.svelte", "src/lib/components/FeedRows.svelte")).toBe(true);
+    expect(has("src/plugins/feeds/FeedsRow.svelte", "src/lib/components/FeedRows.svelte")).toBe(true);
     expect([...needs("hacker-news")].sort()).toEqual(["feeds", "library", "web-pages"]);
   });
 });

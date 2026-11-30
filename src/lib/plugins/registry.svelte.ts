@@ -120,6 +120,7 @@ class Plugins {
   readonly undos = $derived(this.#from("undos"));
   readonly overlays = $derived(this.#from("overlays"));
   readonly listViews = $derived(this.#from("listViews"));
+  readonly sidebarRows = $derived(this.#from("sidebarRows"));
 
   /** The plugin's list shown for a filter's kind, if it's one of theirs. */
   listView(filter: string) {

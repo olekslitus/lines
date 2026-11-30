@@ -11,7 +11,7 @@ import type { SlashCommand } from "../editor/slashCommands";
 import type { IconName } from "../icons/icons";
 import type { NoteStats } from "../notes/stats";
 import type { Entry } from "../notes/store.svelte";
-import type { NoteMeta } from "../notes/types";
+import type { Filter, NoteMeta } from "../notes/types";
 import type { Asking } from "../outside";
 import type { Parts } from "../print/parts";
 import type { ImportWork } from "../imports/imports.svelte";
@@ -146,6 +146,8 @@ export interface Contributions {
   overlays?: Overlay[];
   /** A list of a plugin's own in the note list, for a filter of its own: the Feeds' posts. */
   listViews?: ListView[];
+  /** Rows a plugin adds to a section of the sidebar, among its own: the Library's streams and feeds. */
+  sidebarRows?: SidebarRows[];
 }
 
 /**
@@ -304,6 +306,38 @@ export interface ListView<T = any> {
   add?: { label: string; icon: IconName; open(): boolean; run(at: { x: number; y: number; align: "center" | "end" }): void };
   /** Pulled down past its top on a touch screen, it refreshes (rather than showing the search) while it `can`. */
   refresh?: { can(): boolean; run(): unknown };
+}
+
+/**
+ * Rows a plugin adds to a section of the sidebar (Sidebar.svelte), ordered, sized and hidden along
+ * with the section's own, by their keys: the Library's streams and kinds of feed, among its
+ * shelves. They're never tiles, as rows nest under them.
+ */
+export interface SidebarRows<T = any> {
+  /** The section they're in: `library`. */
+  section: string;
+  /** Its rows now, in its own order (the section's order goes first), and each one's lasting key, `<kind>:<name>` (`stream:work`, `feeds:rss`). */
+  rows(): readonly T[];
+  key(row: T): string;
+  /** Every key a row of its can have, to size with the section's other rows. */
+  keys(): string[];
+  /** A hidden row's name and icon, by its key, for Show Hidden; null for one that isn't the plugin's or is gone. */
+  hidden(key: string): { label: string; icon: IconName } | null;
+  /**
+   * Draws a row (`<li>`s): given its `size`, whether its menu's open (`marked`), `reorder` to attach
+   * for dragging it, and the sidebar's ways to show a list (`onchoose`) and to open the row's menu with
+   * its own items (`onmenu`), to which the sidebar adds sizing and hiding it.
+   */
+  component: Component<{
+    row: T;
+    size: "small" | "standard";
+    marked: boolean;
+    onchoose: (filter: Filter) => void;
+    onmenu: (label: string, items: MenuItem[], x: number, y: number) => void;
+    reorder: Attachment<HTMLElement>;
+  }>;
+  /** What the section's + offers besides its own (Subscribe to a Feed), opened at a point; `choose` shows a list first. */
+  add?: { label: string; icon: IconName; run(at: { x: number; y: number; align: "center" | "end" }, choose: (filter: Filter) => void): void };
 }
 
 /** What ⌘Z undoes of a plugin's (App.svelte), asked before a note's own undo, outside text being typed in. */

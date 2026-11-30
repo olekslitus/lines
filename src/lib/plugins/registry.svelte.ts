@@ -119,6 +119,12 @@ class Plugins {
   readonly paneViews = $derived(this.#from("paneViews"));
   readonly undos = $derived(this.#from("undos"));
   readonly overlays = $derived(this.#from("overlays"));
+  readonly listViews = $derived(this.#from("listViews"));
+
+  /** The plugin's list shown for a filter's kind, if it's one of theirs. */
+  listView(filter: string) {
+    return this.listViews.find((view) => view.filter === filter);
+  }
 
   /** What every plugin has Settings, in its own window, call in the main window, on or not, so both windows agree. */
   get settingsCalls() {

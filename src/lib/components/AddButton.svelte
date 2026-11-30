@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Attachment } from "svelte/attachments";
   import { on } from "svelte/events";
-  import { feeds } from "../feeds/feeds.svelte";
   import { t } from "../i18n/index.svelte";
   import Icon from "../icons/Icon.svelte";
   import { longPress } from "../longPress";
@@ -22,7 +21,9 @@
   let { bar }: { bar: HTMLElement | undefined } = $props();
 
   const filter = $derived(notes.filter);
-  const label = $derived(filter.kind === "library" ? t("library.add.title") : filter.kind === "feeds" ? t("feeds.subscribe") : t("list.newNote"));
+  /** What a plugin's list shown adds (the Feeds' Subscribe), if it's one of theirs. */
+  const viewAdd = $derived(plugins.listView(filter.kind)?.add);
+  const label = $derived(filter.kind === "library" ? t("library.add.title") : (viewAdd?.label ?? t("list.newNote")));
 
   /** Scrolled down, until it's scrolled up again or another list is shown. */
   let away = $derived.by(() => {
@@ -35,7 +36,7 @@
    */
   let typing = $derived.by(() => {
     void notes.selectedId;
-    void feeds.open;
+    void plugins.paneViews.map((view) => view.open());
     return false;
   });
   let button = $state<HTMLButtonElement>();
@@ -75,14 +76,15 @@
     ui.addToLibrary = { x: 8, y: underBar().bottom, button: button!, shelf };
   }
 
-  function subscribe() {
+  /** Opens what a plugin's list adds, under the bar at its right, where the title bar's + opens it. */
+  function addTo(add: NonNullable<typeof viewAdd>) {
     const { right, bottom } = underBar();
-    ui.subscribePrompt = { x: right, y: bottom, align: "end" };
+    add.run({ x: right, y: bottom, align: "end" });
   }
 
   function add() {
     if (filter.kind === "library") addToLibrary(filter.shelf);
-    else if (filter.kind === "feeds") subscribe();
+    else if (viewAdd) addTo(viewAdd);
     else notes.create();
   }
 
@@ -105,7 +107,7 @@
         ...types,
         "separator",
         { label: t("library.add.title"), icon: "plus", run: () => addToLibrary() },
-        ...(feeds.on ? [{ label: t("feeds.subscribe"), icon: "rss" as const, run: subscribe }] : []),
+        ...plugins.listViews.flatMap(({ add }) => (add ? [{ label: add.label, icon: add.icon, run: () => addTo(add) }] : [])),
       ],
     });
   }

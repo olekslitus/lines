@@ -72,7 +72,7 @@ const site: LibrarySource = {
 /** Notes while listening, in the podcast player: Take Notes, and the episode's transcript and chapters above it. */
 const listening: PlayerPart = { id: "listening", buttons: ListeningButtons, above: Transcript };
 
-/** Feeds' posts, marks and the words muted, and where each episode was stopped (and each book left: books/reading.svelte.ts), with the one in the player. */
+/** Feeds' posts, marks and the words muted, and where each episode was stopped (and each book left: plugins/library/books/reading.svelte.ts), with the one in the player. */
 const kept: Kept = { databases: [FEEDS_DB], keys: [MUTED_KEY], rewrite: () => feeds.rewrite(), save: () => player.keep() };
 
 export const feedsPlugin = (): Plugin => ({

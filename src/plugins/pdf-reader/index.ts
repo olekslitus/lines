@@ -2,7 +2,7 @@ import { t } from "../../lib/i18n/index.svelte";
 import type { Plugin } from "../../lib/plugins/types";
 
 /*
- * Reads PDFs kept with library notes, in the note's place (lib/books/), with Mozilla's pdf.js: each
+ * Reads PDFs kept with library notes, in the note's place (plugins/library/books/), with Mozilla's pdf.js: each
  * page drawn in the theme's colors as it comes into view, over its text, which can be chosen and
  * kept as a quote, searched, and read by screen readers. pdf.js loads the first time a PDF is read.
  */

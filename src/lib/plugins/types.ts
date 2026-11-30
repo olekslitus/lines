@@ -9,6 +9,7 @@ import type { PaletteColor } from "../palette";
 import type { SlashCommand } from "../editor/slashCommands";
 import type { IconName } from "../icons/icons";
 import type { NoteStats } from "../notes/stats";
+import type { Entry } from "../notes/store.svelte";
 import type { NoteMeta } from "../notes/types";
 import type { Asking } from "../outside";
 import type { Episode } from "../player/player.svelte";
@@ -113,6 +114,57 @@ export interface Contributions {
   lists?: ListSite[];
   /** What a plugin keeps on this device beside notes, for the app lock to encrypt, save and erase with the rest. */
   kept?: Kept[];
+  /** What shows in a note's place, the editor hidden, with a button in its toolbar to show it and go back: a book kept with the note, read there. */
+  noteViews?: NoteView[];
+  /** Files that become something in the Library, kept with its note: chosen on their shelf in Add to Library, or dropped anywhere. */
+  libraryFiles?: LibraryFiles[];
+  /** Links in notes a plugin opens itself, rather than in the browser or the file's app: a quote's link to its place in a book. */
+  linkOpeners?: LinkOpener[];
+}
+
+/**
+ * What a plugin shows in a note's place (App.svelte), the editor hidden but kept, so its undo
+ * history and place stay: a book kept with a library note, read there. Its button, in the note's
+ * toolbar, shows it and goes back to the note.
+ */
+export interface NoteView {
+  id: string;
+  icon: IconName;
+  /** What its button says, shown or not: "Read", "Back to Note". */
+  label(shown: boolean): string;
+  /**
+   * What it shows of an open note (not locked, not in the Trash), as a key that changes when that
+   * does, drawing it afresh (the note's book's file); null where it has nothing, and no button.
+   */
+  of(entry: Entry): string | null;
+  /** Whether it's shown in the note's place now; and showing it, or going back to the note. */
+  shown(id: string): boolean;
+  toggle(id: string): void;
+  component: Component<{ entry: Entry }>;
+}
+
+/**
+ * Files that become something in the Library, with the file kept with its note (a book's PDF or
+ * EPUB): chosen on their kind's shelf in Add to Library, or dropped anywhere in lines that nothing
+ * else takes them (main.ts).
+ */
+export interface LibraryFiles {
+  /** The kind they become (`book`), whose shelf in Add to Library offers to add one from a file. */
+  type: string;
+  /** What that button says ("Add a Book from a File…"), and its icon. */
+  label: string;
+  icon: IconName;
+  /** The files' extensions (`pdf`, `epub`), as they're chosen, and their media types, all a drag says of them until they're dropped. */
+  extensions(): string[];
+  types(): string[];
+  /** Adds one as its note, saying what went wrong if it can't be: the note's id, or null. */
+  add(file: File): Promise<string | null>;
+}
+
+/** Links in notes a plugin opens itself (editor/links.ts), before they're opened in the browser or the file's app. */
+export interface LinkOpener {
+  /** Opens a link's address, as the note writes it, if it's one of the plugin's: true if it did. */
+  open(href: string): boolean;
 }
 
 /**
@@ -1051,7 +1103,7 @@ export interface Shown {
 
 /**
  * Reads books of some kinds kept with a note, a link to the file on a line of its own
- * (`[Emma.epub](../attachments/….epub)`), in the note's place (lib/books/): a PDF's pages, an EPUB's
+ * (`[Emma.epub](../attachments/….epub)`), in the note's place (plugins/library/books/): a PDF's pages, an EPUB's
  * chapters. A place in a book is text its reader writes and reads back (`page=12`, an EPUB CFI),
  * which a quote kept from it links to after the book's file: `../attachments/….pdf#page=12`.
  */

@@ -318,6 +318,7 @@ src/
     github/                  Links to GitHub drawn short
     arxiv/                   Links to arXiv's papers drawn short, searching arXiv for /paper (pacing requests as arXiv asks), and its papers for the library
     library/                 The library's kinds of things (books, movies, music…), and looking up a note that's just a link
+      books/                 Books kept with library notes: read in the note's place (BookReader.svelte), where each was left and how far read (reading.svelte.ts), added from their files, quotes kept
     web-pages/               What any page says it is (JSON-LD, Open Graph, oEmbed; read.ts), as a library item, in the apps
     youtube/  open-library/  wikidata/  musicbrainz/  apple-podcasts/  anilist/  myanimelist/
                              Where the library looks links up, site by site

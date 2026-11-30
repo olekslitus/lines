@@ -16,7 +16,6 @@ import FloatingNote from "./lib/components/FloatingNote.svelte";
 import Settings from "./lib/components/settings/Settings.svelte";
 import LockedNote from "./lib/components/LockedNote.svelte";
 import LockScreen from "./lib/components/LockScreen.svelte";
-import { addBookFile, bookTypes, isBook } from "./lib/books/adding";
 import { feeds } from "./lib/feeds/feeds.svelte";
 import { imports } from "./lib/imports/imports.svelte";
 import { lists } from "./lib/library/lists.svelte";
@@ -42,8 +41,8 @@ fitToDevice();
 
 // Something dragged in and let go where nothing takes it (the editor takes files and text, the panes
 // and the sidebar a note: panes.svelte.ts) is dropped nowhere, not opened in lines' place, but for
-// a book's file (a PDF, an EPUB), which is added to the Library (books/adding.ts). Text fields take
-// what they take.
+// a file that becomes something in the Library (plugins' `libraryFiles`: a book's PDF or EPUB),
+// which is added to it. Text fields take what they take.
 for (const type of ["dragover", "drop"] as const) {
   addEventListener(type, (event) => {
     const target = event.target as Element | null;
@@ -51,9 +50,14 @@ for (const type of ["dragover", "drop"] as const) {
     if (event.defaultPrevented || target?.closest("input, textarea") || editable === "true" || editable === "") return;
     event.preventDefault();
     if (!event.dataTransfer) return;
-    const book = [...event.dataTransfer.items].some((item) => item.kind === "file" && bookTypes().includes(item.type));
-    event.dataTransfer.dropEffect = book ? "copy" : "none";
-    if (type === "drop") for (const file of [...event.dataTransfer.files].filter(isBook)) void addBookFile(file);
+    const kinds = plugins.libraryFiles;
+    const taken = [...event.dataTransfer.items].some((item) => item.kind === "file" && kinds.some((files) => files.types().includes(item.type)));
+    event.dataTransfer.dropEffect = taken ? "copy" : "none";
+    if (type !== "drop") return;
+    for (const file of event.dataTransfer.files) {
+      const extension = file.name.slice(file.name.lastIndexOf(".") + 1).toLowerCase();
+      void kinds.find((files) => files.extensions().includes(extension))?.add(file);
+    }
   });
 }
 

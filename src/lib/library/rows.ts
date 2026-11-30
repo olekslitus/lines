@@ -2,8 +2,7 @@ import { namedIn, propertyOf } from "../notes/properties";
 import type { Note, NoteMeta } from "../notes/types";
 import { plugins } from "../plugins/registry.svelte";
 import type { LibraryKind } from "../plugins/types";
-import { progressOf } from "../books/books";
-import { coverOf } from "./text";
+import { coverOf, progressOf } from "./text";
 
 /** Progress worth a line: begun, and not finished. */
 const unfinished = (progress: number | null) => (progress !== null && progress > 0 && progress < 1 ? progress : null);

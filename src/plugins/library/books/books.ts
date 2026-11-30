@@ -1,5 +1,5 @@
-import { ATTACHMENT_PATH, attachmentName } from "../notes/attachments";
-import { escapeMarkdown } from "../notes/escape";
+import { ATTACHMENT_PATH, attachmentName } from "../../../lib/notes/attachments";
+import { escapeMarkdown } from "../../../lib/notes/escape";
 
 /*
  * Books kept with their notes (docs/library.md#books-you-keep): a PDF or an EPUB attached to a
@@ -54,15 +54,6 @@ export function quoteMarkdown(text: string, place: { at: string; label: string }
 
 /** The note with a quote added at its end. */
 export const withQuote = (body: string, quote: string) => `${body.trimEnd()}\n\n${quote}\n`;
-
-/** How far through its book a note says it is, `progress: 37%`, from 0 to 1; null if it doesn't say. */
-export function progressOf(value: string | undefined): number | null {
-  const match = /^\s*(\d{1,3}(?:\.\d+)?)\s*%\s*$/.exec(value ?? "");
-  return match ? Math.min(1, Number(match[1]) / 100) : null;
-}
-
-/** How far through, as a note writes it. */
-export const progressValue = (progress: number) => `${Math.floor(Math.min(1, Math.max(0, progress)) * 100)}%`;
 
 /**
  * Where a library item's status goes as it's read, along its kind's own (`to read`, `reading`,

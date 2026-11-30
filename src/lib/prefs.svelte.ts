@@ -221,7 +221,7 @@ export interface Stored {
   /** A post opened in the Feeds is dismissed once another is opened or it's closed (feeds.svelte.ts). */
   dismissOnRead: boolean;
   playbackRate: PlaybackRate;
-  /** Books are read a page at a time, or scrolled (BookReader.svelte). */
+  /** Books are read a page at a time, or scrolled (plugins/library/books/BookReader.svelte). */
   bookFlow: BookFlow;
   /** PDFs' pages drawn in the theme's colors, rather than as printed. */
   bookThemeColors: boolean;

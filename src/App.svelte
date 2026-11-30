@@ -12,7 +12,6 @@
   import StreamPrompt from "./lib/components/StreamPrompt.svelte";
   import FeedFilters from "./lib/components/FeedFilters.svelte";
   import PostView from "./lib/components/PostView.svelte";
-  import BookReader from "./lib/components/BookReader.svelte";
   import LockedNoteView from "./lib/components/LockedNoteView.svelte";
   import NotesPasswordDialog from "./lib/components/NotesPasswordDialog.svelte";
   import PdfPreview from "./lib/components/PdfPreview.svelte";
@@ -42,7 +41,6 @@
   import { isClosed, notes } from "./lib/notes/store.svelte";
   import { plugins } from "./lib/plugins/registry.svelte";
   import { dismissPosts, feeds, type Row, savePost, undoDismissal } from "./lib/feeds/feeds.svelte";
-  import { reading } from "./lib/books/reading.svelte";
   import type { Dismissal } from "./lib/feeds/marks";
   import { postEpisode } from "./lib/player/episodes";
   import { playerKey } from "./lib/player/keys";
@@ -165,9 +163,16 @@
   const calendarDay = $derived(!selected && !notes.loadError && notes.ready && notes.filter.kind === "calendar" && !narrow ? notes.filter.day : null);
   /** A locked note that isn't open shows the password prompt instead of its text. */
   const closed = $derived(!!selected && isClosed(selected.note));
-  /** The book the open note keeps, to read in its place; and that book while it's read there. */
-  const book = $derived(selected && !closed && !selected.note.trashed ? reading.bookOf(selected) : null);
-  const readingBook = $derived(book && reading.isReading(selected!.note.id) ? book : null);
+  /** What plugins can show in the open note's place (its book, to read), each with what it shows; and the one shown there now. */
+  const views = $derived.by(() => {
+    if (!selected || closed || selected.note.trashed) return [];
+    const entry = selected;
+    return plugins.noteViews.flatMap((view) => {
+      const key = view.of(entry);
+      return key === null ? [] : [{ view, key }];
+    });
+  });
+  const inPlace = $derived(views.find(({ view }) => view.shown(selected!.note.id)) ?? null);
   /** The feed's post open in the note's place, in the Feeds, with no note open. */
   const post = $derived.by(() => {
     const f = notes.filter;
@@ -841,15 +846,10 @@
             <Button variant="quiet" icon="restore" onclick={() => restore(selected.note.id)}>{t("app.restore")}</Button>
             <Button variant="danger" onclick={() => deleteForever(selected.note.id)}>{t("app.deleteForever")}</Button>
           {:else}
-            {#if book}
-              <IconButton
-                icon="book-open"
-                iconSize={17}
-                on={!!readingBook}
-                label={readingBook ? t("books.backToNote") : t("books.read")}
-                onclick={() => reading.toggle(selected.note.id)}
-              />
-            {/if}
+            {#each views as { view } (view.id)}
+              {@const shown = inPlace?.view === view}
+              <IconButton icon={view.icon} iconSize={17} on={shown} label={view.label(shown)} onclick={() => view.toggle(selected.note.id)} />
+            {/each}
             {#if canFloat}
               {@const floating = floatingOpen.has(selected.note.id)}
               <IconButton
@@ -956,7 +956,7 @@
              Pulled down past its top on a touch screen, it finds in the note, as ⌘F does. -->
         <div
           class="relative min-h-0 flex-1"
-          hidden={closed || !!readingBook}
+          hidden={closed || !!inPlace}
           bind:this={noteArea}
           {@attach pull({
             scroller: () => noteArea?.querySelector<HTMLElement>(".cm-scroller"),
@@ -967,9 +967,9 @@
           <PullIndicator kind="search" bind:element={findIndicator} />
           <Editor noteId={selected.note.id} trashed={selected.note.trashed || closed} pane={MAIN} />
         </div>
-        {#if readingBook}
-          {#key `${selected.note.id} ${readingBook.name}`}
-            <BookReader entry={selected} book={readingBook} />
+        {#if inPlace}
+          {#key `${selected.note.id} ${inPlace.view.id} ${inPlace.key}`}
+            <inPlace.view.component entry={selected} />
           {/key}
         {/if}
         {#if closed}

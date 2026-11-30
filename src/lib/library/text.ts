@@ -170,3 +170,12 @@ export function libraryTag(names: string[]): string | null {
   const parts = names.map((name) => cleanTagInput(name.replace(/[/#]/g, " ")).replace(/-{2,}/g, "-").replace(/^-|-$/g, "")).filter(Boolean);
   return parts.length ? normalizeTag(parts.join("/")) : null;
 }
+
+/** How far through its book a note says it is, `progress: 37%`, from 0 to 1; null if it doesn't say. */
+export function progressOf(value: string | undefined): number | null {
+  const match = /^\s*(\d{1,3}(?:\.\d+)?)\s*%\s*$/.exec(value ?? "");
+  return match ? Math.min(1, Number(match[1]) / 100) : null;
+}
+
+/** How far through, as a note writes it. */
+export const progressValue = (progress: number) => `${Math.floor(Math.min(1, Math.max(0, progress)) * 100)}%`;

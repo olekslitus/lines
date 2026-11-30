@@ -1,6 +1,7 @@
 import { readDate, readDuration } from "../web/dates";
 import { address } from "../web/html";
 import { plainText, saysMore } from "../web/markdown";
+import type { Feed, FeedFormat, Named, Post } from "../plugins/types";
 import { fingerprint } from "./posts";
 
 /*
@@ -10,58 +11,11 @@ import { fingerprint } from "./posts";
  * declared) is mended and read again, and one still broken is read as far as it goes.
  */
 
-/** What a feed is written in: RSS 2.0, Atom, RSS 1.0 (RDF), or JSON Feed. */
-export type FeedFormat = "rss" | "atom" | "rdf" | "json";
-
-/** A feed as it was read. */
-export interface Feed {
-  title: string;
-  /** What it's written in; not known of one only listed somewhere (an OPML file). */
-  format?: FeedFormat;
-  /** The site it's from. */
-  link?: string;
-  description?: string;
-  author?: string;
-  /** Its picture: a podcast's artwork, a site's logo. */
-  image?: string;
-  /** Its posts, as the feed lists them. */
-  posts: Post[];
-}
+/** A feed as it was read, its posts, and the files they name: what plugins are handed (plugins/types.ts). */
+export type { Feed, FeedFormat, Named, Post };
 
 /** Whether it's a podcast's: its posts have sound. */
 export const isPodcast = (feed: { posts: readonly Pick<Post, "audio">[] }) => feed.posts.some((post) => post.audio);
-
-export interface Post {
-  /** What tells it from the feed's other posts: its guid or id, else its link, else its title and date. */
-  id: string;
-  title: string;
-  link?: string;
-  /** Where it's talked about: its comments' page (Hacker News'), if the feed says. */
-  comments?: string;
-  author?: string;
-  /** Its categories or tags, as the feed names them, if it does. */
-  categories?: string[];
-  /** When it was published (or last updated, if that's all it says), in milliseconds. */
-  date?: number;
-  /** Its date is a guess, from "3 days ago" (a YouTube channel's page): kept as it was once one's known. */
-  approximate?: boolean;
-  /** Its content, as HTML. */
-  html: string;
-  /** Where its content's relative links and pictures are from. */
-  base: string;
-  /** What it says, in a sentence or two of plain text. */
-  excerpt: string;
-  image?: string;
-  /** An episode's sound, or any file it comes with that plays. */
-  audio?: { url: string; type?: string };
-  /** In seconds. */
-  duration?: number;
-  season?: number;
-  episode?: number;
-  /** Podcasting 2.0's transcript of an episode, in the format with most in it that lines reads, and its chapters. */
-  transcript?: Named;
-  chapters?: Named;
-}
 
 export class NotAFeed extends Error {}
 
@@ -278,12 +232,6 @@ function authorName(value: string | undefined): string | undefined {
 }
 
 const number = (value: string | undefined) => (value && /^\d+$/.test(value) ? Number(value) : undefined);
-
-/** A file a feed names for an episode: its transcript (`podcast:transcript`), its chapters (`podcast:chapters`). */
-export interface Named {
-  url: string;
-  type?: string;
-}
 
 /** Transcripts' formats lines reads, the one with most in it first: times and who's speaking, then times alone. */
 const TRANSCRIPTS = ["json", "vtt", "srt", "subrip", "html"];

@@ -1,5 +1,4 @@
 import type { LockedKey } from "../crypto";
-import type { FeedGroup } from "../feeds/groups";
 import type { IconName } from "../icons/icons";
 import type { PaletteColor } from "../palette";
 import type { Property } from "./properties";
@@ -115,4 +114,4 @@ export type Filter =
    * (feeds/streams.ts), or of the one at `feed` (feeds/feeds.svelte.ts): no notes. Those still in the
    * list, or with `dismissed`, those taken out.
    */
-  | { kind: "feeds"; feed?: string; group?: FeedGroup; stream?: string; dismissed?: true };
+  | { kind: "feeds"; feed?: string; group?: string; stream?: string; dismissed?: true };

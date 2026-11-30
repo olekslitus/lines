@@ -1,4 +1,5 @@
 import { feedRowLabel, feeds, type FeedsFilter, type Row } from "../../lib/feeds/feeds.svelte";
+import type { FeedGroup } from "../../lib/feeds/groups";
 import { t } from "../../lib/i18n/index.svelte";
 import { notes } from "../../lib/notes/store.svelte";
 import type { ListView } from "../../lib/plugins/types";
@@ -26,7 +27,8 @@ export const postList: ListView<Row> = {
   filter: "feeds",
   title() {
     const filter = feedsShown();
-    return (filter?.feed && feeds.subscription(filter.feed)?.title) || filter?.stream || feedRowLabel(filter?.group);
+    // A group the sidebar's rows set is one of the Feeds' (feeds/groups.ts), whatever the core calls it.
+    return (filter?.feed && feeds.subscription(filter.feed)?.title) || filter?.stream || feedRowLabel(filter?.group as FeedGroup | undefined);
   },
   items: () => feeds.listed,
   key: (row) => row.post.key,

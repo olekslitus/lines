@@ -2,6 +2,8 @@
 
 Lines is built like a code editor such as [Zed](https://zed.dev): a small core that does one thing well, and everything else as plugins. The core keeps your notes: storing, syncing, locking and listing them, the windows, and an editor that knows nothing about any one way of writing. The formats notes are written in, what draws math and diagrams, the ways to make a PDF, the themes and the icons are all plugins. Lines' own come built in, and use the same interface any other plugin would.
 
+A plugin's code lives in its folder in `src/plugins/`, and the core reaches it only through the registry (`src/lib/plugins/`), never by importing it; a plugin imports only its own code and that of the plugins it requires. `tests/unit/boundaries.test.ts` checks both. Some features are still in the core: feeds, the Library, the podcast player and books (`src/lib/feeds/`, `library/`, `player/`, `books/` and their components). The test lists where the core still uses them, and that list only gets shorter as each moves to its plugin ([#496](https://github.com/olekslitus/lines/issues/496)).
+
 Settings → Plugins lists them (All Plugins). A plugin that isn't needed can be turned off, and turned on again whenever: its notes and settings wait for it. A plugin with settings of its own has a page of them under Plugins too (Spreadsheets, Paper, Keyboards and Mascots), its switch at the top and its settings below while it's on; the gear by its switch in the list goes there.
 
 ## Lines' own plugins
@@ -284,7 +286,7 @@ An import of notes from another app has the rest done for it (`src/lib/imports/`
 
 ### Plugins built on plugins
 
-A plugin can need others (`requires`): it runs only while they do, and turning it on turns them on. TeX needs LaTeX, and imports its code. Plugins that do the same work name each other as `alternatives`, and turning one on turns the others off: Pele and Mermaid both draw ` ```mermaid ` blocks, with what they add besides from `src/plugins/mermaid/blocks.ts`. Otherwise plugins meet only through what they add: a renderer draws the code blocks of any format whose editor asks for it, and any format's math is drawn by whichever math engine is on.
+A plugin can need others (`requires`): it runs only while they do, and turning it on turns them on. TeX needs LaTeX, and imports its code (a plugin imports only from those it requires, or the test says which other it shares code with, and why). Plugins that do the same work name each other as `alternatives`, and turning one on turns the others off: Pele and Mermaid both draw ` ```mermaid ` blocks, with what they add besides from `src/plugins/mermaid/blocks.ts`. Otherwise plugins meet only through what they add: a renderer draws the code blocks of any format whose editor asks for it, and any format's math is drawn by whichever math engine is on.
 
 ## Not yet
 

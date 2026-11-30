@@ -3,9 +3,6 @@
   import type { IconName } from "../icons/icons";
   import { formatDate } from "../format";
   import { t } from "../i18n/index.svelte";
-  import { feedRowLabel, feeds, type Subscription } from "../feeds/feeds.svelte";
-  import { FEED_GROUPS, type FeedGroup } from "../feeds/groups";
-  import { streamKey } from "../feeds/streams";
   import { type Shelf, shelves } from "../library/shelves.svelte";
   import { lock } from "../lock/lock.svelte";
   import { notesOnDays } from "../notes/calendar";
@@ -16,6 +13,7 @@
   import { longPress } from "../longPress";
   import { isSite, openExternal } from "../platform";
   import { plugins } from "../plugins/registry.svelte";
+  import type { SidebarRows } from "../plugins/types";
   import { prefs } from "../prefs.svelte";
   import { sync } from "../sync/engine.svelte";
   import { today } from "../today.svelte";
@@ -26,7 +24,6 @@
   import { updates } from "../updates.svelte";
   import { openSettings } from "../windows/settings.svelte";
   import AddToLibrary from "./AddToLibrary.svelte";
-  import FeedRows from "./FeedRows.svelte";
   import IconButton from "./ui/IconButton.svelte";
   import SidebarDivider from "./SidebarDivider.svelte";
   import SidebarRow from "./SidebarRow.svelte";
@@ -57,23 +54,18 @@
   const ownTypes = $derived(notes.types.filter(({ type }) => !plugins.libraryKind(type)));
 
   /**
-   * The Library's rows: its feeds' streams, then its feeds (a row for each kind with subscriptions,
-   * or one for them all, as Settings → Library says), then its shelves with something on them, in
-   * the order chosen; and those not hidden. A stream's row is ordered, sized and hidden as
-   * `stream:work`, a feeds' row as `feeds:rss`, a shelf as its kind.
+   * The Library's rows: plugins' (the Feeds' streams, then their feeds, a row for each kind with
+   * subscriptions or one for them all), then its shelves with something on them, in the order
+   * chosen; and those not hidden. A plugin's row is ordered, sized and hidden by its key
+   * (`stream:work`, `feeds:rss`), a shelf as its kind.
    */
   type LibraryRow =
-    | { kind: "feeds"; key: string; group: FeedGroup | null; stream?: string; subscriptions: Subscription[]; unread: number }
+    | { kind: "plugin"; key: string; rows: SidebarRows; row: unknown }
     | { kind: "shelf"; key: string; shelf: Shelf; count: number };
+  /** Rows plugins add to the Library. */
+  const pluginLibrary = $derived(plugins.sidebarRows.filter((rows) => rows.section === "library"));
   const libraryRows = $derived.by(() => {
-    const feedRows: LibraryRow[] = !feeds.on
-      ? []
-      : [
-          ...feeds.streams.map(({ name, subscriptions, unread }): LibraryRow => ({ kind: "feeds", key: `stream:${streamKey(name)}`, group: null, stream: name, subscriptions, unread })),
-          ...(prefs.feedsInSidebar === "together"
-            ? [{ kind: "feeds" as const, key: "feeds:all", group: null, subscriptions: feeds.subscriptions, unread: feeds.totalUnread }]
-            : feeds.groups.map(({ group, subscriptions, unread }) => ({ kind: "feeds" as const, key: `feeds:${group}`, group, subscriptions, unread }))),
-        ];
+    const feedRows: LibraryRow[] = pluginLibrary.flatMap((rows) => rows.rows().map((row): LibraryRow => ({ kind: "plugin", key: rows.key(row), rows, row })));
     const counts = new Map(notes.types.map(({ type, count }) => [type, count]));
     const stocked = shelves.all
       .map((shelf) => ({ kind: "shelf" as const, key: shelf.key, shelf, count: shelf.kinds.reduce((sum, kind) => sum + (counts.get(kind.type) ?? 0), 0) }))
@@ -83,10 +75,10 @@
   });
   const libraryKeys = $derived(libraryRows.map((row) => row.key));
   /** What a Library row is hidden and sized as. */
-  const rowKey = (row: LibraryRow) => (row.kind === "feeds" ? row.key : `shelf:${row.key}`);
+  const rowKey = (row: LibraryRow) => (row.kind === "plugin" ? row.key : `shelf:${row.key}`);
   const shownLibrary = $derived(libraryRows.filter((row) => !sidebarLayout.isHidden(rowKey(row))));
-  /** Every row of feeds there can be, to size along with the Library's other rows. */
-  const feedRowKeys = $derived([...feeds.streams.map(({ name }) => `stream:${streamKey(name)}`), "feeds:all", ...FEED_GROUPS.map((group) => `feeds:${group}`)]);
+  /** Every row plugins can add to the Library, to size along with its other rows. */
+  const pluginRowKeys = $derived(pluginLibrary.flatMap((rows) => rows.keys()));
 
   const placeKeys = PLACES.map((place) => place.key);
   const placeOf = new Map(PLACES.map((place) => [place.key, place]));
@@ -221,12 +213,11 @@
     }
     if (kind === "type") return notes.types.some(({ type }) => type === name) ? { label: typeLabel(name), icon: typeLooks.icon(name) } : null;
     if (kind === "shelf") return shelves.get(name) ?? null;
-    if (kind === "feeds") return feeds.on ? { label: feedRowLabel(name === "all" ? null : (name as FeedGroup)), icon: "rss" } : null;
-    if (kind === "stream") {
-      const stream = feeds.on ? feeds.streams.find((each) => streamKey(each.name) === name) : undefined;
-      return stream ? { label: stream.name, icon: "waves" } : null;
-    }
     if (kind === "tag") return tagPaths.has(name) ? { label: `#${name}`, icon: tagLooks.icon(name) } : null;
+    for (const rows of plugins.sidebarRows) {
+      const described = rows.hidden(hidden);
+      if (described) return described;
+    }
     return null;
   };
 
@@ -267,7 +258,7 @@
   function sectionMenu(section: Section, x: number, y: number) {
     const label = nameOf(section);
     if (section.kind === "library") {
-      const own = sizeItems("library", "", [...feedRowKeys, ...shelves.all.map((shelf) => `shelf:${shelf.key}`)]);
+      const own = sizeItems("library", "", [...pluginRowKeys, ...shelves.all.map((shelf) => `shelf:${shelf.key}`)]);
       return openRowMenu(`section:${section.key}`, label, own, hideItems("section", section.key), x, y);
     }
     if (section.kind !== "places") {
@@ -289,9 +280,9 @@
     openRowMenu(`shelf:${shelf.key}`, shelf.label, sizeItems("library", `shelf:${shelf.key}`), hideItems("shelf", shelf.key), x, y);
   }
 
-  /** A row of feeds' or a stream's menu: its own items (FeedRows.svelte), then its size (never a tile: its feeds are under it), and hiding it. */
-  function feedsMenu(key: string, label: string, own: MenuItem[], x: number, y: number) {
-    const [kind, name] = [key.slice(0, key.indexOf(":")) as "feeds" | "stream", key.slice(key.indexOf(":") + 1)];
+  /** A plugin's row's menu (the Feeds' rows): its own items, then its size (never a tile: rows nest under it), and hiding it. */
+  function pluginRowMenu(key: string, label: string, own: MenuItem[], x: number, y: number) {
+    const [kind, name] = [key.slice(0, key.indexOf(":")), key.slice(key.indexOf(":") + 1)];
     openRowMenu(key, label, [...own, "separator", ...sizeItems("library", key, undefined, false)], hideItems(kind, name), x, y);
   }
 
@@ -301,20 +292,14 @@
     ui.addToLibrary = { x: left, y: bottom + 4, button };
   }
 
-  /** The Library heading's button: Add to Library, or with feeds on, a menu of that and subscribing to a feed. */
+  /** The Library heading's button: Add to Library, or with what plugins add there too (Subscribe to a Feed), a menu of them. */
   function addToLibrary(button: HTMLElement) {
-    if (!feeds.on) return openAddToLibrary(button);
+    const adds = pluginLibrary.flatMap(({ add }) => (add ? [add] : []));
+    if (!adds.length) return openAddToLibrary(button);
     const { right, bottom } = button.getBoundingClientRect();
     const items: MenuItem[] = [
       { label: t("library.add.title"), icon: "plus", run: () => openAddToLibrary(button) },
-      {
-        label: t("feeds.subscribe"),
-        icon: "rss",
-        run: () => {
-          choose({ kind: "feeds" });
-          ui.subscribePrompt = { x: right, y: bottom + 4, align: "end" };
-        },
-      },
+      ...adds.map((add) => ({ label: add.label, icon: add.icon, run: () => add.run({ x: right, y: bottom + 4, align: "end" }, choose) })),
     ];
     ui.openMenu({ x: right, y: bottom + 4, align: "end", anchor: button, label: t("library.add.title"), items });
   }
@@ -570,17 +555,14 @@
         {:else if open && section.kind === "library"}
           <ul id="sidebar-library-list" class={ROWS} aria-labelledby="sidebar-library">
             {#each shownLibrary as row (row.key)}
-              {#if row.kind === "feeds"}
+              {#if row.kind === "plugin"}
                 {@const size = sidebarLayout.sizeOf(row.key, "library")}
-                <FeedRows
-                  group={row.group}
-                  stream={row.stream}
-                  subscriptions={row.subscriptions}
-                  unread={row.unread}
+                <row.rows.component
+                  row={row.row}
                   size={size === "large" ? "standard" : size}
                   marked={menuFor === row.key}
                   onchoose={choose}
-                  onmenu={(label, own, x, y) => feedsMenu(row.key, label, own, x, y)}
+                  onmenu={(label, own, x, y) => pluginRowMenu(row.key, label, own, x, y)}
                   reorder={reorderable("library", row.key, (before) => sidebarLayout.move("library", libraryKeys, row.key, before), true)}
                 />
               {:else}

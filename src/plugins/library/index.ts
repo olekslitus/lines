@@ -1,4 +1,5 @@
-import { reading } from "../../lib/books/reading.svelte";
+import { bookFiles, bookLinks, bookView } from "./books";
+import { reading } from "./books/reading.svelte";
 import { t } from "../../lib/i18n/index.svelte";
 import { addLink, linkAdds } from "../../lib/library/addLink";
 import { bookmarkWork } from "../../lib/library/bookmarkImport";
@@ -181,7 +182,7 @@ const KINDS: LibraryKind[] = [
   },
 ];
 
-/** The accounts of lists on other sites (lists.svelte.ts), and where each book was read to (books/reading.svelte.ts, kept with feeds' positions). */
+/** The accounts of lists on other sites (lib/library/lists.svelte.ts), and where each book was read to (books/reading.svelte.ts, kept with feeds' positions). */
 const kept: Kept = { keys: [LISTS_KEY], rewrite: () => lists.rewrite(), save: () => reading.leave() };
 
 export const library = (): Plugin => ({
@@ -206,5 +207,8 @@ export const library = (): Plugin => ({
       },
     ],
     kept: [kept],
+    noteViews: [bookView],
+    libraryFiles: [bookFiles()],
+    linkOpeners: [bookLinks],
   },
 });

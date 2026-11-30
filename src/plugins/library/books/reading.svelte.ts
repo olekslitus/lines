@@ -1,14 +1,15 @@
-import { feedStorage, type BookPosition } from "../feeds/storage";
-import { propertyOf, setProperties } from "../notes/properties";
-import { isClosed, notes, type Entry } from "../notes/store.svelte";
-import { plugins } from "../plugins/registry.svelte";
-import { bookIn, progressOf, progressValue, quoteMarkdown, statusFor, withQuote, type KeptBook } from "./books";
-import type { BookPlace } from "../plugins/types";
+import { feedStorage, type BookPosition } from "../../../lib/feeds/storage";
+import { propertyOf, setProperties } from "../../../lib/notes/properties";
+import { isClosed, notes, type Entry } from "../../../lib/notes/store.svelte";
+import { plugins } from "../../../lib/plugins/registry.svelte";
+import { progressOf, progressValue } from "../../../lib/library/text";
+import { bookIn, quoteMarkdown, statusFor, withQuote, type KeptBook } from "./books";
+import type { BookPlace } from "../../../lib/plugins/types";
 
 /*
  * The book read in a note's place (BookReader.svelte), and where each book was left. Where it was
  * left, and how far it's been read, is kept on this device among the podcast player's positions
- * (feeds/storage.ts: under the note's id, encrypted while the app lock is on). How far through goes
+ * (lib/feeds/storage.ts: under the note's id, encrypted while the app lock is on). How far through goes
  * into the note (`progress: 37%`) as the reader closes, and as lines locks, quits or is closed, with
  * its status following along its kind's statuses, so both sync and its shelf in the Library shows
  * them, without the note changing at every page. Only pages read count, never a place gone to, and

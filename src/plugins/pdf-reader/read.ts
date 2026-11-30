@@ -1,6 +1,6 @@
 import { getDocument, GlobalWorkerOptions, TextLayer, type PDFDocumentProxy, type PDFPageProxy, type RenderTask } from "pdfjs-dist";
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
-import { excerptAround, findAll, isbnIn, markText } from "../../lib/books/text";
+import { excerptAround, findAll, isbnIn, markText } from "../library/books/text";
 import { t } from "../../lib/i18n/index.svelte";
 import type { BookDetails, BookFlow, OpenBook, Reading } from "../../lib/plugins/types";
 import "./reader.css";

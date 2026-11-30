@@ -1,7 +1,6 @@
 <script lang="ts">
   import { t } from "../i18n/index.svelte";
   import WebSearchPicker from "../editor/WebSearchPicker.svelte";
-  import { addBookFile } from "../books/adding";
   import { addBlank, addToLibrary } from "../library/adding";
   import { lookUpAny } from "../library/lookup";
   import { subtitleOf } from "../library/rows";
@@ -73,9 +72,9 @@
 
   const label = ({ item }: Found) => [item.title, about(item)].filter(Boolean).join(", ");
 
-  /** On Books, the kinds of files a book can be added from, as a reader reads them: `.pdf`, `.epub`. */
-  const bookFiles = $derived(current?.shelf.kinds.some((kind) => kind.type === "book") ? plugins.bookReaders.flatMap((reader) => reader.extensions.map((ext) => `.${ext}`)) : []);
-  let fileInput = $state<HTMLInputElement>();
+  /** Files that become a kind on this shelf (plugins' `libraryFiles`: on Books, a book's PDF or EPUB), each chosen with its button. */
+  const fileKinds = $derived(plugins.libraryFiles.filter((files) => current?.shelf.kinds.some((kind) => kind.type === files.type) && files.extensions().length));
+  const fileInputs = $state<Record<string, HTMLInputElement>>({});
 </script>
 
 <WebSearchPicker
@@ -118,21 +117,24 @@
     </span>
   {/snippet}
   {#snippet footer()}
-    {#if bookFiles.length}
+    {#each fileKinds as files (files.type)}
       <input
         class="hidden"
         type="file"
-        accept={bookFiles.join(",")}
-        bind:this={fileInput}
+        accept={files
+          .extensions()
+          .map((extension) => `.${extension}`)
+          .join(",")}
+        bind:this={fileInputs[files.type]}
         onchange={() => {
-          const file = fileInput?.files?.[0];
+          const file = fileInputs[files.type]?.files?.[0];
           if (!file) return;
           picker?.close();
-          void addBookFile(file);
+          void files.add(file);
         }}
       />
-      <Button variant="quiet" icon="book-open" onclick={() => fileInput?.click()}>{t("books.fromFile")}</Button>
-    {/if}
+      <Button variant="quiet" icon={files.icon} onclick={() => fileInputs[files.type]?.click()}>{files.label}</Button>
+    {/each}
     {#if current}
       <Button
         class="ml-auto"

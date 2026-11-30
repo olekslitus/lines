@@ -1,17 +1,18 @@
 import { describe, expect, test } from "bun:test";
 import { deflateRawSync } from "node:zlib";
-import { excerptAround, findAll, isbnIn } from "../../src/lib/books/text";
+import { excerptAround, findAll, isbnIn } from "../../src/plugins/library/books/text";
 import { cfi, cfiPath, parseCfi, resolveCfi } from "../../src/plugins/epub-reader/cfi";
 import { zip, zipEntries } from "../../src/lib/zip";
 import { cpuTime } from "./cpuTime";
 import { stubApp } from "./stubs";
 
 stubApp();
-const { bookIn, placeLink, progressOf, progressValue, quoteMarkdown, statusFor, withQuote } = await import("../../src/lib/books/books");
+const { bookIn, placeLink, quoteMarkdown, statusFor, withQuote } = await import("../../src/plugins/library/books/books");
+const { progressOf, progressValue } = await import("../../src/lib/library/text");
 const { referencedAttachments } = await import("../../src/lib/notes/attachments");
 
 /*
- * Books kept with library notes (lib/books/): which file is a note's book, quotes kept from it, how
+ * Books kept with library notes (plugins/library/books/): which file is a note's book, quotes kept from it, how
  * far through it is, places in an EPUB (its CFIs), and reading its ZIP without being made to fill memory.
  */
 

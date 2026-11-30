@@ -63,8 +63,6 @@ const FEATURES: [RegExp, string][] = [
   [/^src\/lib\/components\/(AddToLibrary|LibraryCover|settings\/(LibrarySection|BookmarkImport|ListAccount|RatingSettings|ScaleEditor))\.svelte$/, "library"],
   [/^src\/lib\/player\//, "player"],
   [/^src\/lib\/components\/(MiniPlayer|EpisodePlay)\.svelte$/, "player"],
-  [/^src\/lib\/books\//, "books"],
-  [/^src\/lib\/components\/BookReader\.svelte$/, "books"],
 ];
 const featureOf = (path: string) => FEATURES.find(([where]) => where.test(path))?.[1] ?? null;
 
@@ -75,11 +73,8 @@ const featureOf = (path: string) => FEATURES.find(([where]) => where.test(path))
  * plugins are left out, plugins being checked once the code is theirs.
  */
 const STILL_IN_THE_CORE: Record<string, string[]> = {
-  "src/App.svelte": ["books", "feeds", "player"],
-  "src/lib/books/adding.ts": ["library"],
-  "src/lib/books/reading.svelte.ts": ["feeds"],
+  "src/App.svelte": ["feeds", "player"],
   "src/lib/components/AddButton.svelte": ["feeds", "player"],
-  "src/lib/components/AddToLibrary.svelte": ["books"],
   "src/lib/components/FeedRows.svelte": ["library"],
   "src/lib/components/MiniPlayer.svelte": ["feeds"],
   "src/lib/components/NoteList.svelte": ["feeds", "library", "player"],
@@ -89,7 +84,6 @@ const STILL_IN_THE_CORE: Record<string, string[]> = {
   "src/lib/components/settings/Settings.svelte": ["library"],
   "src/lib/components/Sidebar.svelte": ["feeds", "library", "player"],
   "src/lib/editor/Editor.svelte": ["library"],
-  "src/lib/editor/links.ts": ["books"],
   "src/lib/editor/livePreview.ts": ["library"],
   "src/lib/editor/ratings.ts": ["library"],
   "src/lib/editor/typeTables.ts": ["library"],
@@ -97,7 +91,6 @@ const STILL_IN_THE_CORE: Record<string, string[]> = {
   "src/lib/feeds/storage.ts": ["player"],
   "src/lib/imports/imports.svelte.ts": ["library"],
   "src/lib/imports/notes.ts": ["library"],
-  "src/lib/library/rows.ts": ["books"],
   "src/lib/notes/noteDrops.ts": ["feeds"],
   "src/lib/notes/store.svelte.ts": ["library"],
   "src/lib/notes/types.ts": ["feeds"],
@@ -107,7 +100,7 @@ const STILL_IN_THE_CORE: Record<string, string[]> = {
   "src/lib/sync/engine.svelte.ts": ["feeds", "library"],
   "src/lib/windows/channel.ts": ["library", "player"],
   "src/lib/windows/settings.svelte.ts": ["library"],
-  "src/main.ts": ["books", "feeds", "library", "player"],
+  "src/main.ts": ["feeds", "library", "player"],
 };
 
 describe("the core and its plugins", () => {

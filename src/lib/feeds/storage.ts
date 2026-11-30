@@ -12,7 +12,7 @@ import type { FeedRecord } from "./posts";
  * content apart, read when it's opened, what filters read of each feed's posts (filters.ts), read
  * only when they change, each feed's marks as they sync (marks.ts), where each
  * episode was stopped, with the one in the player (player/player.svelte.ts), and where each book was
- * left (books/reading.svelte.ts). Each is stored under a random id, and with the app lock on,
+ * left (plugins/library/books/reading.svelte.ts). Each is stored under a random id, and with the app lock on,
  * encrypted like notes (lock/vault.ts), so nothing kept says what's subscribed to, read or listened to.
  */
 
@@ -58,7 +58,7 @@ interface InPlayer {
   episode: Episode;
 }
 
-/** Where a book kept with a note was left (books/reading.svelte.ts), by the note's id, kept among the positions. */
+/** Where a book kept with a note was left (plugins/library/books/reading.svelte.ts), by the note's id, kept among the positions. */
 export interface BookPosition {
   id: string;
   /** The book's file, its attachment's name: a note with another file starts that one at its start. */

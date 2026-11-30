@@ -1,24 +1,24 @@
 <script lang="ts">
   import { DropdownMenu } from "bits-ui";
   import { onMount, untrack } from "svelte";
-  import { speak } from "../a11y";
-  import type { KeptBook } from "../books/books";
-  import { reading } from "../books/reading.svelte";
-  import { t } from "../i18n/index.svelte";
-  import Icon from "../icons/Icon.svelte";
-  import { lock } from "../lock/lock.svelte";
-  import { getAttachment, whenArrived } from "../notes/attachments";
-  import type { Entry } from "../notes/store.svelte";
-  import { isApple } from "../platform";
-  import { plugins } from "../plugins/registry.svelte";
-  import type { BookFlow, BookPlace, Reading } from "../plugins/types";
-  import { prefs } from "../prefs.svelte";
-  import { ui } from "../ui.svelte";
-  import Button from "./ui/Button.svelte";
-  import IconButton from "./ui/IconButton.svelte";
-  import Segmented from "./ui/Segmented.svelte";
-  import TextField from "./ui/TextField.svelte";
-  import { floating, option } from "./ui/styles";
+  import { speak } from "../../../lib/a11y";
+  import type { KeptBook } from "./books";
+  import { reading } from "./reading.svelte";
+  import { t } from "../../../lib/i18n/index.svelte";
+  import Icon from "../../../lib/icons/Icon.svelte";
+  import { lock } from "../../../lib/lock/lock.svelte";
+  import { getAttachment, whenArrived } from "../../../lib/notes/attachments";
+  import type { Entry } from "../../../lib/notes/store.svelte";
+  import { isApple } from "../../../lib/platform";
+  import { plugins } from "../../../lib/plugins/registry.svelte";
+  import type { BookFlow, BookPlace, Reading } from "../../../lib/plugins/types";
+  import { prefs } from "../../../lib/prefs.svelte";
+  import { ui } from "../../../lib/ui.svelte";
+  import Button from "../../../lib/components/ui/Button.svelte";
+  import IconButton from "../../../lib/components/ui/IconButton.svelte";
+  import Segmented from "../../../lib/components/ui/Segmented.svelte";
+  import TextField from "../../../lib/components/ui/TextField.svelte";
+  import { floating, option } from "../../../lib/components/ui/styles";
 
   /*
    * A book kept with a note, read in the note's place (docs/library.md#books-you-keep): its

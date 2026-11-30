@@ -106,6 +106,9 @@ class Plugins {
   readonly discussions = $derived(this.#from("discussions"));
   readonly lists = $derived(this.#from("lists"));
   readonly playerParts = $derived(this.#from("playerParts"));
+  readonly noteViews = $derived(this.#from("noteViews"));
+  readonly libraryFiles = $derived(this.#from("libraryFiles"));
+  readonly linkOpeners = $derived(this.#from("linkOpeners"));
 
   constructor() {
     // Turned on or off in another window (Settings is one in the desktop apps).

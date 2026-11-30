@@ -1,4 +1,4 @@
-import { excerptAround, findAll, MARK, markText } from "../../lib/books/text";
+import { excerptAround, findAll, MARK, markText } from "../library/books/text";
 import { t } from "../../lib/i18n/index.svelte";
 import { smaller } from "../../lib/pictures";
 import { openExternal } from "../../lib/platform";

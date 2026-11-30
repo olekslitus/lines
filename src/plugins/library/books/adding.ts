@@ -1,20 +1,17 @@
-import { speak } from "../a11y";
-import { t } from "../i18n/index.svelte";
-import { showShelf } from "../library/adding";
-import { firstStatus } from "../library/shelves.svelte";
-import { COVER_WIDTH, libraryNoteText } from "../library/text";
-import { ATTACHMENT_PATH, attachmentNameOf, putAttachment, saveAttachment } from "../notes/attachments";
-import { escapeMarkdown } from "../notes/escape";
-import { notes } from "../notes/store.svelte";
-import { plugins } from "../plugins/registry.svelte";
-import type { BookDetails, BookReader } from "../plugins/types";
+import { speak } from "../../../lib/a11y";
+import { t } from "../../../lib/i18n/index.svelte";
+import { showShelf } from "../../../lib/library/adding";
+import { firstStatus } from "../../../lib/library/shelves.svelte";
+import { COVER_WIDTH, libraryNoteText } from "../../../lib/library/text";
+import { ATTACHMENT_PATH, attachmentNameOf, putAttachment, saveAttachment } from "../../../lib/notes/attachments";
+import { escapeMarkdown } from "../../../lib/notes/escape";
+import { notes } from "../../../lib/notes/store.svelte";
+import { plugins } from "../../../lib/plugins/registry.svelte";
+import type { BookDetails, BookReader } from "../../../lib/plugins/types";
 import { bookIn } from "./books";
 
 /** The biggest book kept: scanned books run to a few hundred MB, and each is read whole to show it. */
 const MAX_SIZE = 512 * 1024 * 1024;
-
-/** Whether a file is a book lines reads: a reader plugin reads its kind. */
-export const isBook = (file: File) => !!plugins.bookReader(file.name);
 
 /** The media types of books' files, which is all a drag says of them until they're dropped. */
 export const bookTypes = () => plugins.bookReaders.flatMap((reader) => reader.types);

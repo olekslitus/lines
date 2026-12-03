@@ -1684,7 +1684,7 @@ test("a score on a Key: Value line or in the properties is drawn as marks, as Li
   expect(await page.locator(".editor-pane .cm-lp-copy").count()).toBe(0);
 });
 
-test("a sentence with a colon in it is prose, not a Key: Value line with a copy button", async () => {
+test("a sentence with a colon in it is prose, not a Key: Value line with a copy button, tags after it or not", async () => {
   await app.open(
     [
       "# Trip",
@@ -1695,6 +1695,9 @@ test("a sentence with a colon in it is prose, not a Key: Value line with a copy 
       "Update: moved to Tuesday.",
       "Three slow days: walk everywhere, eat late and sleep in.",
       "The plan: take the early train and see the old town before lunch",
+      // Tags after a sentence don't hide where it ends.
+      "Lunch plan: pasta at the corner place. #food",
+      "Dinner: book the place by the river! #food #travel",
       "",
       "End",
     ].join("\n"),

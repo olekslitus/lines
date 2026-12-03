@@ -4,6 +4,7 @@ import Icon from "../icons/Icon.svelte";
 import type { IconName } from "../icons/icons";
 import { speak } from "../a11y";
 import { t } from "../i18n/index.svelte";
+import { TAG_NAME } from "../notes/tags";
 import { copyText } from "../platform";
 
 /*
@@ -20,14 +21,17 @@ const KEY_VALUE = /^(?:\*\*|__)?[\p{L}\p{N}][^:*_`\n]{0,39}?(?:\*\*|__)?:(?:\*\*
 /** A word of prose, with what can be around it in a sentence: not a number, code or link. */
 const WORD = /^[("“‘*_]*\p{L}[\p{L}\p{M}'’-]*[)"”’*_,;:.!?…]*$/u;
 
+/** Tags after the rest of a line, which follow a sentence rather than end it: `… corner place. #food`. */
+const TRAILING_TAGS = new RegExp(`(?:\\s+#${TAG_NAME})+$`, "u");
+
 /**
  * Whether a value reads as the rest of a sentence (`Three slow days: walk everywhere, eat late.`)
- * rather than something to copy: more than six words, or four and it ends as a sentence does.
- * Numbers and codes aren't words, so a phone number or an IBAN is still a value.
+ * rather than something to copy: more than six words, or four and it ends as a sentence does,
+ * tags after it or not. Numbers and codes aren't words, so a phone number or an IBAN is still a value.
  */
 function prose(value: string) {
   const words = value.split(/\s+/).filter((token) => WORD.test(token)).length;
-  return words > 6 || (words >= 4 && /[.!?…]["”’)]?$/u.test(value));
+  return words > 6 || (words >= 4 && /[.!?…]["”’)]?$/u.test(value.replace(TRAILING_TAGS, "")));
 }
 
 /** Where the value is in `text`, if it's a "Key: Value" line. */

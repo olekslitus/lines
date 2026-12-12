@@ -44,7 +44,7 @@ tauri-plugin-dialog = "2.8.4"
 
 # The installed fonts, from DirectWrite (src/fonts.rs), and Credential Manager for the sync keys (src/keychain.rs): the version Tauri's windows already use.
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_DirectWrite", "Win32_Security_Credentials"] }
+windows = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_DirectWrite", "Win32_Security_Credentials"] }
 
 # SF Symbols are drawn by the OS at runtime (see src/sf_symbols.rs).
 [target.'cfg(target_os = "macos")'.dependencies]
